@@ -117,13 +117,16 @@ export function createZip(files: ZipFile[]): Blob {
     writeBytes(entry.nameBytes);
   }
 
-  // End of central directory.
+  // End of central directory. Capture the directory's end before writing the
+  // 22-byte record: `position` advances as fields are written, so deriving the
+  // size afterwards would overstate it by 12 bytes.
+  const centralEnd = position;
   writeU32(0x06054b50);
   writeU16(0);
   writeU16(0);
   writeU16(prepared.length);
   writeU16(prepared.length);
-  writeU32(position - centralStart);
+  writeU32(centralEnd - centralStart);
   writeU32(centralStart);
   writeU16(0);
 

@@ -15,5 +15,6 @@
     "noUnusedParameters": true,
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "lib", "vite.config.ts"],
+  "exclude": ["node_modules", "dist", "src/**/archive/**"]
 }

@@ -1,0 +1,92 @@
+/*
+ * Configure canvas — creamy white at the top, a broad and very soft
+ * apple-green atmospheric glow spreading across the hero / journey / stack
+ * band, then a gradual fade back to creamy white for the lower content.
+ * The dark footer paints its own gradient below and is not part of this layer.
+ *
+ * The glow is deliberately oversized: wide horizontal ellipses + a long tail of
+ * stops keep the light diffuse across the page instead of a concentrated spot.
+ * Everything is a background layer on the page wrapper, so nothing can
+ * intercept pointer interactions and no fixed-height green block exists.
+ */
+.configure-canvas {
+  background-color: #f5f3ed;
+  background-image:
+    /* soft cream veil over the header + headline so the top stays ivory */
+    linear-gradient(
+      180deg,
+      #f5f3ed 0,
+      #f5f3ed 230px,
+      rgba(245, 243, 237, 0.78) 320px,
+      rgba(245, 243, 237, 0.32) 400px,
+      rgba(245, 243, 237, 0) 480px
+    ),
+    /* warm cream light that keeps the navigation and hero clean and bright */
+    radial-gradient(1400px 560px at 50% -10%, rgba(252, 250, 244, 1), rgba(252, 250, 244, 0) 76%),
+    /* main botanical glow — wide ellipse with a long, gentle falloff */
+    radial-gradient(
+      ellipse 1900px 880px at 50% 74vh,
+      rgba(163, 201, 98, 0.34) 0%,
+      rgba(163, 201, 98, 0.26) 26%,
+      rgba(163, 201, 98, 0.17) 44%,
+      rgba(163, 201, 98, 0.09) 60%,
+      rgba(163, 201, 98, 0.035) 74%,
+      rgba(163, 201, 98, 0) 86%
+    ),
+    /* left shoulder — carries the light toward the page edge */
+    radial-gradient(
+      ellipse 1200px 700px at 12% 74vh,
+      rgba(163, 201, 98, 0.14) 0%,
+      rgba(163, 201, 98, 0.08) 38%,
+      rgba(163, 201, 98, 0) 78%
+    ),
+    /* right shoulder */
+    radial-gradient(
+      ellipse 1150px 660px at 88% 70vh,
+      rgba(163, 201, 98, 0.12) 0%,
+      rgba(163, 201, 98, 0.07) 38%,
+      rgba(163, 201, 98, 0) 78%
+    ),
+    /* very wide ambient halo so the whole upper half feels lit, not spotted */
+    radial-gradient(
+      ellipse 2600px 1500px at 50% 62vh,
+      rgba(163, 201, 98, 0.07) 0%,
+      rgba(163, 201, 98, 0.04) 40%,
+      rgba(163, 201, 98, 0) 78%
+    );
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  .configure-canvas {
+    background-image:
+      linear-gradient(
+        180deg,
+        #f5f3ed 0,
+        #f5f3ed 190px,
+        rgba(245, 243, 237, 0.8) 270px,
+        rgba(245, 243, 237, 0.34) 340px,
+        rgba(245, 243, 237, 0) 420px
+      ),
+      radial-gradient(760px 320px at 50% -4%, rgba(252, 250, 244, 1), rgba(252, 250, 244, 0) 76%),
+      radial-gradient(
+        ellipse 900px 720px at 50% 50vh,
+        rgba(163, 201, 98, 0.3) 0%,
+        rgba(163, 201, 98, 0.23) 28%,
+        rgba(163, 201, 98, 0.15) 46%,
+        rgba(163, 201, 98, 0.07) 62%,
+        rgba(163, 201, 98, 0.025) 76%,
+        rgba(163, 201, 98, 0) 86%
+      ),
+      radial-gradient(
+        ellipse 620px 480px at 2% 50vh,
+        rgba(163, 201, 98, 0.12) 0%,
+        rgba(163, 201, 98, 0) 76%
+      ),
+      radial-gradient(
+        ellipse 620px 460px at 98% 48vh,
+        rgba(163, 201, 98, 0.1) 0%,
+        rgba(163, 201, 98, 0) 76%
+      );
+  }
+}

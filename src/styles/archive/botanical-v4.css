@@ -1,0 +1,946 @@
+/* ============================================================================
+   BOTANICAL INTELLIGENCE — design signature layer (v4)
+   Values only through tokens from src/index.css. Imported last so it wins the
+   cascade against the single-class rules in the earlier layers.
+
+   What this layer does that a token remap cannot:
+     1. Type roles: Manrope display headings at a light weight and tight
+        tracking; DM Sans body; JetBrains Mono reserved for technical metadata
+        and uppercase eyebrows only.
+     2. Surface lift: warm-white cards one step lighter than the stone canvas,
+        defined by a hairline plus one soft shadow — never a hard drop.
+     3. Brand emphasis: forest green is the only filled colour; sage supports
+        it; the botanical lime appears at most once per screen as a live dot.
+     4. Interaction: whisper-quiet 120–300ms states, 2px hover lift and 0.97
+        press, all scoped to hover-capable pointers.
+
+   Selector discipline: this file never targets a shared label class broadly
+   (no `[class*="__label"]`). Only the plates, eyebrows and metadata that are
+   meant to be mono are listed explicitly.
+   ============================================================================ */
+
+/* ═══ 1. Document surface ═══════════════════════════════════════════════════ */
+
+body {
+  background: var(--surface-app);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--pale-sage);
+  color: var(--deep-forest);
+}
+
+body {
+  caret-color: var(--forest);
+}
+
+* {
+  scrollbar-color: var(--soft-sage) transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--soft-sage);
+}
+
+/* ═══ 2. Display typography — Manrope, light, tightly tracked ═══════════════ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.if-header__title,
+.if-section__title,
+.if-empty__title,
+.if-dialog__title,
+.if-guide__title,
+.if-setting__title,
+.if-atelierhero__title,
+.if-hero__title,
+.if-projectheader__title,
+.if-docpreview__name,
+.if-genre__title,
+.if-ideaboard__title {
+  font-family: var(--font-display);
+  font-weight: var(--w-med);
+  letter-spacing: var(--tr-heading);
+  color: var(--ink);
+}
+
+.if-header__title {
+  font-size: var(--fs-view);
+  line-height: var(--lh-view);
+  letter-spacing: var(--tr-hero);
+  color: var(--forest);
+}
+
+.if-section__title {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  color: var(--forest);
+}
+
+.if-atelierhero__title,
+.if-hero__title {
+  font-family: var(--font-display);
+  font-weight: var(--w-med);
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--tr-hero);
+  color: var(--forest);
+}
+
+/* Numerals are editorial figures, not monospace code. */
+.if-section__tab,
+.if-empty__numeral,
+.if-genre__rank,
+.if-docrow__num,
+.if-guide__ledger-num,
+.if-guide__contents-num,
+.if-layerrow__ordinal,
+.if-countplate,
+.if-atelierindex__num {
+  font-family: var(--font-display);
+  font-weight: var(--w-med);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+
+/* ═══ 3. Mono metadata — eyebrows, plates, technical identifiers ═════════════
+   A deliberately short, explicit list. Never applied to control labels or
+   button text, which would widen them past their containers. */
+
+.if-plate,
+.if-countplate,
+.if-header__meta,
+.if-section__tab,
+.if-field__required,
+.if-meter__band,
+.if-docrow__plate,
+.if-docrow__meta,
+.if-genre__caption,
+.if-genre__genrename,
+.if-guide__contents-plate,
+.if-guide__contents-note,
+.if-systemledger__plate,
+.if-receiptstrip__label,
+.if-receiptstrip__cell,
+.if-contextrail dt,
+.if-spec__row dt,
+.if-briefindex__row dt,
+.if-compsummary__row dt,
+.if-runcard__row dt,
+.if-atelierindex__label,
+.if-report__plate {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: var(--w-med);
+  letter-spacing: var(--tr-meta);
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+
+.if-plate,
+.if-docrow__plate {
+  color: var(--muted-ink);
+}
+
+/* Technical identifiers and code keep JetBrains Mono with normal casing. */
+code,
+kbd,
+samp,
+pre,
+.if-session__id,
+.if-receiptstrip__value,
+.if-receiptstrip__mono,
+.if-receiptstrip__tabular,
+.if-genre__meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ═══ 4. Brand rail — forest authority ══════════════════════════════════════ */
+
+.if-rail {
+  background: var(--surface-emphasis);
+  color: var(--ink-on-emphasis);
+  box-shadow: var(--shadow-rail);
+}
+
+.if-rail__brand {
+  padding-block: var(--sp-5);
+  color: var(--ink-on-emphasis);
+}
+
+.if-rail__divider {
+  background: var(--divider-on-emphasis);
+}
+
+.if-navitem {
+  color: var(--ink-muted-on-emphasis);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: var(--w-med);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+/* Icon and its lock share one centred row; the lock never drifts to the edge. */
+.if-rail .if-navitem__iconrow {
+  width: 100%;
+  justify-content: center;
+  padding-right: 0;
+}
+
+.if-navitem__lock {
+  position: static;
+  flex: none;
+  color: var(--ink-muted-on-emphasis);
+}
+
+/* Active destination: sage wash, warm-white type, a soft-sage edge rule. */
+.if-navitem--active {
+  background: var(--wash-on-emphasis);
+  color: var(--ink-on-emphasis);
+}
+
+.if-navitem--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: auto;
+  top: 12px;
+  bottom: 12px;
+  height: auto;
+  width: 3px;
+  transform: none;
+  border-radius: 0 var(--r-dot) var(--r-dot) 0;
+  background: var(--soft-sage);
+}
+
+.if-navitem--locked {
+  color: var(--ink-muted-on-emphasis);
+}
+
+@media (hover: hover) {
+  .if-navitem:hover:not(.if-navitem--locked) {
+    background: var(--wash-on-emphasis);
+    color: var(--ink-on-emphasis);
+  }
+}
+
+/* Mobile bar: the same rule rotated to the top edge. */
+.if-navitem--bottom.if-navitem--active::after {
+  left: 22%;
+  right: 22%;
+  top: 0;
+  bottom: auto;
+  width: auto;
+  height: 2px;
+  border-radius: 0 0 var(--r-dot) var(--r-dot);
+}
+
+.if-nav {
+  background: var(--surface-emphasis);
+}
+
+/* ═══ 5. Controls ═══════════════════════════════════════════════════════════ */
+
+.if-btn {
+  border-radius: var(--r-xs);
+  font-family: var(--font-sans);
+  font-weight: var(--w-med);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.if-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.if-btn--primary {
+  background: var(--forest);
+  color: var(--ink-on-emphasis);
+  border-color: var(--forest);
+  font-weight: var(--w-med);
+  box-shadow: 0 1px 2px rgba(20, 41, 27, 0.18);
+}
+
+.if-btn--primary:active:not(:disabled) {
+  background: var(--deep-forest);
+  border-color: var(--deep-forest);
+}
+
+.if-btn--primary:disabled {
+  background: var(--surface-container);
+  color: var(--muted-ink);
+  border-color: var(--border-stone);
+  box-shadow: none;
+}
+
+.if-btn--secondary {
+  background: var(--surface-sheet);
+  color: var(--forest);
+  border-color: var(--border-stone);
+}
+
+.if-btn--secondary:active:not(:disabled) {
+  background: var(--surface-low);
+}
+
+.if-btn--secondary:disabled {
+  color: var(--muted-ink);
+  border-color: var(--border-stone);
+  background: transparent;
+}
+
+.if-btn--ghost {
+  color: var(--muted-forest);
+}
+
+.if-btn--danger {
+  color: var(--error-ink);
+  border-color: var(--error);
+  background: transparent;
+}
+
+.if-btn--danger:active:not(:disabled) {
+  background: var(--error-tint);
+  transform: scale(0.97);
+}
+
+.if-btn--on-emphasis {
+  color: var(--ink-on-emphasis);
+  border-color: var(--border-on-emphasis);
+}
+
+@media (hover: hover) {
+  .if-btn--primary:hover:not(:disabled) {
+    background: var(--deep-forest);
+    border-color: var(--deep-forest);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px -6px rgba(20, 41, 27, 0.45);
+  }
+
+  .if-btn--secondary:hover:not(:disabled) {
+    background: var(--surface-low);
+    border-color: var(--border-control);
+    color: var(--forest);
+    transform: translateY(-1px);
+  }
+
+  .if-btn--ghost:hover:not(:disabled) {
+    background: var(--wash-hover);
+    color: var(--forest);
+  }
+
+  .if-btn--danger:hover:not(:disabled) {
+    background: var(--error-tint);
+    border-color: var(--error-ink);
+  }
+}
+
+.if-iconbtn {
+  border-radius: var(--r-xs);
+  color: var(--muted-forest);
+}
+
+.if-iconbtn--secondary {
+  border-color: var(--border-stone);
+  background: var(--surface-sheet);
+}
+
+@media (hover: hover) {
+  .if-iconbtn:hover:not(:disabled) {
+    background: var(--surface-low);
+    color: var(--forest);
+  }
+}
+
+.if-input {
+  border-radius: var(--r-xs);
+  border-color: var(--border-stone);
+  background: var(--surface-sheet);
+  color: var(--ink);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.if-input::placeholder {
+  color: var(--muted-ink);
+}
+
+.if-input:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+  border-color: var(--forest);
+}
+
+@media (hover: hover) {
+  .if-input:hover:not(:disabled) {
+    border-color: var(--border-control);
+  }
+}
+
+.if-segmented {
+  border-color: var(--border-stone);
+  border-radius: var(--r-xs);
+  background: var(--surface-sheet);
+}
+
+.if-segmented__option {
+  color: var(--muted-forest);
+  font-family: var(--font-sans);
+  transition:
+    background-color var(--dur-instant) var(--ease-out),
+    color var(--dur-instant) var(--ease-out);
+}
+
+.if-segmented__option--selected {
+  background: var(--forest);
+  color: var(--ink-on-emphasis);
+  font-weight: var(--w-med);
+}
+
+@media (hover: hover) {
+  .if-segmented__option:hover:not(.if-segmented__option--selected) {
+    background: var(--pale-sage);
+    color: var(--forest);
+  }
+}
+
+.if-switchfield__track,
+.if-stepper__btn {
+  border-radius: var(--r-xs);
+}
+
+/* ═══ 6. Surface lift — cards, sheets, header, sections ═════════════════════ */
+
+.if-sheet {
+  background: var(--surface-sheet);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* The paper stack reads as a second sheet beneath the first, not a shadow. */
+.if-sheet--stack::before {
+  background: var(--surface-low);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-sm);
+}
+
+.if-header {
+  border-bottom: 1px solid var(--border-stone);
+  padding-block: var(--sp-6) var(--sp-5);
+}
+
+.if-header__meta {
+  color: var(--muted-ink);
+}
+
+.if-header__lead {
+  color: var(--on-surface-variant);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+/* Section rhythm stays generous but is tuned so the Atelier keeps its
+   measured page-length band (3,600–4,200px at 1440). */
+.if-section {
+  padding-block: var(--sp-6);
+}
+
+.if-section__rule {
+  border-top: 1px solid var(--border-stone);
+}
+
+.if-section__title {
+  margin-top: var(--sp-3);
+}
+
+.if-section__tab {
+  top: -10px;
+  height: 20px;
+  padding-inline: var(--sp-2);
+  background: var(--forest);
+  color: var(--ink-on-emphasis);
+  border-radius: var(--r-xs) var(--r-xs) 0 0;
+  font-size: var(--fs-micro);
+  font-weight: var(--w-bold);
+  letter-spacing: var(--tr-micro);
+  line-height: 1;
+}
+
+.if-section__margin {
+  color: var(--muted-ink);
+}
+
+.if-section__lead {
+  color: var(--on-surface-variant);
+}
+
+/* The view closes with generous but not bottomless air. */
+.if-view {
+  padding-bottom: var(--sp-6);
+}
+
+.if-section__content {
+  margin-top: var(--sp-2);
+}
+
+.if-atelierindex {
+  margin-top: var(--sp-4);
+}
+
+/* ═══ 7. Notices, tags, pills, meters ═══════════════════════════════════════ */
+
+.if-notice {
+  background: var(--info-tint);
+  border: 1px solid var(--border-stone);
+  border-left: 3px solid var(--forest);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+}
+
+.if-notice--warning {
+  background: var(--warning-tint);
+  border-left-color: var(--warning);
+}
+
+.if-notice--error {
+  background: var(--error-tint);
+  border-left-color: var(--error);
+}
+
+.if-notice__title,
+.if-notice__text {
+  color: var(--ink);
+}
+
+.if-notice__icon {
+  color: var(--forest);
+}
+
+.if-notice--warning .if-notice__icon {
+  color: var(--warning);
+}
+
+.if-notice--error .if-notice__icon {
+  color: var(--error);
+}
+
+.if-tag {
+  background: var(--pale-sage);
+  color: var(--deep-forest);
+  border: 1px solid transparent;
+  border-radius: var(--r-dot);
+  min-height: 26px;
+  padding-inline: var(--sp-3);
+  font-size: var(--fs-chip);
+  font-weight: var(--w-med);
+}
+
+.if-tag--quiet {
+  background: transparent;
+  border-color: var(--border-stone);
+  color: var(--muted-ink);
+}
+
+.if-pill {
+  color: var(--muted-forest);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-med);
+  letter-spacing: var(--tr-meta);
+  text-transform: uppercase;
+}
+
+.if-pill__dot {
+  background: var(--soft-sage);
+  border-radius: var(--r-dot);
+}
+
+/* The botanical lime: one live indicator per screen, never a fill. */
+.if-pill--live .if-pill__dot {
+  background: var(--botanical-lime);
+  box-shadow: 0 0 0 3px rgba(163, 201, 98, 0.22);
+}
+
+.if-pill--warning .if-pill__dot {
+  background: var(--warning);
+}
+
+.if-pill--error .if-pill__dot {
+  background: var(--error);
+}
+
+.if-meter__tick {
+  background: var(--surface-container);
+  border-radius: var(--r-dot);
+}
+
+.if-meter__tick--on {
+  background: var(--forest);
+}
+
+.if-meter__ticks {
+  border-bottom-color: var(--border-stone);
+}
+
+.if-meter__band {
+  color: var(--muted-ink);
+}
+
+/* ═══ 8. Atelier — hero band, index, receipt ════════════════════════════════ */
+
+.if-atelierhero__lead,
+.if-hero__lead {
+  max-width: var(--measure-lead);
+  color: var(--on-surface-variant);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.if-atelierindex {
+  border-block: 1px solid var(--border-stone);
+}
+
+.if-atelierindex__label {
+  color: var(--muted-ink);
+}
+
+.if-plate {
+  color: var(--muted-ink);
+}
+
+.if-plate--warning {
+  color: var(--warning-ink);
+  background: var(--warning-tint);
+  border-radius: var(--r-dot);
+  padding: 1px var(--sp-2);
+}
+
+.if-receiptstrip {
+  background: var(--surface-sheet);
+  border-block: 1px solid var(--border-stone);
+}
+
+.if-receiptstrip__cell {
+  border-left: 1px solid var(--border-stone);
+}
+
+.if-receiptstrip__value {
+  color: var(--ink);
+  font-size: var(--fs-chip);
+}
+
+.if-receiptstrip__label {
+  color: var(--muted-ink);
+}
+
+.if-runcard,
+.if-engineplate,
+.if-keyvault,
+.if-modeldeck,
+.if-logicpipeline,
+.if-compsummary {
+  border-radius: var(--r-sm);
+}
+
+/* ═══ 9. Ideas — genre ledger and placemark ═════════════════════════════════ */
+
+.if-genreboard {
+  border-top: 1px solid var(--border-stone);
+}
+
+.if-genre {
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.if-genre__caption {
+  border-bottom: 1px solid var(--border-stone);
+  color: var(--muted-ink);
+}
+
+.if-genre__rank {
+  color: var(--forest);
+  font-weight: var(--w-med);
+}
+
+.if-genre__genrename {
+  color: var(--muted-ink);
+}
+
+.if-genre__placed {
+  background: var(--forest);
+  color: var(--ink-on-emphasis);
+  border-radius: var(--r-dot);
+  padding: 2px var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: var(--w-bold);
+  letter-spacing: var(--tr-micro);
+}
+
+.if-genre__title {
+  color: var(--ink);
+  font-size: var(--fs-sheet);
+}
+
+.if-genre__meta {
+  color: var(--muted-ink);
+}
+
+.if-genre__actionrow .if-btn {
+  border-radius: var(--r-xs);
+}
+
+/* ═══ 10. Documents — queue, context rail, preview ══════════════════════════ */
+
+.if-docrow {
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.if-docrow--active {
+  background: var(--pale-sage);
+  box-shadow: inset 3px 0 0 var(--forest);
+}
+
+.if-docrow__num {
+  color: var(--muted-ink);
+}
+
+.if-docrow__title {
+  font-family: var(--font-display);
+  font-weight: var(--w-med);
+  letter-spacing: var(--tr-tight);
+  color: var(--ink);
+}
+
+.if-docrow__meta {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted-ink);
+}
+
+.if-contextrail {
+  background: var(--surface-sheet);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sheet);
+}
+
+.if-contextrail__row {
+  border-top: 1px solid var(--border-stone);
+}
+
+.if-contextrail dt {
+  color: var(--muted-ink);
+}
+
+.if-contextrail__foot {
+  color: var(--muted-ink);
+}
+
+.if-docpreview {
+  background: var(--surface-sheet);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sheet);
+}
+
+.if-docpreview__bar {
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.if-loadbar {
+  background: var(--surface-container);
+}
+
+.if-loadbar::after {
+  background: var(--forest);
+}
+
+.if-handoff {
+  border-radius: var(--r-sm);
+}
+
+/* ═══ 11. Guide + Settings — essay and ledger ═══════════════════════════════ */
+
+.if-guide__title,
+.if-setting__title {
+  color: var(--forest);
+}
+
+.if-guide__rule,
+.if-setting__rule {
+  border-top: 1px solid var(--border-stone);
+}
+
+.if-guide__ledger-row {
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.if-guide__contents-plate,
+.if-guide__contents-note {
+  color: var(--muted-ink);
+}
+
+.if-guide__ledger-num,
+.if-guide__contents-num {
+  color: var(--forest);
+}
+
+.if-spec__row {
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.if-spec__row dt {
+  color: var(--muted-ink);
+}
+
+.if-spec__row dd {
+  color: var(--ink);
+}
+
+.if-systemledger {
+  background: var(--surface-sheet);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sheet);
+}
+
+.if-systemledger__row {
+  border-top: 1px solid var(--border-stone);
+}
+
+.if-systemledger__foot {
+  color: var(--muted-ink);
+}
+
+.if-session__id {
+  color: var(--ink);
+  background: var(--surface-low);
+  border-radius: var(--r-xs);
+  padding: 2px var(--sp-2);
+}
+
+/* ═══ 12. Sticky action bar, dialogs, toast, tooltips ═══════════════════════ */
+
+.if-generatebar {
+  background: var(--surface-bar);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-bar);
+}
+
+.if-generatebar__summary {
+  color: var(--ink);
+}
+
+.if-generatebar__status {
+  color: var(--forest);
+}
+
+.if-generatebar__hint {
+  color: var(--muted-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+}
+
+.if-dialog {
+  background: var(--surface-sheet);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-dialog);
+}
+
+.if-dialog-scrim {
+  background: var(--scrim);
+}
+
+.if-toast {
+  background: var(--surface-sheet);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-xs);
+  box-shadow: var(--shadow-raised);
+  color: var(--ink);
+}
+
+.if-toast > svg {
+  color: var(--forest);
+}
+
+.if-tooltip__bubble,
+.if-navitem__reason {
+  background: var(--surface-sheet);
+  color: var(--ink);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--r-xs);
+  box-shadow: var(--shadow-raised);
+}
+
+.if-navitem__reason {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.if-skip {
+  background: var(--surface-sheet);
+  color: var(--forest);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-xs);
+}
+
+/* ═══ 13. Focus — always visible, always forest ═════════════════════════════ */
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.if-navitem:focus-visible {
+  outline: var(--ring-width) solid var(--ring-on-emphasis);
+  outline-offset: -2px;
+}
+
+/* ═══ 14. Reduced motion ════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .if-btn:active:not(:disabled),
+  .if-btn--primary:hover:not(:disabled),
+  .if-btn--secondary:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ═══ 15. Narrow-width rhythm ═══════════════════════════════════════════════
+   Mirror the shipped mobile density so the tuned desktop rhythm never makes a
+   phone page longer than it was. */
+
+@media (max-width: 767.98px) {
+  .if-section {
+    padding-block: var(--sp-5);
+  }
+
+  .if-header {
+    padding-block: var(--sp-5) var(--sp-4);
+  }
+}

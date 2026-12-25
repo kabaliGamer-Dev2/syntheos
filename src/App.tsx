@@ -1,560 +1,124 @@
-import { useCallback, useEffect, useReducer, useRef, type ReactNode } from "react";
-import AtelierView from "./components/atelier/AtelierView";
-import DocumentsView from "./components/documents/DocumentsView";
-import GuideView from "./components/guide/GuideView";
-import IdeasView from "./components/ideas/IdeasView";
-import ProjectView from "./components/project/ProjectView";
-import SettingsView from "./components/settings/SettingsView";
-import AppShell from "./components/shell/AppShell";
-import GatedView from "./components/shell/GatedView";
-import {
-  askMentor,
-  generateDocDocument,
-  getDocPlan,
-  getModels,
-  researchIdea,
-  saveIdea,
-  streamIdeas,
-  toFailure,
-} from "@/lib/api";
-import type { DocKey, DocSpec } from "@/lib/docs";
-import { clearStoredKey, writeStoredKey } from "@/lib/nvidia";
-import {
-  clearWorkspaceSnapshot,
-  loadWorkspaceSnapshot,
-  saveWorkspaceSnapshot,
-  snapshotSavedAt,
-} from "@/lib/persistence";
-import { routeFor, useHashRoute } from "@/lib/routes";import { clearSessionId } from "@/lib/session";
-import {
-  gatesFor,
-  generationEngineOf,
-  generationProfileOf,
-  initialDocs,
-  initialWorkspace,
-  isGenerationStale,
-  selectedIdeaOf,
-  workspaceReducer,
-  type EngineSettings,
-  type ModelCatalogue,
-  type Profile,
-  type ToastState,
-  type WorkspaceState,
-} from "@/lib/workspace";
+import { useEffect } from "react";
+import { APP_BODY_CLASS, LANDING_BODY_CLASS } from "@/app/body-classes";
+import { useApp } from "@/app/store";
+import { PAGE_HASH, useRoute, type PageId } from "@/app/routes";
+import { Footer } from "@/components/Footer";
+import { Icon } from "@/components/Icon";
+import { MarketingHeader } from "@/components/MarketingHeader";
+import { StageHeader } from "@/components/StageHeader";
+import ConfigurePage from "@/pages/ConfigurePage";
+import DeepDivePage from "@/pages/DeepDivePage";
+import DocumentsPage from "@/pages/DocumentsPage";
+import IdeasPage from "@/pages/IdeasPage";
+import LandingPage from "@/pages/LandingPage";
 
-function hydrateWorkspace(base: WorkspaceState): WorkspaceState {
-  const snapshot = loadWorkspaceSnapshot();
-  if (!snapshot) return base;
-  return {
-    ...base,
-    profile: { ...base.profile, ...snapshot.profile },
-    engine: { ...base.engine, ...snapshot.engine },
-    generation: snapshot.generation,
-    selectedIdeaId: snapshot.selectedIdeaId,
-    research: snapshot.research,
-    docs: { ...initialDocs(), ...snapshot.docs },
-  };
+function Gate({
+  heading,
+  body,
+  cta,
+  target,
+  navigate,
+}: {
+  heading: string;
+  body: string;
+  cta: string;
+  target: PageId;
+  navigate: (page: PageId) => void;
+}) {
+  return (
+    <main id="main-content" tabIndex={-1} className="flex-1 w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-6 focus:outline-none">
+      <div className="max-w-2xl mx-auto bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 sm:p-space-8 mt-space-8">
+        <span className="inline-flex items-center gap-space-2 px-space-2 py-space-1 rounded-sm bg-pale-sage text-primary font-label text-label-sm">
+          <Icon name="alert-circle" className="w-3.5 h-3.5" />
+          Nothing to show yet
+        </span>
+        <h1 className="font-headline text-headline-md text-on-surface mt-space-3">{heading}</h1>
+        <p className="font-body text-body-md text-on-surface-variant mt-space-2">{body}</p>
+        <a
+          href={PAGE_HASH[target]}
+          onClick={(event) => {
+            event.preventDefault();
+            navigate(target);
+          }}
+          className="mt-space-6 inline-flex items-center gap-space-2 px-space-4 py-space-2 rounded-lg bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest transition-colors duration-state-change"
+        >
+          <span>{cta}</span>
+          <Icon name="arrow-right" className="w-4 h-4" strokeWidth={2} />
+        </a>
+      </div>
+    </main>
+  );
 }
 
 export default function App() {
-  const { view, navigate } = useHashRoute();
-  const [state, dispatch] = useReducer(workspaceReducer, initialWorkspace, hydrateWorkspace);
-  const stateRef = useRef(state);
-  stateRef.current = state;
-  const streamController = useRef<AbortController | null>(null);
-  const docsRunning = useRef(false);
-  const restoredRoute = useRef(false);
-  const skipNextPersist = useRef(false);
-
-  const gates = gatesFor(state);
-  const selectedIdea = selectedIdeaOf(state);
-  const route = routeFor(view);
-  const generationProfile = generationProfileOf(state);
-  const generationEngine = generationEngineOf(state);
-  const stale = isGenerationStale(state);
-  const rank =
-    state.generation.status === "ready" && selectedIdea
-      ? state.generation.data.ideas.findIndex((idea) => idea.id === selectedIdea.id) + 1
-      : 1;
-
-  // Route change: instant scroll reset and focus to the view's single h1.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    const heading = document.getElementById("view-title");
-    heading?.focus();
-  }, [view]);
-
-  // Restore the last working context's route once, after a reload.
-  useEffect(() => {
-    if (restoredRoute.current) return;
-    restoredRoute.current = true;
-    const snapshot = loadWorkspaceSnapshot();
-    if (snapshot?.selectedIdeaId && (view === "atelier" || view === "ideas")) {
-      if (snapshot.generation.status === "ready") navigate("project");
-    }
-  }, [navigate, view]);
-
-  // Persist the temporary workspace in sessionStorage (never the NVIDIA key).
-  useEffect(() => {
-    if (skipNextPersist.current) {
-      skipNextPersist.current = false;
-      return;
-    }
-    saveWorkspaceSnapshot({
-      profile: state.profile,
-      engine: state.engine,
-      generation: state.generation,
-      selectedIdeaId: state.selectedIdeaId,
-      research: state.research,
-      docs: state.docs,
-    });
-  }, [state.profile, state.engine, state.generation, state.selectedIdeaId, state.research, state.docs]);
-
-  const loadModels = useCallback(async () => {
-    dispatch({ type: "models/load" });
-    try {
-      const catalogue: ModelCatalogue = await getModels();
-      dispatch({ type: "models/success", catalogue });
-    } catch (error) {
-      const failure = toFailure(error);
-      dispatch({
-        type: "models/error",
-        message: failure.message,
-        code: failure.code,
-        retryable: failure.retryable,
-      });
-    }
-  }, []);
-
-  const loadDocPlan = useCallback(async () => {
-    dispatch({ type: "docs/plan/loading" });
-    try {
-      const plan = await getDocPlan();
-      dispatch({
-        type: "docs/plan/success",
-        plan: plan.map((item) => item.spec),
-        siblingLimit: plan[0]?.siblingContextLimit ?? 6000,
-      });
-    } catch (error) {
-      dispatch({ type: "docs/plan/error", message: toFailure(error).message });
-    }
-  }, []);
+  const { page, navigate } = useRoute();
+  const { generated, selectedIdea } = useApp();
 
   useEffect(() => {
-    void loadModels();
-    void loadDocPlan();
-  }, [loadModels, loadDocPlan]);
+    document.body.className = page === "landing" ? LANDING_BODY_CLASS : APP_BODY_CLASS;
+  }, [page]);
 
-  const handleProfileChange = useCallback((profile: Profile) => {
-    dispatch({ type: "profile/changed", profile });
-    if (Object.values(stateRef.current.docs.entries).some((entry) => entry.content !== null)) {
-      dispatch({ type: "docs/stale-all" });
-    }
-  }, []);
+  const renderPage = () => {
+    if (page === "landing") return <LandingPage />;
 
-  const handleEngineChange = useCallback((engine: EngineSettings) => {
-    dispatch({ type: "engine/changed", engine });
-    if (Object.values(stateRef.current.docs.entries).some((entry) => entry.content !== null)) {
-      dispatch({ type: "docs/stale-all" });
-    }
-  }, []);
+    if (page === "configure") return <ConfigurePage />;
 
-  const handleSaveKey = useCallback((key: string): boolean => {
-    const stored = writeStoredKey(key);
-    if (!stored) return false;
-    dispatch({ type: "key/saved", key: stored });
-    return true;
-  }, []);
-
-  const handleForgetKey = useCallback(() => {
-    clearStoredKey();
-    dispatch({ type: "key/forgotten" });
-  }, []);
-
-  /** Streams generation; the Ideas view is opened immediately so the console is visible. */
-  const handleGenerate = useCallback(
-    async (profile: Profile) => {
-      streamController.current?.abort();
-      const controller = new AbortController();
-      streamController.current = controller;
-      navigate("ideas");
-      dispatch({ type: "stream/start" });
-      try {
-        const engine = stateRef.current.engine;
-        const result = await streamIdeas(
-          profile,
-          engine,
-          stateRef.current.key?.key ?? null,
-          {
-            onPhase: (stage, label) => dispatch({ type: "stream/phase", stage, label }),
-            onReasoning: (text) => dispatch({ type: "stream/reasoning", text }),
-            onContent: (text) => dispatch({ type: "stream/content", text }),
-            onSlot: (index, slotState) => dispatch({ type: "stream/slot", index, state: slotState }),
-            onError: (message, code) => dispatch({ type: "stream/error", message, code }),
-          },
-          controller.signal,
-        );
-        dispatch({ type: "stream/done", result });
-      } catch (error) {
-        // A user cancel aborts the fetch. Some browsers/runtimes surface that as
-        // a plain TypeError or a closed body rather than AbortError, so the
-        // controller's signal is the authority: never overwrite the neutral
-        // cancelled state with an error.
-        if (controller.signal.aborted) return;
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        const failure = toFailure(error);
-        dispatch({ type: "stream/error", message: failure.message, code: failure.code });
-      } finally {
-        if (streamController.current === controller) streamController.current = null;
-      }
-    },
-    [navigate],
-  );
-
-  const handleCancelStream = useCallback(() => {
-    streamController.current?.abort();
-    streamController.current = null;
-    dispatch({ type: "stream/cancel" });
-  }, []);
-
-  const handleRegenerate = useCallback(() => {
-    void handleGenerate(stateRef.current.profile);
-  }, [handleGenerate]);
-
-  const handleSelectIdea = useCallback(
-    (id: string) => {
-      dispatch({ type: "idea/select", id });
-      navigate("project");
-    },
-    [navigate],
-  );
-
-  const handleSaveIdea = useCallback(async () => {
-    const idea = selectedIdeaOf(stateRef.current);
-    if (!idea) return;
-    dispatch({ type: "save/start", clientId: idea.id });
-    try {
-      const saved = await saveIdea(idea);
-      dispatch({ type: "save/success", dbId: saved.id, clientId: idea.id });
-    } catch (error) {
-      dispatch({ type: "save/error", message: toFailure(error).message, clientId: idea.id });
-    }
-  }, []);
-
-  const handleResearch = useCallback(async () => {
-    const idea = selectedIdeaOf(stateRef.current);
-    if (!idea) return;
-    const profile = generationProfileOf(stateRef.current) ?? stateRef.current.profile;
-    const engine = generationEngineOf(stateRef.current) ?? stateRef.current.engine;
-    dispatch({ type: "research/start", ideaId: idea.id });
-    try {
-      const result = await researchIdea(idea, profile, engine, stateRef.current.key?.key ?? null);
-      dispatch({
-        type: "research/success",
-        ideaId: idea.id,
-        dossier: result.dossier,
-        source: result.source,
-        provider: result.provider,
-      });
-    } catch (error) {
-      dispatch({ type: "research/error", ideaId: idea.id, message: toFailure(error).message });
-    }
-  }, []);
-
-  const handleAskMentor = useCallback(async (message: string) => {
-    const idea = selectedIdeaOf(stateRef.current);
-    if (!idea) return;
-    const history = stateRef.current.mentor.turns
-      .filter((turn) => !turn.pending)
-      .map((turn) => ({ role: turn.role, content: turn.content }));
-    dispatch({ type: "mentor/start", message });
-    try {
-      const result = await askMentor({
-        ideaId: idea.id,
-        message,
-        history,
-        engine: stateRef.current.engine,
-        apiKey: stateRef.current.key?.key ?? null,
-      });
-      dispatch({ type: "mentor/success", reply: result.reply, source: result.source, intent: result.intent });
-    } catch (error) {
-      dispatch({ type: "mentor/error", message: toFailure(error).message });
-    }
-  }, []);
-
-  /** Sequential per-file runner: exactly one request at a time, context grows. */
-  const runDocumentQueue = useCallback(
-    async (keys: DocKey[]) => {
-      if (docsRunning.current) return;
-      const idea = selectedIdeaOf(stateRef.current);
-      if (!idea) return;
-      const profile = generationProfileOf(stateRef.current) ?? stateRef.current.profile;
-      const engine = generationEngineOf(stateRef.current) ?? stateRef.current.engine;
-      const research = stateRef.current.research;
-      // Keep a local ordered copy of what succeeded: React state is updated by
-      // dispatch asynchronously, and the next request must carry the latest text.
-      const generated: Partial<Record<DocKey, string>> = {};
-      for (const spec of stateRef.current.docs.plan) {
-        const entry = stateRef.current.docs.entries[spec.key];
-        if (entry?.status === "done" && entry.content) generated[spec.key] = entry.content;
-      }
-      docsRunning.current = true;
-      try {
-        for (const key of keys) {
-          const current = stateRef.current;
-          const plan = current.docs.plan;
-          const index = plan.findIndex((spec) => spec.key === key);
-          const earlier = index < 0 ? [] : plan.slice(0, index);
-          const carried = earlier.filter((spec) => generated[spec.key] !== undefined);
-          const contextDocs: Partial<Record<DocKey, string>> = {};
-          carried.forEach((spec) => {
-            const content = generated[spec.key];
-            if (content) contextDocs[spec.key] = content;
-          });
-          dispatch({
-            type: "docs/start",
-            key,
-            carriedFiles: carried.map((spec) => spec.file),
-          });
-          const startedAt = Date.now();
-          try {
-            const result = await generateDocDocument({
-              key,
-              idea,
-              profile,
-              research: research.status === "ready" ? research.dossier : undefined,
-              contextDocs,
-              engine,
-              apiKey: stateRef.current.key?.key ?? null,
-            });
-            generated[key] = result.content;
-            dispatch({
-              type: "docs/success",
-              key,
-              content: result.content,
-              source: result.source,
-              provider: result.provider,
-              chars: result.content.length,
-              elapsedMs: Date.now() - startedAt,
-            });
-          } catch (error) {
-            dispatch({
-              type: "docs/error",
-              key,
-              message: toFailure(error).message,
-              elapsedMs: Date.now() - startedAt,
-            });
-          }
-        }
-      } finally {
-        docsRunning.current = false;
-      }
-    },
-    [],
-  );
-
-  const handleRunAllDocs = useCallback(() => {
-    const plan: DocSpec[] = stateRef.current.docs.plan;
-    void runDocumentQueue(plan.map((spec) => spec.key));
-  }, [runDocumentQueue]);
-
-  const handleRunOneDoc = useCallback(
-    (key: DocKey) => {
-      void runDocumentQueue([key]);
-    },
-    [runDocumentQueue],
-  );
-
-  const handleRunStaleDocs = useCallback(() => {
-    const staleKeys = stateRef.current.docs.plan
-      .filter((spec) => {
-        const entry = stateRef.current.docs.entries[spec.key];
-        return entry?.content !== null && entry?.content !== undefined && entry.stale;
-      })
-      .map((spec) => spec.key);
-    if (staleKeys.length === 0) return;
-    void runDocumentQueue(staleKeys);
-  }, [runDocumentQueue]);
-
-  const handleClearSession = useCallback(() => {
-    streamController.current?.abort();
-    streamController.current = null;
-    clearWorkspaceSnapshot();
-    clearSessionId();
-    skipNextPersist.current = true;
-    dispatch({ type: "workspace/reset" });
-    navigate("atelier");
-  }, [navigate]);
-
-  const handleNotify = useCallback((message: string, tone: ToastState["tone"]) => {
-    dispatch({ type: "toast/show", message, tone });
-  }, []);
-
-  const handleDismissToast = useCallback((id: number) => {
-    dispatch({ type: "toast/clear", id });
-  }, []);
-
-  function renderView(): ReactNode {
-    if (view === "atelier") {
-      return (
-        <AtelierView
-          profile={state.profile}
-          engine={state.engine}
-          storedKey={state.key}
-          models={state.models}
-          generation={state.generation}
-          generationError={state.generationError}
-          stale={stale}
-          onChange={handleProfileChange}
-          onEngineChange={handleEngineChange}
-          onSaveKey={handleSaveKey}
-          onForgetKey={handleForgetKey}
-          onRetryModels={() => {
-            void loadModels();
-          }}
-          onGenerate={(profile) => {
-            void handleGenerate(profile);
-          }}
-          onRegenerate={handleRegenerate}
-          onViewStream={() => navigate("ideas")}
-        />
-      );
+    if (page === "ideas") {
+      return <IdeasPage />;
     }
 
-    if (view === "ideas") {
-      return gates.ideas ? (
-        <IdeasView
-          generation={state.generation}
-          generationError={state.generationError}
-          stream={state.stream}
-          selectedIdeaId={state.selectedIdeaId}
-          stale={stale}
-          onPlacemark={handleSelectIdea}
-          onRegenerate={handleRegenerate}
-          onCancel={handleCancelStream}
-          onNavigate={navigate}
-        />
-      ) : (
-        <GatedView
-          index={route.navIndex}
-          title={route.label}
-          heading="No sheets yet"
-          body="The Ideas workspace opens as soon as a generation starts. Describe the project and press Generate."
-          cta={{ label: "Configure the atelier", view: "atelier" }}
-          onNavigate={navigate}
-        />
-      );
-    }
-
-    if (view === "project") {
-      if (selectedIdea) {
+    if (page === "deep-dive") {
+      if (!generated || !selectedIdea) {
         return (
-          <ProjectView
-            idea={selectedIdea}
-            rank={rank}
-            save={state.save}
-            research={state.research}
-            mentor={state.mentor}
-            profileNote={generationProfile?.notes ?? null}
-            languages={generationProfile?.languages ?? state.profile.languages}
-            layers={generationProfile?.layers ?? state.profile.layers}
-            onSave={() => {
-              void handleSaveIdea();
-            }}
-            onRunResearch={() => {
-              void handleResearch();
-            }}
-            onAskMentor={(message) => {
-              void handleAskMentor(message);
-            }}
-            onOpenAtelier={() => navigate("atelier")}
+          <Gate
+            heading="No project selected"
+            body="The deep dive opens for the idea you select on Three Ideas. Generate the three ideas first, then choose one."
+            cta={generated ? "Open Three Ideas" : "Configure the atelier"}
+            target={generated ? "ideas" : "configure"}
+            navigate={navigate}
           />
         );
       }
+      return <DeepDivePage />;
+    }
+
+    if (!generated || !selectedIdea) {
       return (
-        <GatedView
-          index={route.navIndex}
-          title={route.label}
-          heading="No project placed"
-          body="Placemark one of the three sheets on Ideas to open its project page."
-          cta={{ label: "Open the sheets", view: "ideas" }}
-          onNavigate={navigate}
+        <Gate
+          heading="No blueprint to document"
+          body="The five documents are written for a selected project and its live context. Generate ideas, open a deep dive, then come back here."
+          cta={generated ? "Open Three Ideas" : "Configure the atelier"}
+          target={generated ? "ideas" : "configure"}
+          navigate={navigate}
         />
       );
     }
-
-    if (view === "documents") {
-      if (selectedIdea) {
-        return (
-          <DocumentsView
-            idea={selectedIdea}
-            docs={state.docs}
-            profile={generationProfile ?? state.profile}
-            research={state.research}
-            engine={generationEngine ?? state.engine}
-            running={state.docs.plan.some((spec) => state.docs.entries[spec.key]?.status === "generating")}
-            onRunAll={handleRunAllDocs}
-            onRunOne={handleRunOneDoc}
-            onRunStale={handleRunStaleDocs}
-            onNotify={handleNotify}
-          />
-        );
-      }
-      return (
-        <GatedView
-          index={route.navIndex}
-          title={route.label}
-          heading="No project placed"
-          body="Placemark a sheet first, then dispatch its five documents."
-          cta={{ label: "Open the sheets", view: "ideas" }}
-          onNavigate={navigate}
-        />
-      );
-    }
-
-    if (view === "guide") {
-      return <GuideView />;
-    }
-
-    if (view === "settings") {
-      return (
-        <SettingsView
-          onClearSession={handleClearSession}
-          onNotify={handleNotify}
-          onNavigate={navigate}
-          session={{
-            savedAt: snapshotSavedAt(),
-            ideaTitle: selectedIdea?.title ?? null,
-            docCount: Object.values(state.docs.entries).filter((entry) => entry.status === "done").length,
-            descriptionChars: state.profile.notes.trim().length,
-            languages: state.profile.languages.length,
-            layers: state.profile.layers.length,
-          }}
-        />
-      );
-    }
-
-    return (
-      <GatedView
-        index={route.navIndex}
-        title={route.label}
-        heading="Nothing here yet"
-        body="Start from the Atelier to write the brief and generate three sheets."
-        cta={{ label: "Configure the atelier", view: "atelier" }}
-        onNavigate={navigate}
-      />
-    );
-  }
+    return <DocumentsPage />;
+  };
 
   return (
-    <AppShell
-      view={view}
-      gates={gates}
-      onNavigate={navigate}
-      toast={state.toast}
-      onDismissToast={handleDismissToast}
-    >
-      {renderView()}
-    </AppShell>
+    <>
+      <a
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById("main-content");
+          if (!main) return;
+          main.scrollIntoView({ block: "start" });
+          main.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-space-4 focus:py-space-2 focus:rounded-lg focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-md"
+      >
+        Skip to content
+      </a>
+      <div className="min-h-screen flex flex-col">
+        {page === "landing" ? <MarketingHeader navigate={navigate} /> : <StageHeader active={page} navigate={navigate} />}
+        {page !== "landing" && <div aria-hidden="true" className="h-14 shrink-0" />}
+        {renderPage()}
+        {page !== "landing" && (
+          <Footer label="Discover → Evaluate → Select → Understand → Plan → Document → Build" />
+        )}
+      </div>
+    </>
   );
 }

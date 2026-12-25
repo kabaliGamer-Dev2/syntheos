@@ -1,0 +1,1206 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IdeaForge — Botanical Intelligence Atelier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F3D28',
+        'on-primary': '#F5F3ED',
+        'primary-container': '#E5E9DF',
+        'on-primary-container': '#14291B',
+        'secondary': '#35543C',
+        'on-secondary': '#F5F3ED',
+        'secondary-container': '#A9B9A0',
+        'on-secondary-container': '#14291B',
+        'deep-forest': '#14291B',
+        'on-deep-forest': '#F5F3ED',
+        'muted-forest': '#35543C',
+        'soft-sage': '#A9B9A0',
+        'pale-sage': '#E5E9DF',
+        'warm-stone': '#D7D2C8',
+        'warm-white': '#F5F3ED',
+        'surface': '#D7D2C8',
+        'on-surface': '#20251F',
+        'surface-container-lowest': '#F5F3ED',
+        'surface-container-low': '#EFECE4',
+        'surface-container': '#E6E2D8',
+        'surface-container-high': '#CFC9BD',
+        'on-surface-variant': '#434A40',
+        'muted-ink': '#4A5247',
+        'outline': '#687064',
+        'outline-variant': '#C5C0B5',
+        'success': '#235334',
+        'on-success': '#F5F3ED',
+        'success-container': '#DCE8DC',
+        'on-success-container': '#14291B',
+        'warning': '#8A5A19',
+        'on-warning': '#F5F3ED',
+        'warning-container': '#F3E7D3',
+        'on-warning-container': '#3D2607',
+        'error': '#8C2D28',
+        'on-error': '#F5F3ED',
+        'error-container': '#F4DFDD',
+        'on-error-container': '#41110F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-20': '80px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'doc-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'doc-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'doc-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: 'Manrope', 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --botanical-lime: #A3C962;
+
+      /* Precision Surface Elevation Tokens */
+      --shadow-border:
+        0px 0px 0px 1px oklch(0 0 0 / 0.06),
+        0px 1px 2px -1px oklch(0 0 0 / 0.06),
+        0px 2px 4px 0px oklch(0 0 0 / 0.04);
+      --shadow-border-hover:
+        0px 0px 0px 1px oklch(0 0 0 / 0.08),
+        0px 1px 2px -1px oklch(0 0 0 / 0.08),
+        0px 2px 4px 0px oklch(0 0 0 / 0.06);
+      --shadow-border-dark: 0 0 0 1px oklch(1 0 0 / 0.08);
+      --shadow-border-dark-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+    }
+
+    body {
+      font-family: var(--font-body);
+    }
+    .font-display, .font-headline, .font-title {
+      font-family: var(--font-display);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter {
+      animation: fadeUp 300ms var(--ease-out) both;
+    }
+
+    .hero-oversized {
+      font-size: clamp(2.85rem, 6.2vw, 5.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    .closing-oversized {
+      font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    /* Elevated Light & Dark Surfaces (forced-colors safe) */
+    .surface-elevated {
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+      transition: box-shadow 150ms ease-out;
+    }
+    .surface-elevated-dark {
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border-dark);
+      transition: box-shadow 150ms ease-out;
+    }
+
+    /* Interactive Controls & Tap Highlight Reset */
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+    button:active:not(:disabled), a[class*="inline-flex"]:active {
+      transform: scale(0.98);
+    }
+
+    /* Hover effects strictly scoped to hover-capable pointers */
+    @media (hover: hover) {
+      .surface-elevated:hover {
+        box-shadow: var(--shadow-border-hover);
+      }
+      .surface-elevated-dark:hover {
+        box-shadow: var(--shadow-border-dark-hover);
+      }
+      .btn-primary-hover:hover {
+        background-color: #14291B;
+      }
+      .btn-light-hover:hover {
+        background-color: #E5E9DF;
+      }
+      .btn-outline-dark-hover:hover {
+        border-color: #A9B9A0;
+        background-color: rgba(31, 61, 40, 0.5);
+      }
+      .nav-link-hover:hover {
+        color: #14291B;
+        border-bottom-color: #1F3D28;
+      }
+    }
+
+    /* Optical trailing-icon alignment (2px less on icon side) */
+    .optical-pe-14 { padding-inline-end: 14px; }
+    .optical-pe-18 { padding-inline-end: 18px; }
+    .optical-pe-22 { padding-inline-end: 22px; }
+    .optical-pe-30 { padding-inline-end: 30px; }
+
+    /* Non-scaling icon strokes for crisp 16px/20px rendering */
+    svg[data-lucide] * {
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Clean horizontal scroll viewport & dynamic edge fades */
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .tech-fade-left {
+      background: linear-gradient(to right, #EFECE4 0%, rgba(239, 236, 228, 0.85) 38%, rgba(239, 236, 228, 0) 100%);
+      transition: opacity 180ms ease-out;
+    }
+    .tech-fade-right {
+      background: linear-gradient(to left, #EFECE4 0%, rgba(239, 236, 228, 0.85) 38%, rgba(239, 236, 228, 0) 100%);
+      transition: opacity 180ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-enter {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      button:active:not(:disabled), a[class*="inline-flex"]:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased selection:bg-pale-sage selection:text-deep-forest overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-space-4 focus:py-space-2 focus:rounded-md focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-md">Skip to content</a>
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- HEADER — PRESERVED STRUCTURE, PRECISION POLISH -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant">
+      <div class="w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-3 flex flex-wrap items-center justify-between gap-space-4">
+        <a href="#hero" class="flex items-center gap-space-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <div class="w-9 h-9 rounded-md bg-deep-forest text-on-deep-forest flex items-center justify-center shrink-0">
+            <i data-lucide="compass" stroke-width="2" class="w-5 h-5" style="color: var(--botanical-lime);" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-deep-forest leading-none font-semibold">IdeaForge</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink mt-space-1">Botanical Intelligence Atelier</span>
+          </div>
+        </a>
+
+        <nav aria-label="Landing navigation" class="flex items-center gap-space-2 sm:gap-space-4 overflow-x-auto py-space-1">
+          <a href="#story-chapter-1" class="nav-link-hover px-space-2 sm:px-space-3 py-space-2 text-on-surface-variant border-b-2 border-transparent font-label text-label-md shrink-0">
+            Story
+          </a>
+          <a href="#story-chapter-2" class="nav-link-hover px-space-2 sm:px-space-3 py-space-2 text-on-surface-variant border-b-2 border-transparent font-label text-label-md shrink-0">
+            Ideas
+          </a>
+          <a href="#story-chapter-4" class="nav-link-hover px-space-2 sm:px-space-3 py-space-2 text-on-surface-variant border-b-2 border-transparent font-label text-label-md shrink-0">
+            Blueprints
+          </a>
+          <a href="../discover-configure/ProjectDiscoveryConfiguration.html" class="btn-primary-hover inline-flex items-center gap-space-2 ps-space-4 optical-pe-14 py-space-2 rounded-md bg-primary text-on-primary font-label text-label-md font-medium shrink-0">
+            <span>Open Studio</span>
+            <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1 w-full">
+
+      <!-- HERO — BOTANICAL FUTURISM × EXPERIMENTAL EDITORIAL -->
+      <section id="hero" class="hero-enter relative bg-deep-forest text-on-deep-forest overflow-hidden">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 pt-space-12 sm:pt-space-16 pb-space-16">
+          <!-- Top Specification Bar (Sans-Serif) -->
+          <div class="flex flex-wrap items-center justify-between gap-space-3 pb-space-6 border-b border-muted-forest font-label text-label-sm text-soft-sage tracking-wide">
+            <span class="inline-flex items-center gap-space-2 font-medium">
+              <span class="w-2 h-2 rounded-xs" style="background-color: var(--botanical-lime);" aria-hidden="true"></span>
+              <span>Botanical Digital Atelier · Spec 3.1</span>
+            </span>
+            <span>Discover → Compare → Architect → Ship</span>
+          </div>
+
+          <!-- Asymmetric Split: Oversized Headline Left + Organic Branching System Motif Right -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-12 pt-space-12 items-center">
+            <div class="lg:col-span-8 space-y-space-6">
+              <h1 data-design-text-token="display-lg" class="font-display font-semibold hero-oversized text-warm-white text-balance">
+                Your Next Big Idea Deserves a <span style="color: var(--botanical-lime);">Better Blueprint.</span>
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-pale-sage max-w-2xl leading-relaxed text-pretty">
+                Transform your technologies, interests and available time into meaningful project ideas, technical architecture and actionable development blueprints.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-space-4 pt-space-2">
+                <a href="../discover-configure/ProjectDiscoveryConfiguration.html" class="btn-light-hover inline-flex items-center gap-space-2 ps-space-6 optical-pe-22 py-space-3 rounded-md bg-warm-white text-deep-forest font-label text-label-lg font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-sage">
+                  <span>Start Building</span>
+                  <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+                <a href="#story-chapter-1" class="btn-outline-dark-hover inline-flex items-center gap-space-2 ps-space-6 optical-pe-22 py-space-3 rounded-md border border-muted-forest text-warm-white font-label text-label-lg font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-sage">
+                  <span>Explore the Process</span>
+                  <i data-lucide="arrow-down" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Custom Organic Botanical-System Branching Motif -->
+            <div class="lg:col-span-4 flex flex-col items-center lg:items-end">
+              <div class="w-full max-w-sm surface-elevated-dark bg-primary/40 rounded-lg p-space-6 space-y-space-4">
+                <div class="flex items-center justify-between font-label text-label-sm text-soft-sage">
+                  <span class="font-medium">Synthesis Graph</span>
+                  <span class="font-semibold" style="color: var(--botanical-lime);">4 Nodes</span>
+                </div>
+                <svg viewBox="0 0 300 220" class="w-full h-auto" role="img" aria-label="Organic branching diagram connecting Input Stack to 3 Project Directions, System Architecture, and 5+1 Engineering Blueprints">
+                  <path d="M 48 36 C 110 36, 110 110, 165 110" fill="none" stroke="#A9B9A0" stroke-width="1.5"></path>
+                  <path d="M 48 110 L 165 110" fill="none" stroke="#A3C962" stroke-width="1.8"></path>
+                  <path d="M 48 184 C 110 184, 110 110, 165 110" fill="none" stroke="#A9B9A0" stroke-width="1.5"></path>
+                  <path d="M 165 110 C 210 110, 215 68, 256 68" fill="none" stroke="#A3C962" stroke-width="1.8"></path>
+                  <path d="M 165 110 C 210 110, 215 152, 256 152" fill="none" stroke="#A9B9A0" stroke-width="1.5"></path>
+
+                  <circle cx="48" cy="36" r="6" fill="#35543C" stroke="#A9B9A0" stroke-width="1.5"></circle>
+                  <text x="14" y="22" fill="#A9B9A0" font-size="10" font-weight="500" font-family="DM Sans, sans-serif">Stack</text>
+
+                  <circle cx="48" cy="110" r="7" fill="#A3C962"></circle>
+                  <text x="14" y="96" fill="#F5F3ED" font-size="10" font-weight="600" font-family="DM Sans, sans-serif">Scope</text>
+
+                  <circle cx="48" cy="184" r="6" fill="#35543C" stroke="#A9B9A0" stroke-width="1.5"></circle>
+                  <text x="14" y="206" fill="#A9B9A0" font-size="10" font-weight="500" font-family="DM Sans, sans-serif">Goals</text>
+
+                  <circle cx="165" cy="110" r="14" fill="#14291B" stroke="#A3C962" stroke-width="2"></circle>
+                  <circle cx="165" cy="110" r="4" fill="#A3C962"></circle>
+                  <text x="165" y="140" text-anchor="middle" fill="#F5F3ED" font-size="10" font-weight="600" font-family="DM Sans, sans-serif">3 Ideas</text>
+
+                  <rect x="234" y="48" width="56" height="40" rx="6" fill="#14291B" stroke="#A3C962" stroke-width="1.2"></rect>
+                  <text x="262" y="72" text-anchor="middle" fill="#F5F3ED" font-size="10" font-weight="600" font-family="DM Sans, sans-serif">Arch</text>
+
+                  <rect x="234" y="132" width="56" height="40" rx="6" fill="#14291B" stroke="#A9B9A0" stroke-width="1.2"></rect>
+                  <text x="262" y="156" text-anchor="middle" fill="#A9B9A0" font-size="10" font-weight="600" font-family="DM Sans, sans-serif">5 + 1</text>
+                </svg>
+                <div class="pt-space-2 border-t border-muted-forest font-label text-label-sm text-pale-sage flex justify-between">
+                  <span>local-store → api-server</span>
+                  <span>ZIP + AGENTS.md</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Studio Index Specification Strip -->
+          <div class="mt-space-12 pt-space-6 border-t border-muted-forest grid grid-cols-1 sm:grid-cols-3 gap-space-6">
+            <div class="flex items-baseline justify-between sm:justify-start sm:gap-space-4">
+              <span class="font-display text-headline-sm font-semibold text-warm-white tabular-nums">16</span>
+              <span class="font-label text-label-md text-soft-sage">Supported Technologies</span>
+            </div>
+            <div class="flex items-baseline justify-between sm:justify-start sm:gap-space-4 sm:border-l sm:border-muted-forest sm:pl-space-6">
+              <span class="font-display text-headline-sm font-semibold text-warm-white tabular-nums">03</span>
+              <span class="font-label text-label-md text-soft-sage">Calibrated Ideas</span>
+            </div>
+            <div class="flex items-baseline justify-between sm:justify-start sm:gap-space-4 sm:border-l sm:border-muted-forest sm:pl-space-6">
+              <span class="font-display text-headline-sm font-semibold text-warm-white tabular-nums">5 + 1</span>
+              <span class="font-label text-label-md text-soft-sage">Specs + AGENTS.md</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNOLOGY INDEX: STATIC, INTERACTIVE, HORIZONTAL LAYERED CATALOG -->
+      <section aria-label="Technology Index" class="bg-surface-container-low border-b border-outline-variant">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 py-space-12 space-y-space-6">
+          <div class="flex flex-wrap items-center justify-between gap-space-4 pb-space-4 border-b border-outline-variant">
+            <div>
+              <span class="font-label text-label-sm font-semibold text-muted-forest block">Technology Catalog · Static &amp; Interactive</span>
+              <h2 class="font-headline text-headline-sm text-deep-forest mt-space-1">Built Around Your Stack.</h2>
+            </div>
+            <span class="font-label text-label-md font-medium text-primary">Synchronized with Stack Composer ↓</span>
+          </div>
+
+          <div id="tech-scroll-wrapper" class="relative">
+            <div id="tech-fade-left" class="tech-fade-left pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10 opacity-0" aria-hidden="true"></div>
+            <div id="tech-fade-right" class="tech-fade-right pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10 opacity-0" aria-hidden="true"></div>
+            <div id="tech-scroll-viewport" class="overflow-x-auto no-scrollbar touch-pan-x" tabindex="0" aria-label="Scrollable technology categories">
+              <div id="tech-index-grid" class="flex items-stretch gap-space-4 pb-space-1 w-max">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER NAVIGATION -->
+      <nav aria-label="Story chapters" class="sticky top-16 z-20 bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 py-space-3 flex items-center justify-between gap-space-6 overflow-x-auto">
+          <a href="#story-chapter-1" data-story-link="story-chapter-1" class="story-nav-item flex items-baseline gap-space-2 pb-space-1 border-b-2 border-primary text-deep-forest font-semibold shrink-0">
+            <span class="font-label text-label-md text-primary tabular-nums">01</span>
+            <span class="font-label text-label-md">Configure Your Stack</span>
+          </a>
+          <a href="#story-chapter-2" data-story-link="story-chapter-2" class="story-nav-item flex items-baseline gap-space-2 pb-space-1 border-b-2 border-transparent text-muted-ink shrink-0">
+            <span class="font-label text-label-md tabular-nums">02</span>
+            <span class="font-label text-label-md">Discover Project Ideas</span>
+          </a>
+          <a href="#story-chapter-3" data-story-link="story-chapter-3" class="story-nav-item flex items-baseline gap-space-2 pb-space-1 border-b-2 border-transparent text-muted-ink shrink-0">
+            <span class="font-label text-label-md tabular-nums">03</span>
+            <span class="font-label text-label-md">Understand the Architecture</span>
+          </a>
+          <a href="#story-chapter-4" data-story-link="story-chapter-4" class="story-nav-item flex items-baseline gap-space-2 pb-space-1 border-b-2 border-transparent text-muted-ink shrink-0">
+            <span class="font-label text-label-md tabular-nums">04</span>
+            <span class="font-label text-label-md">Generate Your Blueprint</span>
+          </a>
+        </div>
+        <div class="w-full h-1 bg-surface-container">
+          <div id="story-progress-bar" class="h-full bg-primary transition-all duration-150" style="width: 25%;"></div>
+        </div>
+      </nav>
+
+      <!-- CHAPTER 01: STACK COMPOSER (TACTILE DEVELOPER INSTRUMENT) -->
+      <section id="story-chapter-1" class="story-chapter bg-surface-container-lowest border-b border-outline-variant scroll-mt-32">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 py-space-16 space-y-space-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-end">
+            <div class="lg:col-span-8">
+              <span class="font-label text-label-md font-semibold text-primary block mb-space-2">01 — Stack Composer</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-forest text-balance">
+                Start With What You Know. Discover What You Can Build.
+              </h2>
+            </div>
+            <div class="lg:col-span-4">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Select your active technologies, calibrate complexity, and set your delivery window.
+              </p>
+            </div>
+          </div>
+
+          <!-- Instrument Console (Precision Concentric Geometry) -->
+          <div class="surface-elevated rounded-xl overflow-hidden bg-surface-container-low">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Left: Technology Selection Matrix -->
+              <div class="lg:col-span-7 p-space-6 sm:p-space-8 bg-surface-container-lowest space-y-space-6">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-space-3">
+                  <span class="font-label text-label-md font-semibold text-deep-forest">Stack Matrix</span>
+                  <span class="font-label text-label-sm text-muted-ink">Min. 1 selected</span>
+                </div>
+                <div id="stack-composer-groups" class="space-y-space-4">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Right: Segmented Configuration Controls -->
+              <div class="lg:col-span-5 p-space-6 sm:p-space-8 border-t lg:border-t-0 lg:border-l border-outline-variant space-y-space-8">
+                <div>
+                  <span class="font-label text-label-sm font-semibold text-muted-ink block mb-space-3">Difficulty</span>
+                  <div class="grid grid-cols-3 border border-outline-variant rounded-md overflow-hidden bg-surface-container-lowest" role="radiogroup" aria-label="Difficulty level">
+                    <button type="button" data-difficulty="Beginner" class="difficulty-opt py-space-2 px-space-2 font-label text-label-md text-on-surface-variant border-r border-outline-variant">Beginner</button>
+                    <button type="button" data-difficulty="Intermediate" class="difficulty-opt py-space-2 px-space-2 font-label text-label-md text-on-primary bg-primary border-r border-outline-variant">Intermediate</button>
+                    <button type="button" data-difficulty="Advanced" class="difficulty-opt py-space-2 px-space-2 font-label text-label-md text-on-surface-variant">Advanced</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="font-label text-label-sm font-semibold text-muted-ink block mb-space-3">Timeline</span>
+                  <div class="grid grid-cols-3 border border-outline-variant rounded-md overflow-hidden bg-surface-container-lowest" role="radiogroup" aria-label="Timeline duration">
+                    <button type="button" data-timeline="48h Hackathon" class="timeline-opt py-space-2 px-space-1 font-label text-label-sm whitespace-nowrap text-on-surface-variant border-r border-outline-variant">48h Hackathon</button>
+                    <button type="button" data-timeline="2–3 Weeks" class="timeline-opt py-space-2 px-space-1 font-label text-label-sm whitespace-nowrap text-on-primary bg-primary border-r border-outline-variant">2–3 Weeks</button>
+                    <button type="button" data-timeline="6–8 Weeks" class="timeline-opt py-space-2 px-space-1 font-label text-label-sm whitespace-nowrap text-on-surface-variant">6–8 Weeks</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="font-label text-label-sm font-semibold text-muted-ink block mb-space-3">Generation Mode</span>
+                  <div class="grid grid-cols-2 border border-outline-variant rounded-md overflow-hidden bg-surface-container-lowest" role="radiogroup" aria-label="Generation mode">
+                    <button type="button" data-mode="Automatic" class="mode-opt py-space-2 px-space-3 font-label text-label-md text-on-primary bg-primary border-r border-outline-variant">Automatic</button>
+                    <button type="button" data-mode="Customized" class="mode-opt py-space-2 px-space-3 font-label text-label-md text-on-surface-variant">Customized</button>
+                  </div>
+                  <p id="mode-description" class="font-body text-body-sm text-on-surface-variant mt-space-3">
+                    Synthesizes three calibrated project directions directly from your selected stack and timeframe.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Active Output Footer Bar -->
+            <div class="bg-deep-forest text-on-deep-forest px-space-6 py-space-4 flex flex-wrap items-center justify-between gap-space-4 border-t border-primary">
+              <div class="flex flex-wrap items-baseline gap-x-space-4 gap-y-space-1">
+                <span class="font-label text-label-sm font-semibold" style="color: var(--botanical-lime);">Active Output</span>
+                <span id="selected-tech-summary" class="font-body text-body-md font-medium text-warm-white">4 selected: Python, TypeScript, React, PostgreSQL</span>
+              </div>
+              <a href="../discover-configure/ProjectDiscoveryConfiguration.html" class="btn-light-hover inline-flex items-center gap-space-2 ps-space-4 optical-pe-14 py-space-2 rounded-md bg-warm-white text-deep-forest font-label text-label-md font-semibold shrink-0">
+                <span>Configure in Studio</span>
+                <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: PROJECT DISCOVERY (3 VISUALLY DISTINCT PRESENTATIONS) -->
+      <section id="story-chapter-2" class="story-chapter bg-surface-container-low border-b border-outline-variant scroll-mt-32">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 py-space-16 space-y-space-12">
+          <div class="flex flex-wrap items-end justify-between gap-space-6 pb-space-8 border-b border-outline-variant">
+            <div class="max-w-3xl">
+              <span class="font-label text-label-md font-semibold text-primary block mb-space-2">02 — Project Discovery</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-forest text-balance">
+                Three Ideas. Three Different Directions.
+              </h2>
+            </div>
+            <a href="../idea-generation/IdeaGenerationComparison.html" class="inline-flex items-center gap-space-2 font-label text-label-md font-medium text-deep-forest border-b-2 border-deep-forest pb-space-1 shrink-0">
+              <span>Compare All Directions</span>
+              <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Project 01 — Flagship Deep-Forest Presentation: FieldNote -->
+          <article class="surface-elevated-dark bg-deep-forest text-on-deep-forest rounded-xl p-space-8 sm:p-space-12 grid grid-cols-1 lg:grid-cols-12 gap-space-8 items-center">
+            <div class="lg:col-span-3 space-y-space-2">
+              <span class="font-display font-semibold text-display-lg leading-none tabular-nums block" style="color: var(--botanical-lime);">01</span>
+              <span class="font-label text-label-md font-semibold text-soft-sage block">Local-First Build</span>
+              <span class="font-body text-body-sm text-pale-sage block">Intermediate · 3 Weeks</span>
+            </div>
+            <div class="lg:col-span-6 space-y-space-4">
+              <h3 class="font-headline text-headline-md text-warm-white">FieldNote — Offline-First Ecological Survey Kit</h3>
+              <p class="font-body text-body-md text-pale-sage leading-relaxed">
+                Capture habitat samples in zero-signal reserves using IndexedDB, then reconcile clean datasets via idempotent FastAPI batch sync. Built for reliable field capture with a clear, manageable architecture.
+              </p>
+              <div class="font-label text-label-sm font-medium text-soft-sage pt-space-2">
+                React · TypeScript · IndexedDB · FastAPI · PostgreSQL
+              </div>
+            </div>
+            <div class="lg:col-span-3 flex lg:justify-end">
+              <a href="../idea-generation/IdeaGenerationComparison.html" class="btn-light-hover inline-flex items-center gap-space-2 ps-space-6 optical-pe-22 py-space-3 rounded-md bg-warm-white text-deep-forest font-label text-label-lg font-semibold whitespace-nowrap shrink-0">
+                <span>Explore Direction</span>
+                <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 02 — Focused Utility Split Presentation: ClauseLens -->
+          <article class="surface-elevated bg-surface-container-lowest rounded-lg p-space-6 sm:p-space-8 grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-center">
+            <div class="lg:col-span-4 lg:border-r lg:border-outline-variant lg:pr-space-6 space-y-space-2">
+              <span class="font-label text-label-md font-semibold text-primary block">02 · Focused Developer Utility</span>
+              <span class="font-body text-body-sm text-muted-ink block">Beginner-Friendly · 2 Weeks</span>
+              <div class="pt-space-2 font-label text-label-sm font-medium text-deep-forest">TypeScript · React · Python · PostgreSQL</div>
+            </div>
+            <div class="lg:col-span-5 space-y-space-2">
+              <h3 class="font-headline text-headline-sm text-deep-forest">ClauseLens — Open-Source License Analyzer</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Inspect package manifests and translate SPDX license obligations into clear engineering checklists before dependencies ship.
+              </p>
+            </div>
+            <div class="lg:col-span-3 flex lg:justify-end">
+              <a href="../idea-generation/IdeaGenerationComparison.html" class="inline-flex items-center gap-space-2 font-label text-label-md font-medium text-primary border-b-2 border-primary pb-space-1">
+                <span>Explore Direction</span>
+                <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 03 — Architectural Stretch Presentation: PulseGrid -->
+          <article class="bg-pale-sage/60 border-l-4 border-deep-forest rounded-r-lg p-space-6 sm:p-space-8 grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-start">
+            <div class="lg:col-span-8 space-y-space-3">
+              <div class="flex flex-wrap items-baseline gap-space-4">
+                <span class="font-label text-label-md font-semibold text-deep-forest">03 · Ambitious Stretch Architecture</span>
+                <span class="font-label text-label-sm font-medium text-muted-forest">Advanced · 6 Weeks</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-deep-forest">PulseGrid — Study-Space &amp; Microgrid Advisor</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-2xl">
+                Forecast hourly room occupancy and campus electricity demand with scikit-learn telemetry pipelines, designed to explore distributed data ingestion and modeling.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-col lg:items-end justify-between gap-space-4 h-full">
+              <span class="font-label text-label-sm font-medium text-deep-forest lg:text-right">Python · scikit-learn · PostgreSQL · React</span>
+              <a href="../idea-generation/IdeaGenerationComparison.html" class="inline-flex items-center gap-space-2 font-label text-label-md font-medium text-deep-forest border-b-2 border-deep-forest pb-space-1">
+                <span>Explore Direction</span>
+                <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: ARCHITECTURE BLUEPRINT -->
+      <section id="story-chapter-3" class="story-chapter bg-surface-container-lowest border-b border-outline-variant scroll-mt-32">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 py-space-16 space-y-space-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-end pb-space-8 border-b border-outline-variant">
+            <div class="lg:col-span-8">
+              <span class="font-label text-label-md font-semibold text-primary block mb-space-2">03 — Architecture Blueprint</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-forest text-balance">
+                An Idea Is Only the Beginning. Architecture Makes It Real.
+              </h2>
+            </div>
+            <div class="lg:col-span-4 lg:text-right">
+              <a href="../project-deep-dive/ProjectDeepDiveWorkspace.html" class="inline-flex items-center gap-space-2 font-label text-label-md font-medium text-primary border-b-2 border-primary pb-space-1">
+                <span>Open Deep Dive Workspace</span>
+                <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Botanical Systems Engineering: System Boundary Diagram -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-6 sm:p-space-8 space-y-space-8">
+            <div class="flex flex-wrap items-end justify-between gap-space-4 pb-space-4 border-b border-outline-variant">
+              <div>
+                <span class="font-label text-label-sm font-semibold text-muted-forest block">System Boundary Diagram</span>
+                <h3 class="font-title text-title-lg font-semibold text-deep-forest mt-space-1">Offline-First Synchronization Pipeline</h3>
+              </div>
+              <div class="inline-flex items-center gap-space-2 px-space-3 py-space-1 rounded-sm bg-pale-sage border border-soft-sage text-deep-forest font-label text-label-sm font-semibold">
+                <span class="w-1.5 h-1.5 rounded-xs bg-primary" aria-hidden="true"></span>
+                <span>UUIDv4</span>
+              </div>
+            </div>
+
+            <!-- Continuous Architecture Pathway (Horizontal on Desktop, Vertical on Mobile) -->
+            <div class="flex flex-col md:flex-row md:items-stretch gap-0">
+              <!-- Module 01: Client Edge -->
+              <div class="flex-1 surface-elevated bg-surface-container-lowest border border-outline-variant rounded-lg p-space-6 flex flex-col justify-between gap-space-4">
+                <div class="flex items-center justify-between gap-space-2 pb-space-3 border-b border-outline-variant">
+                  <span class="font-label text-label-sm font-semibold text-primary">Module 01</span>
+                  <span class="font-label text-label-sm text-muted-ink">Client Edge</span>
+                </div>
+                <div class="space-y-space-2">
+                  <h4 class="font-title text-title-md text-deep-forest font-semibold">local-store/</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">IndexedDB offline sample queue &amp; templates.</p>
+                </div>
+              </div>
+
+              <!-- Integrated Connector 01 -> 02 -->
+              <div class="flex md:flex-col items-center justify-center py-space-2 md:py-0 md:px-space-2 shrink-0" aria-hidden="true">
+                <!-- Desktop Horizontal Pathway -->
+                <div class="hidden md:flex items-center">
+                  <span class="w-3 h-0.5 bg-outline"></span>
+                  <svg class="w-5 h-3 text-primary" viewBox="0 0 20 12" fill="none">
+                    <path d="M0 6H18M18 6L13 1.5M18 6L13 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+                  </svg>
+                  <span class="w-2 h-0.5 bg-primary"></span>
+                </div>
+                <!-- Mobile Vertical Pathway -->
+                <div class="flex md:hidden flex-col items-center">
+                  <span class="w-0.5 h-3 bg-outline"></span>
+                  <svg class="w-3 h-5 text-primary" viewBox="0 0 12 20" fill="none">
+                    <path d="M6 0V18M6 18L1.5 13M6 18L10.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Module 02: Central Visual Anchor (Deep Forest + Botanical Lime) -->
+              <div class="flex-1 surface-elevated-dark bg-deep-forest text-on-deep-forest rounded-lg p-space-6 border-t-2 flex flex-col justify-between gap-space-4" style="border-top-color: var(--botanical-lime);">
+                <div class="flex items-center justify-between gap-space-2 pb-space-3 border-b border-muted-forest">
+                  <span class="font-label text-label-sm font-semibold" style="color: var(--botanical-lime);">Module 02</span>
+                  <span class="font-label text-label-sm text-soft-sage">Orchestration</span>
+                </div>
+                <div class="space-y-space-2">
+                  <h4 class="font-title text-title-md text-warm-white font-semibold">sync-engine/</h4>
+                  <p class="font-body text-body-sm text-pale-sage leading-relaxed">Reconnect backoff &amp; idempotent batch worker.</p>
+                </div>
+              </div>
+
+              <!-- Integrated Connector 02 -> 03 -->
+              <div class="flex md:flex-col items-center justify-center py-space-2 md:py-0 md:px-space-2 shrink-0" aria-hidden="true">
+                <!-- Desktop Horizontal Pathway -->
+                <div class="hidden md:flex items-center">
+                  <span class="w-2 h-0.5 bg-primary"></span>
+                  <svg class="w-5 h-3 text-primary" viewBox="0 0 20 12" fill="none">
+                    <path d="M0 6H18M18 6L13 1.5M18 6L13 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+                  </svg>
+                  <span class="w-3 h-0.5 bg-outline"></span>
+                </div>
+                <!-- Mobile Vertical Pathway -->
+                <div class="flex md:hidden flex-col items-center">
+                  <span class="w-0.5 h-3 bg-primary"></span>
+                  <svg class="w-3 h-5 text-primary" viewBox="0 0 12 20" fill="none">
+                    <path d="M6 0V18M6 18L1.5 13M6 18L10.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Module 03: Persistence -->
+              <div class="flex-1 surface-elevated bg-surface-container-lowest border border-outline-variant rounded-lg p-space-6 flex flex-col justify-between gap-space-4">
+                <div class="flex items-center justify-between gap-space-2 pb-space-3 border-b border-outline-variant">
+                  <span class="font-label text-label-sm font-semibold text-primary">Module 03</span>
+                  <span class="font-label text-label-sm text-muted-ink">Persistence</span>
+                </div>
+                <div class="space-y-space-2">
+                  <h4 class="font-title text-title-md text-deep-forest font-semibold">api-server/</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">FastAPI validation, PostgreSQL &amp; CSV exporter.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-space-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-space-2 font-label text-label-sm text-muted-ink">
+              <span>Boundary Contract: local-store/ → sync-engine/ → api-server/</span>
+              <span>Deterministic Client Keys · Zero Duplicate Writes</span>
+            </div>
+          </div>
+
+          <!-- 5 Architecture Deep-Dive Topics -->
+          <div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+            <div class="py-space-4 grid grid-cols-1 sm:grid-cols-12 gap-space-3 items-baseline">
+              <span class="sm:col-span-4 font-title text-title-md font-semibold text-deep-forest">01 — Problem Background</span>
+              <p class="sm:col-span-8 font-body text-body-md text-on-surface-variant text-balance">Documents why outdoor field labs lose observation records offline and how local-first capture eliminates sync loss.</p>
+            </div>
+            <div class="py-space-4 grid grid-cols-1 sm:grid-cols-12 gap-space-3 items-baseline">
+              <span class="sm:col-span-4 font-title text-title-md font-semibold text-deep-forest">02 — User Journeys</span>
+              <p class="sm:col-span-8 font-body text-body-md text-on-surface-variant">Maps 3-tap student sample capture, queued IndexedDB persistence, and teaching-assistant CSV export.</p>
+            </div>
+            <div class="py-space-4 grid grid-cols-1 sm:grid-cols-12 gap-space-3 items-baseline">
+              <span class="sm:col-span-4 font-title text-title-md font-semibold text-deep-forest">03 — Prioritized Features</span>
+              <p class="sm:col-span-8 font-body text-body-md text-on-surface-variant">Separates P0 core offline sync requirements from P1 GeoJSON export enhancements.</p>
+            </div>
+            <div class="py-space-4 grid grid-cols-1 sm:grid-cols-12 gap-space-3 items-baseline">
+              <span class="sm:col-span-4 font-title text-title-md font-semibold text-deep-forest">04 — Module Boundaries</span>
+              <p class="sm:col-span-8 font-body text-body-md text-on-surface-variant">Enforces strict ownership across local-store, sync-engine, and api-server.</p>
+            </div>
+            <div class="py-space-4 grid grid-cols-1 sm:grid-cols-12 gap-space-3 items-baseline">
+              <span class="sm:col-span-4 font-title text-title-md font-semibold text-deep-forest">05 — Scope and Limitations</span>
+              <p class="sm:col-span-8 font-body text-body-md text-on-surface-variant">Explicitly bounds v1 to single-author records while deferring multi-user conflict resolution UI.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: DOCUMENT EXPLORER (100% SANS-SERIF WORKSPACE) -->
+      <section id="story-chapter-4" class="story-chapter bg-surface-container-low border-b border-outline-variant scroll-mt-32">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 py-space-16 space-y-space-12">
+          <div class="flex flex-wrap items-end justify-between gap-space-6 pb-space-8 border-b border-outline-variant">
+            <div class="max-w-3xl">
+              <span class="font-label text-label-md font-semibold text-primary block mb-space-2">04 — Document Explorer</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-forest text-balance">
+                From Clear Thinking To Your First Commit.
+              </h2>
+            </div>
+            <a href="../documentation-studio/DocumentationAndAgentHandoff.html" class="btn-primary-hover inline-flex items-center gap-space-2 ps-space-4 optical-pe-14 py-space-2 rounded-md bg-primary text-on-primary font-label text-label-md font-medium shrink-0">
+              <span>Download ZIP &amp; Open Studio</span>
+              <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-8 items-stretch">
+            <!-- Left: Project File Index -->
+            <div class="lg:col-span-5 surface-elevated bg-surface-container-lowest rounded-xl divide-y divide-outline-variant overflow-hidden" id="doc-index-list">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Right: Refined Botanical Document Viewer (100% Sans-Serif) -->
+            <div class="lg:col-span-7 surface-elevated-dark bg-deep-forest text-on-deep-forest rounded-xl overflow-hidden flex flex-col justify-between">
+              <div class="px-space-6 py-space-4 bg-primary/40 border-b border-muted-forest flex items-center justify-between gap-space-4">
+                <div class="flex items-center gap-space-3">
+                  <span class="w-2.5 h-2.5 rounded-xs" style="background-color: var(--botanical-lime);" aria-hidden="true"></span>
+                  <h3 id="preview-doc-title" class="font-title text-title-md font-semibold text-warm-white">PRD.md</h3>
+                  <span id="preview-doc-tag" class="font-label text-label-sm font-medium text-soft-sage">Core Spec 01</span>
+                </div>
+                <button type="button" id="copy-doc-btn" class="inline-flex items-center gap-space-2 px-space-3 py-space-1 rounded border border-muted-forest text-warm-white font-label text-label-sm font-medium">
+                  <i data-lucide="copy" stroke-width="2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <div id="preview-doc-body" class="p-space-6 font-body text-body-md text-pale-sage leading-relaxed flex-1 space-y-space-3"></div>
+
+              <div class="px-space-6 py-space-3 border-t border-muted-forest flex flex-wrap items-center justify-between gap-space-2 font-body text-body-sm text-soft-sage">
+                <span>5 Core Blueprints (ZIP) + Separate AGENTS.md</span>
+                <a href="../documentation-studio/DocumentationAndAgentHandoff.html" class="text-warm-white border-b border-soft-sage font-label text-label-sm font-medium">Open Full Viewer →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CALL TO ACTION: MEMORABLE DEEP-FOREST ENDING -->
+      <section class="bg-deep-forest text-warm-white">
+        <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 py-space-20 space-y-space-16">
+          <div class="max-w-4xl space-y-space-6">
+            <h2 class="font-display font-semibold closing-oversized text-warm-white text-balance">
+              Good Ideas Deserve <span style="color: var(--botanical-lime);">Great Execution.</span>
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-pale-sage max-w-2xl leading-relaxed text-pretty">
+              Stop collecting ideas. Start building something meaningful, with a clear direction and a blueprint that takes you forward.
+            </p>
+            <div class="pt-space-4">
+              <a href="../discover-configure/ProjectDiscoveryConfiguration.html" class="btn-light-hover inline-flex items-center gap-space-3 ps-space-8 optical-pe-30 py-space-4 rounded-md bg-warm-white text-deep-forest font-label text-label-lg font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-sage">
+                <span>Start Your Project</span>
+                <i data-lucide="arrow-right" stroke-width="2" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-space-12 border-t border-muted-forest flex flex-wrap items-baseline justify-between gap-space-4">
+            <span class="font-display text-title-md sm:text-headline-sm font-semibold text-soft-sage tracking-wide">IDEAS → STRUCTURE → EXECUTION</span>
+            <span class="font-label text-label-sm text-soft-sage">IdeaForge Atelier</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest py-space-6">
+      <div class="w-full max-w-[1360px] mx-auto px-space-4 sm:px-space-8 lg:px-space-12 flex flex-wrap items-center justify-between gap-space-4">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-ink">IdeaForge · Botanical Intelligence Atelier</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink">Discover → Compare → Deep Dive → Document &amp; Ship</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SUPPORTED_TECH = [
+      { name: 'Python', color: '#3776AB', icon: 'terminal', group: 'Backend' },
+      { name: 'TypeScript', color: '#3178C6', icon: 'code-2', group: 'Frontend' },
+      { name: 'React', color: '#087EA4', icon: 'layout-grid', group: 'Frontend' },
+      { name: 'Next.js', color: '#14291B', icon: 'globe', group: 'Frontend' },
+      { name: 'FastAPI', color: '#009688', icon: 'zap', group: 'Backend' },
+      { name: 'Node.js', color: '#339933', icon: 'server', group: 'Backend' },
+      { name: 'PostgreSQL', color: '#4169E1', icon: 'database', group: 'Database' },
+      { name: 'SQLite', color: '#003B57', icon: 'hard-drive', group: 'Database' },
+      { name: 'PyTorch', color: '#EE4C2C', icon: 'cpu', group: 'Backend' },
+      { name: 'scikit-learn', color: '#F7931E', icon: 'bar-chart-3', group: 'Backend' },
+      { name: 'React Native', color: '#087EA4', icon: 'smartphone', group: 'Frontend' },
+      { name: 'Flutter', color: '#02569B', icon: 'tablet-smartphone', group: 'Frontend' },
+      { name: 'AWS', color: '#D97706', icon: 'cloud', group: 'Infrastructure' },
+      { name: 'Docker', color: '#2496ED', icon: 'box', group: 'Infrastructure' },
+      { name: 'Git & GitHub', color: '#F05032', icon: 'git-branch', group: 'Infrastructure' },
+      { name: 'Tailwind CSS', color: '#06B6D4', icon: 'palette', group: 'Frontend' }
+    ];
+
+    const selectedTech = new Set(['Python', 'TypeScript', 'React', 'PostgreSQL']);
+
+    function toggleTech(name) {
+      if (selectedTech.has(name)) {
+        if (selectedTech.size > 1) selectedTech.delete(name);
+      } else {
+        selectedTech.add(name);
+      }
+      renderTechIndex();
+      renderStackComposer();
+    }
+
+    function renderTechIndex() {
+      const grid = document.getElementById('tech-index-grid');
+      if (!grid) return;
+      const groups = ['Frontend', 'Backend', 'Database', 'Infrastructure'];
+      grid.innerHTML = groups.map((group, idx) => {
+        const items = SUPPORTED_TECH.filter(t => t.group === group);
+        const count = items.filter(t => selectedTech.has(t.name)).length;
+        return `
+          <div class="w-[310px] sm:w-[360px] shrink-0 bg-surface-container-lowest surface-elevated rounded-lg p-space-6 flex flex-col justify-between gap-space-4">
+            <div class="flex items-baseline justify-between gap-space-3 pb-space-3 border-b border-outline-variant">
+              <div class="flex items-baseline gap-space-2">
+                <span class="font-label text-label-sm font-semibold text-primary tabular-nums">0${idx + 1}</span>
+                <span class="font-title text-title-md text-deep-forest font-semibold">${group}</span>
+              </div>
+              <span class="font-label text-label-sm text-muted-ink tabular-nums">${count}/${items.length} active</span>
+            </div>
+            <div class="flex flex-wrap gap-space-2">
+              ${items.map(t => {
+                const isSelected = selectedTech.has(t.name);
+                return `
+                  <button type="button" data-tech-index="${t.name}" aria-pressed="${isSelected}" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-md border ${isSelected ? 'bg-deep-forest border-deep-forest text-warm-white font-semibold' : 'bg-surface-container-low border-outline-variant text-on-surface'}">
+                    <span class="w-2 h-2 rounded-xs shrink-0" style="background-color: ${t.color};"></span>
+                    <span class="relative z-10 font-body text-body-sm">${t.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-tech-index]').forEach(btn => {
+        btn.addEventListener('click', () => toggleTech(btn.dataset.techIndex));
+      });
+      if (typeof updateTechFades === 'function') updateTechFades();
+    }
+
+    const techViewport = document.getElementById('tech-scroll-viewport');
+    const techFadeLeft = document.getElementById('tech-fade-left');
+    const techFadeRight = document.getElementById('tech-fade-right');
+
+    function updateTechFades() {
+      if (!techViewport || !techFadeLeft || !techFadeRight) return;
+      const maxScroll = Math.max(0, techViewport.scrollWidth - techViewport.clientWidth);
+      if (maxScroll <= 2) {
+        techFadeLeft.style.opacity = '0';
+        techFadeRight.style.opacity = '0';
+        return;
+      }
+      const leftRatio = Math.min(1, techViewport.scrollLeft / 36);
+      const rightRatio = Math.min(1, (maxScroll - techViewport.scrollLeft) / 36);
+      techFadeLeft.style.opacity = techViewport.scrollLeft <= 2 ? '0' : leftRatio.toFixed(2);
+      techFadeRight.style.opacity = techViewport.scrollLeft >= maxScroll - 2 ? '0' : rightRatio.toFixed(2);
+    }
+
+    (function initTechAutoScroll() {
+      if (!techViewport) return;
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let isPaused = false;
+      let direction = 1; // 1 = left-to-right, -1 = right-to-left
+      let endPauseUntil = (typeof performance !== 'undefined' ? performance.now() : 0) + 2200;
+      let resumeTimer = null;
+      let lastTime = null;
+      let exactScroll = 0;
+
+      const pauseNow = () => {
+        isPaused = true;
+        if (resumeTimer) clearTimeout(resumeTimer);
+      };
+
+      const scheduleResume = (delayMs) => {
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => {
+          exactScroll = techViewport.scrollLeft;
+          isPaused = false;
+          lastTime = null;
+        }, delayMs);
+      };
+
+      techViewport.addEventListener('mouseenter', pauseNow);
+      techViewport.addEventListener('mouseleave', () => scheduleResume(600));
+      techViewport.addEventListener('focusin', pauseNow);
+      techViewport.addEventListener('focusout', () => scheduleResume(800));
+      techViewport.addEventListener('pointerdown', pauseNow);
+      techViewport.addEventListener('pointerup', () => scheduleResume(1800));
+      techViewport.addEventListener('touchstart', pauseNow, { passive: true });
+      techViewport.addEventListener('touchend', () => scheduleResume(1800), { passive: true });
+      techViewport.addEventListener('wheel', () => {
+        pauseNow();
+        scheduleResume(1800);
+      }, { passive: true });
+
+      techViewport.addEventListener('scroll', () => {
+        if (isPaused) exactScroll = techViewport.scrollLeft;
+        updateTechFades();
+      }, { passive: true });
+
+      window.addEventListener('resize', updateTechFades);
+
+      function step(now) {
+        if (!reducedMotionQuery.matches && !isPaused) {
+          const maxScroll = Math.max(0, techViewport.scrollWidth - techViewport.clientWidth);
+          if (maxScroll > 2) {
+            if (lastTime === null) lastTime = now;
+            const dt = Math.min(48, now - lastTime);
+            lastTime = now;
+
+            if (now >= endPauseUntil) {
+              exactScroll += direction * (dt * 0.028);
+              if (exactScroll >= maxScroll) {
+                exactScroll = maxScroll;
+                direction = -1;
+                endPauseUntil = now + 1100;
+              } else if (exactScroll <= 0) {
+                exactScroll = 0;
+                direction = 1;
+                endPauseUntil = now + 1100;
+              }
+              techViewport.scrollLeft = exactScroll;
+              updateTechFades();
+            }
+          }
+        } else {
+          lastTime = null;
+        }
+        requestAnimationFrame(step);
+      }
+
+      updateTechFades();
+      requestAnimationFrame(step);
+    })();
+
+    function renderStackComposer() {
+      const container = document.getElementById('stack-composer-groups');
+      const summary = document.getElementById('selected-tech-summary');
+      if (!container) return;
+
+      const groups = ['Frontend', 'Backend', 'Database', 'Infrastructure'];
+      container.innerHTML = groups.map(group => {
+        const items = SUPPORTED_TECH.filter(t => t.group === group);
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-space-3 pb-space-3 border-b border-outline-variant last:border-b-0 last:pb-0">
+            <span class="sm:w-32 shrink-0 font-label text-label-sm font-semibold text-muted-ink">${group}</span>
+            <div class="flex flex-wrap gap-space-2">
+              ${items.map(t => {
+                const isSelected = selectedTech.has(t.name);
+                return `
+                  <button type="button" data-tech="${t.name}" aria-pressed="${isSelected}" class="inline-flex items-center gap-space-2 px-space-3 py-space-1 rounded border ${isSelected ? 'bg-pale-sage border-primary text-deep-forest font-semibold' : 'bg-surface-container-low border-outline-variant text-on-surface-variant'}">
+                    <span class="w-2 h-2 rounded-xs shrink-0" style="background-color: ${t.color};"></span>
+                    <span class="font-body text-body-sm">${t.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (summary) {
+        const list = Array.from(selectedTech);
+        summary.textContent = `${list.length} selected: ${list.join(', ')}`;
+      }
+
+      container.querySelectorAll('[data-tech]').forEach(btn => {
+        btn.addEventListener('click', () => toggleTech(btn.dataset.tech));
+      });
+    }
+
+    // Difficulty, Timeline, Mode interactions
+    document.querySelectorAll('.difficulty-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.difficulty-opt').forEach(b => {
+          b.className = 'difficulty-opt py-space-2 px-space-2 font-label text-label-md text-on-surface-variant border-r border-outline-variant last:border-r-0';
+        });
+        btn.className = 'difficulty-opt py-space-2 px-space-2 font-label text-label-md text-on-primary bg-primary border-r border-outline-variant last:border-r-0';
+      });
+    });
+
+    document.querySelectorAll('.timeline-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.timeline-opt').forEach(b => {
+          b.className = 'timeline-opt py-space-2 px-space-1 font-label text-label-sm whitespace-nowrap text-on-surface-variant border-r border-outline-variant last:border-r-0';
+        });
+        btn.className = 'timeline-opt py-space-2 px-space-1 font-label text-label-sm whitespace-nowrap text-on-primary bg-primary border-r border-outline-variant last:border-r-0';
+      });
+    });
+
+    const modeDesc = document.getElementById('mode-description');
+    document.querySelectorAll('.mode-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-opt').forEach(b => {
+          b.className = 'mode-opt py-space-2 px-space-3 font-label text-label-md text-on-surface-variant border-r border-outline-variant last:border-r-0';
+        });
+        btn.className = 'mode-opt py-space-2 px-space-3 font-label text-label-md text-on-primary bg-primary border-r border-outline-variant last:border-r-0';
+        if (modeDesc) {
+          modeDesc.textContent = btn.dataset.mode === 'Automatic'
+            ? 'Synthesizes three calibrated project directions directly from your selected stack and timeframe.'
+            : 'Adds your target problem domain, constraints, and learning goals to steer idea generation.';
+        }
+      });
+    });
+
+    // Chapter 04 Document Explorer (Formatted Sans-Serif Preview)
+    const DOCS = [
+      {
+        file: 'PRD.md',
+        tag: 'Core Spec 01',
+        desc: 'Product requirements, user stories & acceptance criteria.',
+        icon: 'file-text',
+        preview: '# FieldNote — Product Requirements\n\n## Core Objective\nZero-signal ecological sample capture with deterministic offline queue.\n\n## Acceptance Criteria\n- Record habitat sample in <= 3 taps\n- Persist locally in IndexedDB\n- Idempotent UUIDv4 batch sync'
+      },
+      {
+        file: 'BRAIN.md',
+        tag: 'Core Spec 02',
+        desc: 'Core project context, decisions & risk log.',
+        icon: 'book-open',
+        preview: '# BRAIN.md — Project Context\n\n## Key Architectural Decisions\n1. Local-first IndexedDB store is source of truth in field.\n2. Server deduplicates via client-generated UUIDv4.\n3. Export pipeline targets clean CSV for TA grading.'
+      },
+      {
+        file: 'ARCHITECTURE.md',
+        tag: 'Core Spec 03',
+        desc: 'System boundaries, API contracts & data model.',
+        icon: 'layers',
+        preview: '# ARCHITECTURE.md\n\n## Module Boundaries\n- local-store/  -> IndexedDB schema & templates\n- sync-engine/  -> Reconnect backoff & batch retry\n- api-server/   -> FastAPI validation & PostgreSQL'
+      },
+      {
+        file: 'PLAN.md',
+        tag: 'Core Spec 04',
+        desc: 'Multi-week development roadmap & milestones.',
+        icon: 'kanban',
+        preview: '# PLAN.md — 3-Week Roadmap\n\n- Week 1: IndexedDB store + 3-tap capture UI\n- Week 2: FastAPI batch endpoint + UUIDv4 idempotency\n- Week 3: CSV exporter + offline verification suite'
+      },
+      {
+        file: 'PLAN-DAY.md',
+        tag: 'Core Spec 05',
+        desc: 'Daily execution checklist & verification steps.',
+        icon: 'calendar-days',
+        preview: '# PLAN-DAY.md — Day 01\n\n- Initialize React + TypeScript workspace\n- Define SampleRecord schema with UUIDv4 key\n- Verify offline write/read roundtrip in browser'
+      },
+      {
+        file: 'AGENTS.md',
+        tag: 'Separate Agent Handoff',
+        desc: 'AI coding-agent instructions & repository guardrails.',
+        icon: 'terminal-square',
+        preview: '# AGENTS.md — Coding Agent Contract\n\n## Guardrails\n- Never mutate synced_at on client.\n- Run pytest and npm test before every commit.\n- Keep sync-engine pure and testable offline.'
+      }
+    ];
+
+    let activeDocIndex = 0;
+
+    function formatPreviewHtml(raw) {
+      return raw.split('\n').map(line => {
+        if (line.startsWith('# ')) {
+          return `<h4 class="font-title text-title-md font-semibold text-warm-white">${line.slice(2)}</h4>`;
+        }
+        if (line.startsWith('## ')) {
+          return `<h5 class="font-label text-label-md font-semibold text-soft-sage pt-space-2">${line.slice(3)}</h5>`;
+        }
+        if (line.startsWith('- ') || /^\d+\.\s/.test(line)) {
+          return `<p class="font-body text-body-md text-pale-sage pl-space-4 border-l border-muted-forest">${line.replace(/^- /, '')}</p>`;
+        }
+        if (!line.trim()) return '';
+        return `<p class="font-body text-body-md text-pale-sage">${line}</p>`;
+      }).join('');
+    }
+
+    function renderDocIndex() {
+      const list = document.getElementById('doc-index-list');
+      const tag = document.getElementById('preview-doc-tag');
+      const title = document.getElementById('preview-doc-title');
+      const body = document.getElementById('preview-doc-body');
+      if (!list) return;
+
+      list.innerHTML = DOCS.map((d, idx) => {
+        const active = idx === activeDocIndex;
+        return `
+          <button type="button" data-doc-idx="${idx}" class="w-full p-space-4 flex items-center justify-between gap-space-4 text-left ${active ? 'bg-pale-sage/70 border-l-4 border-primary' : ''}">
+            <div class="flex items-start gap-space-3 min-w-0">
+              <i data-lucide="${d.icon}" stroke-width="${active ? '2' : '1.5'}" class="w-4 h-4 mt-space-1 ${active ? 'text-primary' : 'text-muted-ink'} shrink-0" aria-hidden="true"></i>
+              <div>
+                <div class="flex flex-wrap items-baseline gap-space-3">
+                  <span class="font-title text-title-md font-semibold text-deep-forest">${d.file}</span>
+                  <span class="font-label text-label-sm font-medium text-muted-forest">${d.tag}</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant block mt-space-1">${d.desc}</span>
+              </div>
+            </div>
+            <span class="font-label text-label-sm font-semibold ${active ? 'text-primary' : 'text-muted-ink'} shrink-0">${active ? 'Active' : 'View'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const current = DOCS[activeDocIndex];
+      if (tag) tag.textContent = current.tag;
+      if (title) title.textContent = current.file;
+      if (body) body.innerHTML = formatPreviewHtml(current.preview);
+
+      if (window.lucide) lucide.createIcons();
+
+      list.querySelectorAll('[data-doc-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDocIndex = Number(btn.dataset.docIdx);
+          renderDocIndex();
+        });
+      });
+    }
+
+    const copyBtn = document.getElementById('copy-doc-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const text = DOCS[activeDocIndex].preview;
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        const span = copyBtn.querySelector('span');
+        if (span) {
+          span.textContent = 'Copied';
+          setTimeout(() => { span.textContent = 'Copy'; }, 1400);
+        }
+      });
+    }
+
+    renderTechIndex();
+    renderStackComposer();
+    renderDocIndex();
+    if (window.lucide) lucide.createIcons();
+
+    // Scroll Story Navigation & Reading Progress
+    const storyLinks = document.querySelectorAll('.story-nav-item');
+    const chapters = document.querySelectorAll('.story-chapter');
+    const progressBar = document.getElementById('story-progress-bar');
+
+    if ('IntersectionObserver' in window && chapters.length) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            const index = Array.from(chapters).findIndex(c => c.id === id);
+            if (progressBar && index >= 0) {
+              progressBar.style.width = `${((index + 1) / chapters.length) * 100}%`;
+            }
+            storyLinks.forEach(link => {
+              const active = link.dataset.storyLink === id;
+              link.className = active
+                ? 'story-nav-item flex items-baseline gap-space-2 pb-space-1 border-b-2 border-primary text-deep-forest font-semibold shrink-0'
+                : 'story-nav-item flex items-baseline gap-space-2 pb-space-1 border-b-2 border-transparent text-muted-ink shrink-0';
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+
+      chapters.forEach(ch => navObserver.observe(ch));
+    }
+  </script>
+
+
+</body></html>

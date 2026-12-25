@@ -1,0 +1,677 @@
+﻿{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "id": "d97f3c28159e4ccabcb21c92764e87da",
+    "project": "4868431929765093744",
+    "title": "Project",
+    "device": "DESKTOP",
+    "screenType": "DESIGN",
+    "canvasUrl": "https://stitch.google.com/projects/4868431929765093744?node-id=d97f3c28159e4ccabcb21c92764e87da",
+    "imageUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/3d36961282c64504a5596e24deeedbc9:download",
+    "htmlCode": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/fcceef1537354c47b4501f454e499e69:download",
+      "mimeType": "text/html",
+      "name": "projects/4868431929765093744/files/fcceef1537354c47b4501f454e499e69"
+    },
+    "ready": true,
+    "rawScreen": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Precision Instrument Atelier",
+                    "styleGuidelines": "## Brand & Style\n\nThe design system establishes a high-performance advisory console designed for orchestrating and evaluating capstone AI projects. The target audience encompasses researchers, senior engineering mentors, and thesis advisors who require absolute analytical rigor, rapid navigation, and zero cognitive fatigue. \n\nThe aesthetic is grounded in a \"Precision Instrument on Cool Paper\" paradigm—combining the exactitude of archival scientific drafting tools with the modern utility of minimalist developer workspaces. Every element serves an explicit structural purpose. \n\n- **Primary Visual Tone:** Cool architectural drafting, flat planes, tactile precision, deliberate restraint.\n- **Rules of Engagement:** Flat surfaces exclusively. Absolute absence of gradients, blur-based drop shadows, decorative illustrations, rounded pill containers, and emoji. Contrast and structure are communicated solely via physical placement, hairline dividers, weight hierarchy, and a singular, disciplined vermilion signal accent.\n\n## Layout & Spacing\n\nThe workspace uses a deterministic desktop grid architecture anchored at 1440px wide:\n\n- **Fixed Vertical Filing Rail:** Positioned on the extreme left at exactly 76px width with an ink background (`#101418`). It holds vertically stacked navigation cells composed of a 16px icon and 9px uppercase label, each with a fixed height of 64px.\n- **Top Utility Shelf:** A fixed 48px hairline-bordered bar running horizontally across the top from the edge of the filing rail to the right viewport border.\n- **Analytical Grid:** The content area operates on an explicit layout grid:\n  - Base Layout: Primary panel column (default 65% width) paired with an analytical inspector sidebar (35% width).\n  - Gutters and Hairline Divisions: Sub-regions are separated by strict 1px rules (`#D6DAE0`), with 16px (`1rem`) internal content gutters.\n  - Spacing Steps: Element spacing strictly complies with the 4px/8px rhythm (`0.25rem`, `0.5rem`, `1rem`, `1.5rem`, `2rem`). Padding and gaps never interpolate arbitrary values.\n\n## Elevation & Depth\n\nThis system intentionally eliminates blur shadows, z-plane casting, and ambient drop shadows. Depth and hierarchy are achieved entirely through **surface separation, edge definition, and tonal contrast**:\n\n- **Hairline Framing:** All panels, cards, headers, and inspector frames are bound by a 1px solid border in `#D6DAE0`.\n- **Surface Nesting:** Hierarchy transitions between `#F2F3F5` (the application canvas) and `#FFFFFF` (the interactive work surface). Recessed data areas (such as code terminals, parameter inspectors, and system metrics) employ `#F2F3F5` borders or fills.\n- **Visual Stacking:** Modals and flyout inspectors retain a flat white fill (`#FFFFFF`) framed by a crisp 1px `#101418` boundary line, paired with a solid 30% alpha neutral scrim (`rgba(16, 20, 24, 0.3)`), preserving the mechanical drafting look.\n\n## Components\n\n### Buttons\n- **Primary Action:** Solid `#E4452A` background, `#FFFFFF` text, 4px corner radius, zero shadow. Hover state shifts to `#C93B23`.\n- **Secondary Action:** Transparent background, 1px hairline border in `#D6DAE0`, `#101418` text. Hover state shifts background to `#F2F3F5`.\n- **Ghost Action:** Flat `#101418` text, no border. Hover applies an underline or a `#F2F3F5` tint.\n- **Internal Spacing:** Compact height of 32px or 36px, with horizontal padding set to `0.75rem` (`12px`).\n\n### Filing Rail Nav Items\n- **Dimensions:** 76px width by 64px height.\n- **Structure:** Stacked layout with a 16px monochrome icon above an uppercase `JetBrains Mono` label at 9px (`letter-spacing: 0.14em`).\n- **Inactive State:** Glyph and label in `#5B6470`.\n- **Active State:** Glyph and label in `#FFFFFF`. The left boundary features a flush, vertical 3px by 64px accent rule in `#E4452A`.\n\n### Cards & Analytical Panels\n- Flat `#FFFFFF` container with a continuous 1px `#D6DAE0` border.\n- Header bands are partitioned by a horizontal 1px hairline rule, featuring `label-mono-caps` section indicators (e.g., `SECTION // 04 - ADVISORY EVALUATION`) in `#5B6470`.\n\n### Form Fields & Inputs\n- **Height:** 32px compact baseline.\n- **Styling:** `#FFFFFF` fill with a 1px `#D6DAE0` boundary; active focus state transforms the border to `#101418` (1px solid) without a drop-shadow glow ring.\n- **Typography:** `Hanken Grotesk` 13px text accompanied by an uppercase `JetBrains Mono` label placed above.\n\n### Step Indicators & Milestone Trackers\n- Continuous linear tracks rendered with 1px `#D6DAE0` lines.\n- **Past Steps:** Solid `#101418` fill, 16px square or 4px-radius box with white check mark.\n- **Current Step:** Bounded by an `#E4452A` border with an `#E4452A` center indicator.\n- **Upcoming Steps:** Muted outline in `#D6DAE0` with `#5B6470` text.\n\n### Chips & Micro Status Tags\n- **Structure:** Rectangular tags with a 2px radius and 1px hairline outline.\n- **Coloration:** Background `#F2F3F5`, text `#101418`, border `#D6DAE0`.\n- **Type:** Uppercase `JetBrains Mono` 10px with `0.14em` tracking. No filled pastel backgrounds.",
+                    "theme": {
+                      "bodyFont": "HANKEN_GROTESK",
+                      "bodyFontFamily": "Hanken Grotesk",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "FIDELITY",
+                      "customColor": "#e4452a",
+                      "font": "SPACE_GROTESK",
+                      "headlineFont": "SPACE_GROTESK",
+                      "headlineFontFamily": "Space Grotesk",
+                      "labelFont": "JETBRAINS_MONO",
+                      "labelFontFamily": "JetBrains Mono",
+                      "namedColors": {
+                        "background": "#f8f9fb",
+                        "error": "#ba1a1a",
+                        "error_container": "#ffdad6",
+                        "inverse_on_surface": "#f0f1f3",
+                        "inverse_primary": "#ffb4a5",
+                        "inverse_surface": "#2e3132",
+                        "on_background": "#191c1e",
+                        "on_error": "#ffffff",
+                        "on_error_container": "#93000a",
+                        "on_primary": "#ffffff",
+                        "on_primary_container": "#fffbff",
+                        "on_primary_fixed": "#3f0400",
+                        "on_primary_fixed_variant": "#8f1200",
+                        "on_secondary": "#ffffff",
+                        "on_secondary_container": "#5f6368",
+                        "on_secondary_fixed": "#181c20",
+                        "on_secondary_fixed_variant": "#43474c",
+                        "on_surface": "#191c1e",
+                        "on_surface_variant": "#5b403b",
+                        "on_tertiary": "#ffffff",
+                        "on_tertiary_container": "#fdfcff",
+                        "on_tertiary_fixed": "#131c26",
+                        "on_tertiary_fixed_variant": "#3f4853",
+                        "outline": "#8f706a",
+                        "outline_variant": "#e3beb7",
+                        "primary": "#b32109",
+                        "primary_container": "#d63b21",
+                        "primary_fixed": "#ffdad3",
+                        "primary_fixed_dim": "#ffb4a5",
+                        "secondary": "#5b5f64",
+                        "secondary_container": "#dde0e5",
+                        "secondary_fixed": "#e0e3e8",
+                        "secondary_fixed_dim": "#c3c7cc",
+                        "surface": "#f8f9fb",
+                        "surface_bright": "#f8f9fb",
+                        "surface_container": "#edeef0",
+                        "surface_container_high": "#e7e8ea",
+                        "surface_container_highest": "#e1e2e4",
+                        "surface_container_low": "#f3f4f6",
+                        "surface_container_lowest": "#ffffff",
+                        "surface_dim": "#d9dadc",
+                        "surface_tint": "#b6240c",
+                        "surface_variant": "#e1e2e4",
+                        "tertiary": "#545d69",
+                        "tertiary_container": "#6c7582",
+                        "tertiary_fixed": "#dae3f1",
+                        "tertiary_fixed_dim": "#bec7d5"
+                      },
+                      "overrideNeutralColor": "#f2f3f5",
+                      "overridePrimaryColor": "#e4452a",
+                      "overrideSecondaryColor": "#101418",
+                      "overrideTertiaryColor": "#5b6470",
+                      "roundness": "ROUND_FOUR",
+                      "spacing": {
+                        "gutter": "1rem",
+                        "margin": "1.5rem",
+                        "space-lg": "1.5rem",
+                        "space-md": "1rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2rem",
+                        "space-xs": "0.25rem"
+                      },
+                      "spacingScale": 2,
+                      "typography": {
+                        "body-lg": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "15px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "24px"
+                        },
+                        "body-md": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "13px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "18px"
+                        },
+                        "body-sm": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "12px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "16px"
+                        },
+                        "display-lg": {
+                          "fontFamily": "Space Grotesk",
+                          "fontSize": "32px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "40px"
+                        },
+                        "headline-md": {
+                          "fontFamily": "Space Grotesk",
+                          "fontSize": "24px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "32px"
+                        },
+                        "headline-sm": {
+                          "fontFamily": "Space Grotesk",
+                          "fontSize": "18px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "24px"
+                        },
+                        "label-mono-caps": {
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": "10px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.14em",
+                          "lineHeight": "16px"
+                        },
+                        "label-mono-reg": {
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": "12px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0.02em",
+                          "lineHeight": "16px"
+                        },
+                        "label-sans-sm": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "11px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.01em",
+                          "lineHeight": "14px"
+                        }
+                      }
+                    }
+                  },
+                  "name": "assets/7a6bd06752c7461e8c11c800d141439d",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "7924",
+                "htmlCode": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/fcceef1537354c47b4501f454e499e69:download",
+                  "mimeType": "text/html",
+                  "name": "projects/4868431929765093744/files/fcceef1537354c47b4501f454e499e69"
+                },
+                "id": "d97f3c28159e4ccabcb21c92764e87da",
+                "name": "projects/4868431929765093744/screens/d97f3c28159e4ccabcb21c92764e87da",
+                "prompt": "Generate the Project deep dive view for the placemarked idea 'Autonomous maritime telemetry orchestrator' using shell {{DATA:SHELL:SHELL_8}}.\n\nSTRICT DESIGN SYSTEM SPECIFICATIONS:\n- Aesthetic: Precision Instrument Atelier.\n- Canvas background: #F2F3F5, panels: #FFFFFF, primary ink: #101418, muted ink: #5B6470, hairlines: 1px solid #D6DAE0.\n- Signal accent vermilion: #E4452A, used ONLY for the primary action / current indicator.\n- Typography: Space Grotesk for view titles and section numerals; JetBrains Mono uppercase micro-labels at 0.14em tracking (tracking-widest / letter-spacing: 0.14em) for tags, codes, and metadata; compact grotesque sans (Hanken Grotesk or Inter/sans-serif) for body and UI copy.\n- Construction: Flat surfaces, 1px hairlines instead of shadows (no drop shadows), 4px maximum corner radius (rounded-none or rounded-sm), strict 8px spacing rhythm. Strictly no gradients, no emojis, no illustrations, no pill-shaped cards, no dark mode.\n- Layout: Content column max 1240px centered, 12-column grid structure with 24px gutters.\n\nDETAILED STRUCTURE:\n1. HEADER:\n   - Micro mono tag: '03 // PROJECT' or '03 / PROJECT'\n   - Display title in Space Grotesk, font-semibold or bold, two lines:\n     \"Autonomous maritime\\ntelemetry orchestrator\"\n   - One-line lead beneath: \"Degraded satellite uplinks trigger silent consensus drift across multi-agent maritime edge nodes.\"\n   - Right side header actions:\n     - Mono plate reading 'RANK 01' with subtle bordered styling.\n     - Secondary button: 'Save to workspace' (1px hairline border, white background, ink text, 4px radius).\n\n2. SUMMARY BAND:\n   - Full width 4-cell metric grid separated by 1px hairlines (#D6DAE0) in a bordered white box:\n     - Cell 1: mono label 'FIT INDEX' -> big numeral/value '92%'\n     - Cell 2: mono label 'DIFFICULTY' -> value 'Intermediate'\n     - Cell 3: mono label 'DURATION' -> value '12 weeks'\n     - Cell 4: mono label 'STACK' -> value '6 technologies'\n\n3. BODY (8 numbered sections divided by full-width 1px hairline rules #D6DAE0):\n   Each section has a two-column row layout:\n   - Left column (width exactly 120px flex-shrink-0): Big numeral in Space Grotesk (e.g. '01', '02', '03'...) and an uppercase mono micro-label underneath it (e.g. 'SPEC // OVERVIEW', 'ARCH // CONTEXT', 'BUILD // FEATURES', etc.).\n   - Right column: Flex-1 / grid body containing the section content.\n\n   Sections detailed:\n   - Section 01 ('SPEC // OVERVIEW' or 'Problem Statement'):\n     - Clear problem formulation, edge telemetry conditions, degraded L-band satellite links, clock synchronization drift across vessel nodes.\n   - Section 02 ('ARCH // BOUNDARIES' or 'System Model'):\n     - High-level architectural contract, fault isolation boundaries, and deterministic audit guarantees.\n   - Section 03 ('BUILD // FEATURES' - 'What you build'):\n     - Feature ledger of six rows separated by 1px hairlines:\n       - Row 01: '01' | 'Peer heartbeat election with sub-5ms jitter bounds' | 'Distributed Raft election over degraded RF satcom uplinks.'\n       - Row 02: '02' | 'Local DuckDB ring buffer with Parquet sync spool' | 'High-throughput edge metric storage with out-of-order write compaction.'\n       - Row 03: '03' | 'eBPF packet filter for satcom bandwidth shaping' | 'Kernel-level priority queuing guaranteeing critical telemetry transmission.'\n       - Row 04: '04' | 'Cryptographic ledger sync across degraded link' | 'Merkle tree state verification during reconnection windows.'\n       - Row 05: '05' | 'WebGPU vessel navigation telemetry stream' | 'Real-time 60fps AIS track rendering with vector route predictions.'\n       - Row 06: '06' | 'Deterministic replay harness for IMO audit bundles' | 'Automated black-box compliance extraction conforming to maritime code.'\n   - Section 04 ('STACK // TECH' - 'What we are building with'):\n     - A two-column stack panel of technology chips grouped by architectural layer:\n       - CLIENT: chips [React 19, WebGPU, TypeScript]. Skill note: \"Uses your frontend rendering & systems engineering skill.\"\n       - SERVER: chips [Rust, Axum, Tokio]. Skill note: \"Uses your high-concurrency systems & asynchronous runtime skill.\"\n       - DATA: chips [DuckDB, Apache Parquet, NVMe Storage]. Skill note: \"Uses your embedded analytical storage & columnar indexing skill.\"\n       - AI / INFERENCE: chips [Nemotron 70B, ONNX Runtime, eBPF]. Skill note: \"Uses your local SLM orchestration & kernel telemetry filtering skill.\"\n       Each group has uppercase mono label, hairline bordered chips (rounded max 4px, white background, crisp mono text), and muted skill description note.\n   - Section 05 ('PLAN // FEASIBILITY' - 'Feasibility'):\n     - Three compact bordered spec cells side by side:\n       - Cell 1: mono label 'EFFORT' -> value '120 hrs (10 hrs/week over 12 weeks)'\n       - Cell 2: mono label 'RISK' -> value 'Moderate (Satcom simulation latency variability)'\n       - Cell 3: mono label 'PREREQUISITES' -> value 'Rust intermediate, systems networking, Raft consensus basics'\n   - Section 06 ('PATH // ROADMAP' - 'Build journey'):\n     - Vertical week-by-week roadmap spine: twelve nodes (Week 01 to Week 12) hung on a single vertical hairline (#D6DAE0).\n     - Each node displays:\n       - Week number in mono (e.g. 'WK 01', 'WK 02' ... 'WK 12')\n       - Short phase label (e.g. 'FOUNDATION', 'CONSENSUS', 'STORAGE', 'TELEMETRY', 'INTEGRATION', 'EVALUATION', etc.)\n       - One-line goal.\n       - The first node (Week 01) is marked CURRENT with vermilion (#E4452A) bullet/marker and active vermilion border or label accent, while remaining nodes are ink or muted.\n   - Section 07 ('INTEL // DOSSIER' - 'Research dossier'):\n     - Bordered white panel with top bar containing 'Research dossier' and a secondary 'Run research' button (hairline border, 4px radius).\n     - Three empty rows separated by hairlines:\n       - Row 1: 'Market' | description 'Autonomous vessel fleet monitoring addressable scope' | tag: muted mono 'NOT RUN'\n       - Row 2: 'Gap' | description 'Failure modes of existing AIS satellite uplink buffers' | tag: muted mono 'NOT RUN'\n       - Row 3: 'Validation' | description 'Benchmarking edge consensus throughput against IMO telemetry baselines' | tag: muted mono 'NOT RUN'\n   - Section 08 ('ADVICE // MENTOR' - 'Mentor'):\n     - Bordered chat panel.\n     - Message list showing:\n       - User message: \"How should I structure the local DuckDB compaction queue to prevent packet drops during a 45-minute satellite blackout?\"\n       - Grounded answer: \"Buffer telemetry frames into memory-mapped Parquet chunks with an in-memory WAL ring. When connectivity drops, throttle non-critical AIS metrics and prioritize delta state hashes using the eBPF satcom filter.\" Source tag: '[SOURCE: IMO-MSC.428(98) // MARITIME-SPEC-2024]'.\n     - Composer input row with clean hairline input and a 'Send' button (vermilion primary action button or crisp crisp instrument button).\n\nStrict adherence to typographic scale, uppercase tracking (0.14em), hairline 1px borders, #F2F3F5 page background, #FFFFFF cards, #101418 text, #5B6470 muted text, vermilion #E4452A only on primary actions and current markers. No pill shapes, no shadows, no gradients.",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/3d36961282c64504a5596e24deeedbc9:download",
+                  "name": "projects/4868431929765093744/files/3d36961282c64504a5596e24deeedbc9"
+                },
+                "theme": {
+                  "bodyFont": "HANKEN_GROTESK",
+                  "bodyFontFamily": "Hanken Grotesk",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#e4452a",
+                  "font": "SPACE_GROTESK",
+                  "headlineFont": "SPACE_GROTESK",
+                  "headlineFontFamily": "Space Grotesk",
+                  "labelFont": "JETBRAINS_MONO",
+                  "labelFontFamily": "JetBrains Mono",
+                  "namedColors": {
+                    "background": "#f8f9fb",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#f0f1f3",
+                    "inverse_primary": "#ffb4a5",
+                    "inverse_surface": "#2e3132",
+                    "on_background": "#191c1e",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#fffbff",
+                    "on_primary_fixed": "#3f0400",
+                    "on_primary_fixed_variant": "#8f1200",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#5f6368",
+                    "on_secondary_fixed": "#181c20",
+                    "on_secondary_fixed_variant": "#43474c",
+                    "on_surface": "#191c1e",
+                    "on_surface_variant": "#5b403b",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#fdfcff",
+                    "on_tertiary_fixed": "#131c26",
+                    "on_tertiary_fixed_variant": "#3f4853",
+                    "outline": "#8f706a",
+                    "outline_variant": "#e3beb7",
+                    "primary": "#b32109",
+                    "primary_container": "#d63b21",
+                    "primary_fixed": "#ffdad3",
+                    "primary_fixed_dim": "#ffb4a5",
+                    "secondary": "#5b5f64",
+                    "secondary_container": "#dde0e5",
+                    "secondary_fixed": "#e0e3e8",
+                    "secondary_fixed_dim": "#c3c7cc",
+                    "surface": "#f8f9fb",
+                    "surface_bright": "#f8f9fb",
+                    "surface_container": "#edeef0",
+                    "surface_container_high": "#e7e8ea",
+                    "surface_container_highest": "#e1e2e4",
+                    "surface_container_low": "#f3f4f6",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#d9dadc",
+                    "surface_tint": "#b6240c",
+                    "surface_variant": "#e1e2e4",
+                    "tertiary": "#545d69",
+                    "tertiary_container": "#6c7582",
+                    "tertiary_fixed": "#dae3f1",
+                    "tertiary_fixed_dim": "#bec7d5"
+                  },
+                  "overrideNeutralColor": "#f2f3f5",
+                  "overridePrimaryColor": "#e4452a",
+                  "overrideSecondaryColor": "#101418",
+                  "overrideTertiaryColor": "#5b6470",
+                  "roundness": "ROUND_FOUR",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "15px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "13px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "18px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "16px"
+                    },
+                    "display-lg": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "32px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "40px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "18px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "24px"
+                    },
+                    "label-mono-caps": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "10px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.14em",
+                      "lineHeight": "16px"
+                    },
+                    "label-mono-reg": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sans-sm": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                },
+                "title": "Project",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "I have designed and generated the **Project** deep dive view (`03 / PROJECT`) adhering strictly to the **Precision Instrument Atelier** design system:\n\n### Visual & Architectural Execution\n- **System Theme & Palette**: Grounded on `#F2F3F5` canvas with flat `#FFFFFF` structured panels, crisp `1px #D6DAE0` hairline rules, primary `#101418` ink, `#5B6470` muted ink, and targeted vermilion (`#E4452A`) strictly reserved for the active navigation rail indicator, the `CURRENT` roadmap node, and primary actions.\n- **Typography & Rhythm**: Space Grotesk for display headers and section numerals; JetBrains Mono uppercase micro-labels at `0.14em` tracking for indices, tags, and architectural metadata; and compact grotesque sans for body copy on a strict 8px grid.\n- **Shell Continuity**: Seamless left filing rail with active state on `03 PROJECT`, top utility shelf (`SYS // ARCHIVAL AI ADVISORY` and `NODE_REF: PROJECT-DEEPDIVE-03`), and online indicator.\n- **Section Layout**:\n  - **Header & Metric Band**: Two-line display title, one-line problem lead, `RANK 01` tag plate, secondary `Save to workspace` button, and the four-metric summary strip (`FIT 92%`, `DIFFICULTY Intermediate`, `DURATION 12 weeks`, `STACK 6 technologies`).\n  - **Eight Numbered Sections** (each structured with a 120px left margin index column carrying the oversized Space Grotesk numeral and mono label):\n    1. **01 Spec / Problem Statement**: Analysis of silent consensus drift across degraded satellite uplinks and dual failure conditions.\n    2. **02 Arch / Boundaries**: Kernel ingress, local analytical buffering, sync consensus, and audit contracts.\n    3. **03 Build / What You Build**: 6-row feature ledger with two-digit identifiers and one-line technical descriptions.\n    4. **04 Stack / What We Are Building With**: Two-column layout categorizing Client, Server, Data, and AI/Inference tiers with hairline technology chips and mapped personal skill badges.\n    5. **05 Plan / Feasibility**: Side-by-side spec cells for Effort allocation, Technical Risk, and Required Prerequisites.\n    6. **06 Path / Build Journey**: 12-week roadmap spine on a single vertical hairline, highlighting `WK 01` as active/current in vermilion.\n    7. **07 Intel / Research Dossier**: Bordered panel featuring `Run research` trigger and three pending analysis rows (`Market`, `Gap`, `Validation`) flagged with mono `NOT RUN` tags.\n    8. **08 Advice / Mentor**: Grounded advisory dialogue channel with citation tags (`IMO-MSC.428(98)`) and an integrated dispatch composer."
+        },
+        {
+          "suggestion": "Generate the Docs (04 DOCS) technical specification screen"
+        },
+        {
+          "suggestion": "Generate the Guide (05 GUIDE) interactive evaluation rubric screen"
+        },
+        {
+          "suggestion": "Add interactive milestone checklist toggles to the Build Journey roadmap"
+        }
+      ],
+      "projectId": "4868431929765093744",
+      "sessionId": "10951702468133346307",
+      "designSystem": {
+        "designSystem": {
+          "displayName": "Precision Instrument Atelier",
+          "styleGuidelines": "## Brand & Style\n\nThe design system establishes a high-performance advisory console designed for orchestrating and evaluating capstone AI projects. The target audience encompasses researchers, senior engineering mentors, and thesis advisors who require absolute analytical rigor, rapid navigation, and zero cognitive fatigue. \n\nThe aesthetic is grounded in a \"Precision Instrument on Cool Paper\" paradigm—combining the exactitude of archival scientific drafting tools with the modern utility of minimalist developer workspaces. Every element serves an explicit structural purpose. \n\n- **Primary Visual Tone:** Cool architectural drafting, flat planes, tactile precision, deliberate restraint.\n- **Rules of Engagement:** Flat surfaces exclusively. Absolute absence of gradients, blur-based drop shadows, decorative illustrations, rounded pill containers, and emoji. Contrast and structure are communicated solely via physical placement, hairline dividers, weight hierarchy, and a singular, disciplined vermilion signal accent.\n\n## Layout & Spacing\n\nThe workspace uses a deterministic desktop grid architecture anchored at 1440px wide:\n\n- **Fixed Vertical Filing Rail:** Positioned on the extreme left at exactly 76px width with an ink background (`#101418`). It holds vertically stacked navigation cells composed of a 16px icon and 9px uppercase label, each with a fixed height of 64px.\n- **Top Utility Shelf:** A fixed 48px hairline-bordered bar running horizontally across the top from the edge of the filing rail to the right viewport border.\n- **Analytical Grid:** The content area operates on an explicit layout grid:\n  - Base Layout: Primary panel column (default 65% width) paired with an analytical inspector sidebar (35% width).\n  - Gutters and Hairline Divisions: Sub-regions are separated by strict 1px rules (`#D6DAE0`), with 16px (`1rem`) internal content gutters.\n  - Spacing Steps: Element spacing strictly complies with the 4px/8px rhythm (`0.25rem`, `0.5rem`, `1rem`, `1.5rem`, `2rem`). Padding and gaps never interpolate arbitrary values.\n\n## Elevation & Depth\n\nThis system intentionally eliminates blur shadows, z-plane casting, and ambient drop shadows. Depth and hierarchy are achieved entirely through **surface separation, edge definition, and tonal contrast**:\n\n- **Hairline Framing:** All panels, cards, headers, and inspector frames are bound by a 1px solid border in `#D6DAE0`.\n- **Surface Nesting:** Hierarchy transitions between `#F2F3F5` (the application canvas) and `#FFFFFF` (the interactive work surface). Recessed data areas (such as code terminals, parameter inspectors, and system metrics) employ `#F2F3F5` borders or fills.\n- **Visual Stacking:** Modals and flyout inspectors retain a flat white fill (`#FFFFFF`) framed by a crisp 1px `#101418` boundary line, paired with a solid 30% alpha neutral scrim (`rgba(16, 20, 24, 0.3)`), preserving the mechanical drafting look.\n\n## Components\n\n### Buttons\n- **Primary Action:** Solid `#E4452A` background, `#FFFFFF` text, 4px corner radius, zero shadow. Hover state shifts to `#C93B23`.\n- **Secondary Action:** Transparent background, 1px hairline border in `#D6DAE0`, `#101418` text. Hover state shifts background to `#F2F3F5`.\n- **Ghost Action:** Flat `#101418` text, no border. Hover applies an underline or a `#F2F3F5` tint.\n- **Internal Spacing:** Compact height of 32px or 36px, with horizontal padding set to `0.75rem` (`12px`).\n\n### Filing Rail Nav Items\n- **Dimensions:** 76px width by 64px height.\n- **Structure:** Stacked layout with a 16px monochrome icon above an uppercase `JetBrains Mono` label at 9px (`letter-spacing: 0.14em`).\n- **Inactive State:** Glyph and label in `#5B6470`.\n- **Active State:** Glyph and label in `#FFFFFF`. The left boundary features a flush, vertical 3px by 64px accent rule in `#E4452A`.\n\n### Cards & Analytical Panels\n- Flat `#FFFFFF` container with a continuous 1px `#D6DAE0` border.\n- Header bands are partitioned by a horizontal 1px hairline rule, featuring `label-mono-caps` section indicators (e.g., `SECTION // 04 - ADVISORY EVALUATION`) in `#5B6470`.\n\n### Form Fields & Inputs\n- **Height:** 32px compact baseline.\n- **Styling:** `#FFFFFF` fill with a 1px `#D6DAE0` boundary; active focus state transforms the border to `#101418` (1px solid) without a drop-shadow glow ring.\n- **Typography:** `Hanken Grotesk` 13px text accompanied by an uppercase `JetBrains Mono` label placed above.\n\n### Step Indicators & Milestone Trackers\n- Continuous linear tracks rendered with 1px `#D6DAE0` lines.\n- **Past Steps:** Solid `#101418` fill, 16px square or 4px-radius box with white check mark.\n- **Current Step:** Bounded by an `#E4452A` border with an `#E4452A` center indicator.\n- **Upcoming Steps:** Muted outline in `#D6DAE0` with `#5B6470` text.\n\n### Chips & Micro Status Tags\n- **Structure:** Rectangular tags with a 2px radius and 1px hairline outline.\n- **Coloration:** Background `#F2F3F5`, text `#101418`, border `#D6DAE0`.\n- **Type:** Uppercase `JetBrains Mono` 10px with `0.14em` tracking. No filled pastel backgrounds.",
+          "theme": {
+            "bodyFont": "HANKEN_GROTESK",
+            "bodyFontFamily": "Hanken Grotesk",
+            "colorMode": "LIGHT",
+            "colorVariant": "FIDELITY",
+            "customColor": "#e4452a",
+            "font": "SPACE_GROTESK",
+            "headlineFont": "SPACE_GROTESK",
+            "headlineFontFamily": "Space Grotesk",
+            "labelFont": "JETBRAINS_MONO",
+            "labelFontFamily": "JetBrains Mono",
+            "namedColors": {
+              "background": "#f8f9fb",
+              "error": "#ba1a1a",
+              "error_container": "#ffdad6",
+              "inverse_on_surface": "#f0f1f3",
+              "inverse_primary": "#ffb4a5",
+              "inverse_surface": "#2e3132",
+              "on_background": "#191c1e",
+              "on_error": "#ffffff",
+              "on_error_container": "#93000a",
+              "on_primary": "#ffffff",
+              "on_primary_container": "#fffbff",
+              "on_primary_fixed": "#3f0400",
+              "on_primary_fixed_variant": "#8f1200",
+              "on_secondary": "#ffffff",
+              "on_secondary_container": "#5f6368",
+              "on_secondary_fixed": "#181c20",
+              "on_secondary_fixed_variant": "#43474c",
+              "on_surface": "#191c1e",
+              "on_surface_variant": "#5b403b",
+              "on_tertiary": "#ffffff",
+              "on_tertiary_container": "#fdfcff",
+              "on_tertiary_fixed": "#131c26",
+              "on_tertiary_fixed_variant": "#3f4853",
+              "outline": "#8f706a",
+              "outline_variant": "#e3beb7",
+              "primary": "#b32109",
+              "primary_container": "#d63b21",
+              "primary_fixed": "#ffdad3",
+              "primary_fixed_dim": "#ffb4a5",
+              "secondary": "#5b5f64",
+              "secondary_container": "#dde0e5",
+              "secondary_fixed": "#e0e3e8",
+              "secondary_fixed_dim": "#c3c7cc",
+              "surface": "#f8f9fb",
+              "surface_bright": "#f8f9fb",
+              "surface_container": "#edeef0",
+              "surface_container_high": "#e7e8ea",
+              "surface_container_highest": "#e1e2e4",
+              "surface_container_low": "#f3f4f6",
+              "surface_container_lowest": "#ffffff",
+              "surface_dim": "#d9dadc",
+              "surface_tint": "#b6240c",
+              "surface_variant": "#e1e2e4",
+              "tertiary": "#545d69",
+              "tertiary_container": "#6c7582",
+              "tertiary_fixed": "#dae3f1",
+              "tertiary_fixed_dim": "#bec7d5"
+            },
+            "overrideNeutralColor": "#f2f3f5",
+            "overridePrimaryColor": "#e4452a",
+            "overrideSecondaryColor": "#101418",
+            "overrideTertiaryColor": "#5b6470",
+            "roundness": "ROUND_FOUR",
+            "spacing": {
+              "gutter": "1rem",
+              "margin": "1.5rem",
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "space-sm": "0.5rem",
+              "space-xl": "2rem",
+              "space-xs": "0.25rem"
+            },
+            "spacingScale": 2,
+            "typography": {
+              "body-lg": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "15px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "24px"
+              },
+              "body-md": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "13px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "18px"
+              },
+              "body-sm": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "16px"
+              },
+              "display-lg": {
+                "fontFamily": "Space Grotesk",
+                "fontSize": "32px",
+                "fontWeight": "600",
+                "letterSpacing": "-0.02em",
+                "lineHeight": "40px"
+              },
+              "headline-md": {
+                "fontFamily": "Space Grotesk",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "letterSpacing": "-0.015em",
+                "lineHeight": "32px"
+              },
+              "headline-sm": {
+                "fontFamily": "Space Grotesk",
+                "fontSize": "18px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.01em",
+                "lineHeight": "24px"
+              },
+              "label-mono-caps": {
+                "fontFamily": "JetBrains Mono",
+                "fontSize": "10px",
+                "fontWeight": "500",
+                "letterSpacing": "0.14em",
+                "lineHeight": "16px"
+              },
+              "label-mono-reg": {
+                "fontFamily": "JetBrains Mono",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "letterSpacing": "0.02em",
+                "lineHeight": "16px"
+              },
+              "label-sans-sm": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "11px",
+                "fontWeight": "500",
+                "letterSpacing": "0.01em",
+                "lineHeight": "14px"
+              }
+            }
+          }
+        },
+        "name": "assets/7a6bd06752c7461e8c11c800d141439d",
+        "version": "1"
+      },
+      "deviceType": "DESKTOP",
+      "generatedBy": "figaro_agent",
+      "height": "7924",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/fcceef1537354c47b4501f454e499e69:download",
+        "mimeType": "text/html",
+        "name": "projects/4868431929765093744/files/fcceef1537354c47b4501f454e499e69"
+      },
+      "id": "d97f3c28159e4ccabcb21c92764e87da",
+      "name": "projects/4868431929765093744/screens/d97f3c28159e4ccabcb21c92764e87da",
+      "prompt": "Generate the Project deep dive view for the placemarked idea 'Autonomous maritime telemetry orchestrator' using shell {{DATA:SHELL:SHELL_8}}.\n\nSTRICT DESIGN SYSTEM SPECIFICATIONS:\n- Aesthetic: Precision Instrument Atelier.\n- Canvas background: #F2F3F5, panels: #FFFFFF, primary ink: #101418, muted ink: #5B6470, hairlines: 1px solid #D6DAE0.\n- Signal accent vermilion: #E4452A, used ONLY for the primary action / current indicator.\n- Typography: Space Grotesk for view titles and section numerals; JetBrains Mono uppercase micro-labels at 0.14em tracking (tracking-widest / letter-spacing: 0.14em) for tags, codes, and metadata; compact grotesque sans (Hanken Grotesk or Inter/sans-serif) for body and UI copy.\n- Construction: Flat surfaces, 1px hairlines instead of shadows (no drop shadows), 4px maximum corner radius (rounded-none or rounded-sm), strict 8px spacing rhythm. Strictly no gradients, no emojis, no illustrations, no pill-shaped cards, no dark mode.\n- Layout: Content column max 1240px centered, 12-column grid structure with 24px gutters.\n\nDETAILED STRUCTURE:\n1. HEADER:\n   - Micro mono tag: '03 // PROJECT' or '03 / PROJECT'\n   - Display title in Space Grotesk, font-semibold or bold, two lines:\n     \"Autonomous maritime\\ntelemetry orchestrator\"\n   - One-line lead beneath: \"Degraded satellite uplinks trigger silent consensus drift across multi-agent maritime edge nodes.\"\n   - Right side header actions:\n     - Mono plate reading 'RANK 01' with subtle bordered styling.\n     - Secondary button: 'Save to workspace' (1px hairline border, white background, ink text, 4px radius).\n\n2. SUMMARY BAND:\n   - Full width 4-cell metric grid separated by 1px hairlines (#D6DAE0) in a bordered white box:\n     - Cell 1: mono label 'FIT INDEX' -> big numeral/value '92%'\n     - Cell 2: mono label 'DIFFICULTY' -> value 'Intermediate'\n     - Cell 3: mono label 'DURATION' -> value '12 weeks'\n     - Cell 4: mono label 'STACK' -> value '6 technologies'\n\n3. BODY (8 numbered sections divided by full-width 1px hairline rules #D6DAE0):\n   Each section has a two-column row layout:\n   - Left column (width exactly 120px flex-shrink-0): Big numeral in Space Grotesk (e.g. '01', '02', '03'...) and an uppercase mono micro-label underneath it (e.g. 'SPEC // OVERVIEW', 'ARCH // CONTEXT', 'BUILD // FEATURES', etc.).\n   - Right column: Flex-1 / grid body containing the section content.\n\n   Sections detailed:\n   - Section 01 ('SPEC // OVERVIEW' or 'Problem Statement'):\n     - Clear problem formulation, edge telemetry conditions, degraded L-band satellite links, clock synchronization drift across vessel nodes.\n   - Section 02 ('ARCH // BOUNDARIES' or 'System Model'):\n     - High-level architectural contract, fault isolation boundaries, and deterministic audit guarantees.\n   - Section 03 ('BUILD // FEATURES' - 'What you build'):\n     - Feature ledger of six rows separated by 1px hairlines:\n       - Row 01: '01' | 'Peer heartbeat election with sub-5ms jitter bounds' | 'Distributed Raft election over degraded RF satcom uplinks.'\n       - Row 02: '02' | 'Local DuckDB ring buffer with Parquet sync spool' | 'High-throughput edge metric storage with out-of-order write compaction.'\n       - Row 03: '03' | 'eBPF packet filter for satcom bandwidth shaping' | 'Kernel-level priority queuing guaranteeing critical telemetry transmission.'\n       - Row 04: '04' | 'Cryptographic ledger sync across degraded link' | 'Merkle tree state verification during reconnection windows.'\n       - Row 05: '05' | 'WebGPU vessel navigation telemetry stream' | 'Real-time 60fps AIS track rendering with vector route predictions.'\n       - Row 06: '06' | 'Deterministic replay harness for IMO audit bundles' | 'Automated black-box compliance extraction conforming to maritime code.'\n   - Section 04 ('STACK // TECH' - 'What we are building with'):\n     - A two-column stack panel of technology chips grouped by architectural layer:\n       - CLIENT: chips [React 19, WebGPU, TypeScript]. Skill note: \"Uses your frontend rendering & systems engineering skill.\"\n       - SERVER: chips [Rust, Axum, Tokio]. Skill note: \"Uses your high-concurrency systems & asynchronous runtime skill.\"\n       - DATA: chips [DuckDB, Apache Parquet, NVMe Storage]. Skill note: \"Uses your embedded analytical storage & columnar indexing skill.\"\n       - AI / INFERENCE: chips [Nemotron 70B, ONNX Runtime, eBPF]. Skill note: \"Uses your local SLM orchestration & kernel telemetry filtering skill.\"\n       Each group has uppercase mono label, hairline bordered chips (rounded max 4px, white background, crisp mono text), and muted skill description note.\n   - Section 05 ('PLAN // FEASIBILITY' - 'Feasibility'):\n     - Three compact bordered spec cells side by side:\n       - Cell 1: mono label 'EFFORT' -> value '120 hrs (10 hrs/week over 12 weeks)'\n       - Cell 2: mono label 'RISK' -> value 'Moderate (Satcom simulation latency variability)'\n       - Cell 3: mono label 'PREREQUISITES' -> value 'Rust intermediate, systems networking, Raft consensus basics'\n   - Section 06 ('PATH // ROADMAP' - 'Build journey'):\n     - Vertical week-by-week roadmap spine: twelve nodes (Week 01 to Week 12) hung on a single vertical hairline (#D6DAE0).\n     - Each node displays:\n       - Week number in mono (e.g. 'WK 01', 'WK 02' ... 'WK 12')\n       - Short phase label (e.g. 'FOUNDATION', 'CONSENSUS', 'STORAGE', 'TELEMETRY', 'INTEGRATION', 'EVALUATION', etc.)\n       - One-line goal.\n       - The first node (Week 01) is marked CURRENT with vermilion (#E4452A) bullet/marker and active vermilion border or label accent, while remaining nodes are ink or muted.\n   - Section 07 ('INTEL // DOSSIER' - 'Research dossier'):\n     - Bordered white panel with top bar containing 'Research dossier' and a secondary 'Run research' button (hairline border, 4px radius).\n     - Three empty rows separated by hairlines:\n       - Row 1: 'Market' | description 'Autonomous vessel fleet monitoring addressable scope' | tag: muted mono 'NOT RUN'\n       - Row 2: 'Gap' | description 'Failure modes of existing AIS satellite uplink buffers' | tag: muted mono 'NOT RUN'\n       - Row 3: 'Validation' | description 'Benchmarking edge consensus throughput against IMO telemetry baselines' | tag: muted mono 'NOT RUN'\n   - Section 08 ('ADVICE // MENTOR' - 'Mentor'):\n     - Bordered chat panel.\n     - Message list showing:\n       - User message: \"How should I structure the local DuckDB compaction queue to prevent packet drops during a 45-minute satellite blackout?\"\n       - Grounded answer: \"Buffer telemetry frames into memory-mapped Parquet chunks with an in-memory WAL ring. When connectivity drops, throttle non-critical AIS metrics and prioritize delta state hashes using the eBPF satcom filter.\" Source tag: '[SOURCE: IMO-MSC.428(98) // MARITIME-SPEC-2024]'.\n     - Composer input row with clean hairline input and a 'Send' button (vermilion primary action button or crisp crisp instrument button).\n\nStrict adherence to typographic scale, uppercase tracking (0.14em), hairline 1px borders, #F2F3F5 page background, #FFFFFF cards, #101418 text, #5B6470 muted text, vermilion #E4452A only on primary actions and current markers. No pill shapes, no shadows, no gradients.",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/3d36961282c64504a5596e24deeedbc9:download",
+        "name": "projects/4868431929765093744/files/3d36961282c64504a5596e24deeedbc9"
+      },
+      "theme": {
+        "bodyFont": "HANKEN_GROTESK",
+        "bodyFontFamily": "Hanken Grotesk",
+        "colorMode": "LIGHT",
+        "colorVariant": "FIDELITY",
+        "customColor": "#e4452a",
+        "font": "SPACE_GROTESK",
+        "headlineFont": "SPACE_GROTESK",
+        "headlineFontFamily": "Space Grotesk",
+        "labelFont": "JETBRAINS_MONO",
+        "labelFontFamily": "JetBrains Mono",
+        "namedColors": {
+          "background": "#f8f9fb",
+          "error": "#ba1a1a",
+          "error_container": "#ffdad6",
+          "inverse_on_surface": "#f0f1f3",
+          "inverse_primary": "#ffb4a5",
+          "inverse_surface": "#2e3132",
+          "on_background": "#191c1e",
+          "on_error": "#ffffff",
+          "on_error_container": "#93000a",
+          "on_primary": "#ffffff",
+          "on_primary_container": "#fffbff",
+          "on_primary_fixed": "#3f0400",
+          "on_primary_fixed_variant": "#8f1200",
+          "on_secondary": "#ffffff",
+          "on_secondary_container": "#5f6368",
+          "on_secondary_fixed": "#181c20",
+          "on_secondary_fixed_variant": "#43474c",
+          "on_surface": "#191c1e",
+          "on_surface_variant": "#5b403b",
+          "on_tertiary": "#ffffff",
+          "on_tertiary_container": "#fdfcff",
+          "on_tertiary_fixed": "#131c26",
+          "on_tertiary_fixed_variant": "#3f4853",
+          "outline": "#8f706a",
+          "outline_variant": "#e3beb7",
+          "primary": "#b32109",
+          "primary_container": "#d63b21",
+          "primary_fixed": "#ffdad3",
+          "primary_fixed_dim": "#ffb4a5",
+          "secondary": "#5b5f64",
+          "secondary_container": "#dde0e5",
+          "secondary_fixed": "#e0e3e8",
+          "secondary_fixed_dim": "#c3c7cc",
+          "surface": "#f8f9fb",
+          "surface_bright": "#f8f9fb",
+          "surface_container": "#edeef0",
+          "surface_container_high": "#e7e8ea",
+          "surface_container_highest": "#e1e2e4",
+          "surface_container_low": "#f3f4f6",
+          "surface_container_lowest": "#ffffff",
+          "surface_dim": "#d9dadc",
+          "surface_tint": "#b6240c",
+          "surface_variant": "#e1e2e4",
+          "tertiary": "#545d69",
+          "tertiary_container": "#6c7582",
+          "tertiary_fixed": "#dae3f1",
+          "tertiary_fixed_dim": "#bec7d5"
+        },
+        "overrideNeutralColor": "#f2f3f5",
+        "overridePrimaryColor": "#e4452a",
+        "overrideSecondaryColor": "#101418",
+        "overrideTertiaryColor": "#5b6470",
+        "roundness": "ROUND_FOUR",
+        "spacing": {
+          "gutter": "1rem",
+          "margin": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem"
+        },
+        "spacingScale": 2,
+        "typography": {
+          "body-lg": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "24px"
+          },
+          "body-md": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "18px"
+          },
+          "body-sm": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "16px"
+          },
+          "display-lg": {
+            "fontFamily": "Space Grotesk",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "40px"
+          },
+          "headline-md": {
+            "fontFamily": "Space Grotesk",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.015em",
+            "lineHeight": "32px"
+          },
+          "headline-sm": {
+            "fontFamily": "Space Grotesk",
+            "fontSize": "18px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.01em",
+            "lineHeight": "24px"
+          },
+          "label-mono-caps": {
+            "fontFamily": "JetBrains Mono",
+            "fontSize": "10px",
+            "fontWeight": "500",
+            "letterSpacing": "0.14em",
+            "lineHeight": "16px"
+          },
+          "label-mono-reg": {
+            "fontFamily": "JetBrains Mono",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "letterSpacing": "0.02em",
+            "lineHeight": "16px"
+          },
+          "label-sans-sm": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "11px",
+            "fontWeight": "500",
+            "letterSpacing": "0.01em",
+            "lineHeight": "14px"
+          }
+        }
+      },
+      "title": "Project",
+      "width": "2560",
+      "agentText": "I have designed and generated the **Project** deep dive view (`03 / PROJECT`) adhering strictly to the **Precision Instrument Atelier** design system:\n\n### Visual & Architectural Execution\n- **System Theme & Palette**: Grounded on `#F2F3F5` canvas with flat `#FFFFFF` structured panels, crisp `1px #D6DAE0` hairline rules, primary `#101418` ink, `#5B6470` muted ink, and targeted vermilion (`#E4452A`) strictly reserved for the active navigation rail indicator, the `CURRENT` roadmap node, and primary actions.\n- **Typography & Rhythm**: Space Grotesk for display headers and section numerals; JetBrains Mono uppercase micro-labels at `0.14em` tracking for indices, tags, and architectural metadata; and compact grotesque sans for body copy on a strict 8px grid.\n- **Shell Continuity**: Seamless left filing rail with active state on `03 PROJECT`, top utility shelf (`SYS // ARCHIVAL AI ADVISORY` and `NODE_REF: PROJECT-DEEPDIVE-03`), and online indicator.\n- **Section Layout**:\n  - **Header & Metric Band**: Two-line display title, one-line problem lead, `RANK 01` tag plate, secondary `Save to workspace` button, and the four-metric summary strip (`FIT 92%`, `DIFFICULTY Intermediate`, `DURATION 12 weeks`, `STACK 6 technologies`).\n  - **Eight Numbered Sections** (each structured with a 120px left margin index column carrying the oversized Space Grotesk numeral and mono label):\n    1. **01 Spec / Problem Statement**: Analysis of silent consensus drift across degraded satellite uplinks and dual failure conditions.\n    2. **02 Arch / Boundaries**: Kernel ingress, local analytical buffering, sync consensus, and audit contracts.\n    3. **03 Build / What You Build**: 6-row feature ledger with two-digit identifiers and one-line technical descriptions.\n    4. **04 Stack / What We Are Building With**: Two-column layout categorizing Client, Server, Data, and AI/Inference tiers with hairline technology chips and mapped personal skill badges.\n    5. **05 Plan / Feasibility**: Side-by-side spec cells for Effort allocation, Technical Risk, and Required Prerequisites.\n    6. **06 Path / Build Journey**: 12-week roadmap spine on a single vertical hairline, highlighting `WK 01` as active/current in vermilion.\n    7. **07 Intel / Research Dossier**: Bordered panel featuring `Run research` trigger and three pending analysis rows (`Market`, `Gap`, `Validation`) flagged with mono `NOT RUN` tags.\n    8. **08 Advice / Mentor**: Grounded advisory dialogue channel with citation tags (`IMO-MSC.428(98)`) and an integrated dispatch composer.",
+      "suggestions": [
+        "Generate the Docs (04 DOCS) technical specification screen",
+        "Generate the Guide (05 GUIDE) interactive evaluation rubric screen",
+        "Add interactive milestone checklist toggles to the Build Journey roadmap"
+      ],
+      "imageUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/3d36961282c64504a5596e24deeedbc9:download"
+    }
+  }
+}

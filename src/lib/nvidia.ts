@@ -3,7 +3,7 @@
  *
  * SECURITY CONTRACT (Atelier v2):
  * - Typing never writes storage; only an explicit Save does.
- * - The single documented key is `ideaforge.nvidia.key`; nothing else persists it
+ * - The single documented key is `syntheos.nvidia.key`; nothing else persists it
  *   (no sessionStorage, URL, cookie, console, DOM attribute, toast or title).
  * - A malformed stored value is treated as "no key" and is never rewritten until
  *   an explicit Save.
@@ -12,7 +12,7 @@
  */
 import { isValidNvidiaKey } from "@/lib/models";
 
-export const NVIDIA_KEY_STORAGE = "ideaforge.nvidia.key";
+export const NVIDIA_KEY_STORAGE = "syntheos.nvidia.key";
 
 export interface StoredNvidiaKey {
   key: string;
@@ -20,7 +20,13 @@ export interface StoredNvidiaKey {
 }
 
 function hasStorage(): boolean {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+  if (typeof window === "undefined") return false;
+  try {
+    // Accessing localStorage itself throws SecurityError when cookies/storage are blocked.
+    return typeof window.localStorage !== "undefined";
+  } catch {
+    return false;
+  }
 }
 
 /** Read the saved key once. Malformed JSON/shape is "no key" and stays untouched. */

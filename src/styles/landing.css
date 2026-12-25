@@ -1,0 +1,129 @@
+:root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: 'Manrope', 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --botanical-lime: #A3C962;
+
+      /* Precision Surface Elevation Tokens */
+      --shadow-border:
+        0px 0px 0px 1px oklch(0 0 0 / 0.06),
+        0px 1px 2px -1px oklch(0 0 0 / 0.06),
+        0px 2px 4px 0px oklch(0 0 0 / 0.04);
+      --shadow-border-hover:
+        0px 0px 0px 1px oklch(0 0 0 / 0.08),
+        0px 1px 2px -1px oklch(0 0 0 / 0.08),
+        0px 2px 4px 0px oklch(0 0 0 / 0.06);
+      --shadow-border-dark: 0 0 0 1px oklch(1 0 0 / 0.08);
+      --shadow-border-dark-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+    }
+
+    body {
+      font-family: var(--font-body);
+    }
+    .font-display, .font-headline, .font-title {
+      font-family: var(--font-display);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter {
+      animation: fadeUp 300ms var(--ease-out) both;
+    }
+
+    .hero-oversized {
+      font-size: clamp(2.85rem, 6.2vw, 5.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    .closing-oversized {
+      font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    /* Elevated Light & Dark Surfaces (forced-colors safe) */
+    .surface-elevated {
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+      transition: box-shadow 150ms ease-out;
+    }
+    .surface-elevated-dark {
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border-dark);
+      transition: box-shadow 150ms ease-out;
+    }
+
+    /* Interactive Controls & Tap Highlight Reset */
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+    button:active:not(:disabled), a[class*="inline-flex"]:active {
+      transform: scale(0.98);
+    }
+
+    /* Hover effects strictly scoped to hover-capable pointers */
+    @media (hover: hover) {
+      .surface-elevated:hover {
+        box-shadow: var(--shadow-border-hover);
+      }
+      .surface-elevated-dark:hover {
+        box-shadow: var(--shadow-border-dark-hover);
+      }
+      .btn-primary-hover:hover {
+        background-color: #14291B;
+      }
+      .btn-light-hover:hover {
+        background-color: #E5E9DF;
+      }
+      .btn-outline-dark-hover:hover {
+        border-color: #A9B9A0;
+        background-color: rgba(31, 61, 40, 0.5);
+      }
+      .nav-link-hover:hover {
+        color: #14291B;
+        border-bottom-color: #1F3D28;
+      }
+    }
+
+    /* Optical trailing-icon alignment (2px less on icon side) */
+    .optical-pe-14 { padding-inline-end: 14px; }
+    .optical-pe-18 { padding-inline-end: 18px; }
+    .optical-pe-22 { padding-inline-end: 22px; }
+    .optical-pe-30 { padding-inline-end: 30px; }
+
+    /* Non-scaling icon strokes for crisp 16px/20px rendering */
+    svg[data-lucide] * {
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Clean horizontal scroll viewport & dynamic edge fades */
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .tech-fade-left {
+      background: linear-gradient(to right, #EFECE4 0%, rgba(239, 236, 228, 0.85) 38%, rgba(239, 236, 228, 0) 100%);
+      transition: opacity 180ms ease-out;
+    }
+    .tech-fade-right {
+      background: linear-gradient(to left, #EFECE4 0%, rgba(239, 236, 228, 0.85) 38%, rgba(239, 236, 228, 0) 100%);
+      transition: opacity 180ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-enter {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      button:active:not(:disabled), a[class*="inline-flex"]:active {
+        transform: none;
+      }
+    }

@@ -46,5 +46,7 @@ dist/
 
 # local design-review artifacts (screenshots, playwright traces)
 /.design-review/
+/.impeccable/
 /config.json
+.claude/settings.local.json
 

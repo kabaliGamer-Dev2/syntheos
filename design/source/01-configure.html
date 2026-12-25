@@ -1,0 +1,1112 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IdeaForge — Project Discovery &amp; Configuration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F3D28',
+        'on-primary': '#F5F3ED',
+        'primary-container': '#E5E9DF',
+        'on-primary-container': '#14291B',
+        'secondary': '#35543C',
+        'on-secondary': '#F5F3ED',
+        'secondary-container': '#A9B9A0',
+        'on-secondary-container': '#14291B',
+        'deep-forest': '#14291B',
+        'on-deep-forest': '#F5F3ED',
+        'muted-forest': '#35543C',
+        'soft-sage': '#A9B9A0',
+        'pale-sage': '#E5E9DF',
+        'warm-stone': '#D7D2C8',
+        'warm-white': '#F5F3ED',
+        'surface': '#D7D2C8',
+        'on-surface': '#20251F',
+        'surface-container-lowest': '#F5F3ED',
+        'surface-container-low': '#EFECE4',
+        'surface-container': '#E6E2D8',
+        'surface-container-high': '#CFC9BD',
+        'on-surface-variant': '#434A40',
+        'muted-ink': '#4A5247',
+        'outline': '#687064',
+        'outline-variant': '#C5C0B5',
+        'success': '#235334',
+        'on-success': '#F5F3ED',
+        'success-container': '#DCE8DC',
+        'on-success-container': '#14291B',
+        'warning': '#8A5A19',
+        'on-warning': '#F5F3ED',
+        'warning-container': '#F3E7D3',
+        'on-warning-container': '#3D2607',
+        'error': '#8C2D28',
+        'on-error': '#F5F3ED',
+        'error-container': '#F4DFDD',
+        'on-error-container': '#41110F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-20': '80px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'doc-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'doc-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'doc-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    [data-enter] {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeIn 300ms var(--ease-out) forwards;
+    }
+    [data-enter]:nth-child(2) { animation-delay: 50ms; }
+    [data-enter]:nth-child(3) { animation-delay: 90ms; }
+    [data-enter]:nth-child(4) { animation-delay: 120ms; }
+    button, a[class*="inline-flex"] {
+      transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    button:active:not(:disabled), a[class*="inline-flex"]:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .bento-lift:hover {
+        transform: translateY(-2px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-enter] {
+        transform: none;
+        animation-name: fade;
+      }
+      button:active:not(:disabled), a[class*="inline-flex"]:active, .bento-lift:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-pale-sage selection:text-deep-forest">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-space-4 focus:py-space-2 focus:rounded-lg focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-md">Skip to content</a>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Atelier Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-3 flex flex-wrap items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-3">
+          <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="compass" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">IdeaForge</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink mt-space-1">Botanical Intelligence Atelier</span>
+          </div>
+        </div>
+
+        <nav aria-label="Project journey stages" class="flex items-center gap-space-1 sm:gap-space-2 overflow-x-auto py-space-1">
+          <a href="#stage-configure" aria-current="step" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg bg-primary text-on-primary font-label text-label-md shrink-0">
+            <span class="font-label text-label-sm tabular-nums">01</span>
+            <span data-design-text-token="label-md">Configure</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="../idea-generation/IdeaGenerationComparison.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">02</span>
+            <span data-design-text-token="label-md">Three Ideas</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="../project-deep-dive/ProjectDeepDiveWorkspace.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">03</span>
+            <span data-design-text-token="label-md">Deep Dive</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="../documentation-studio/DocumentationAndAgentHandoff.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">04</span>
+            <span data-design-text-token="label-md">Documents &amp; Agent</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Atelier Bento Grid -->
+    <main id="main-content" class="flex-1 w-full w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-4 items-stretch">
+
+        <!-- BENTO TILE 1 (Row 1, Left 8 Cols): Hero + Active Stack + Quick Presets -->
+        <section data-enter class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 flex flex-col justify-between gap-space-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <span class="font-label text-label-md text-primary font-semibold tabular-nums">01</span>
+                <span class="w-6 h-px bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Discovery &amp; Configuration</span>
+              </div>
+              <div class="flex items-center gap-space-2">
+                <button id="toggle-custom-tech-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-space-2 px-space-3 py-space-2 rounded-lg bg-pale-sage text-primary border border-primary font-label text-label-md hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                  <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Add Custom Tech</span>
+                </button>
+                <button id="clear-tech-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-space-1 px-space-3 py-space-2 rounded-lg text-on-surface-variant font-label text-label-md hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Clear all</span>
+                </button>
+              </div>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance mt-space-3">
+              Compose your stack &amp; project brief
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty mt-space-2">
+              Select your technologies, calibrate project preferences, choose your creativity mode below, and synthesize three tailored project concepts.
+            </p>
+          </div>
+
+          <!-- Inline + Add Custom Technology Drawer -->
+          <div id="custom-tech-drawer" class="hidden p-space-4 rounded-lg bg-pale-sage/50 border border-outline-variant">
+            <div class="flex flex-wrap items-end gap-space-3">
+              <label class="flex-1 min-w-[180px] flex flex-col gap-space-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Technology Name</span>
+                <input id="custom-tech-name" type="text" placeholder="e.g., Rust, Supabase, Three.js" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-space-3 py-space-2 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="w-full sm:w-44 flex flex-col gap-space-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Category</span>
+                <select id="custom-tech-cat" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-space-3 py-space-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                  <option value="languages">Languages</option>
+                  <option value="frontend">Frontend</option>
+                  <option value="backend">Backend</option>
+                  <option value="databases">Databases</option>
+                  <option value="aiml">AI &amp; ML</option>
+                  <option value="mobile">Mobile</option>
+                  <option value="cloud">Cloud</option>
+                  <option value="devops">DevOps</option>
+                  <option value="devtools">Dev Tools</option>
+                </select>
+              </label>
+              <button id="add-custom-tech-submit" type="button" class="inline-flex items-center justify-center gap-space-1 px-space-4 py-space-2 rounded-lg bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest transition-colors duration-state-change">
+                <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Add to Stack</span>
+              </button>
+            </div>
+            <p id="custom-tech-error" class="hidden text-body-sm text-error mt-space-2">Enter a technology name before adding.</p>
+          </div>
+
+          <!-- Active Stack Tray & Quick-Start Presets -->
+          <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-space-3">
+            <div class="flex flex-wrap items-center justify-between gap-space-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink">Active Stack</span>
+              <div class="flex flex-wrap items-center gap-space-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink mr-space-1">Auto-fill:</span>
+                <button type="button" data-preset="fullstack" class="preset-btn px-space-2 py-space-1 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary hover:bg-pale-sage font-label text-label-sm transition-colors duration-state-change">Full-Stack Web</button>
+                <button type="button" data-preset="aiml" class="preset-btn px-space-2 py-space-1 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary hover:bg-pale-sage font-label text-label-sm transition-colors duration-state-change">AI / ML Lab</button>
+                <button type="button" data-preset="mobile" class="preset-btn px-space-2 py-space-1 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary hover:bg-pale-sage font-label text-label-sm transition-colors duration-state-change">Mobile App</button>
+                <button type="button" data-preset="cli" class="preset-btn px-space-2 py-space-1 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary hover:bg-pale-sage font-label text-label-sm transition-colors duration-state-change">CLI &amp; DevOps</button>
+              </div>
+            </div>
+            <div id="active-stack-tray" class="flex flex-wrap items-center gap-space-2 min-h-[32px]">
+              <!-- Populated dynamically with removable chips -->
+            </div>
+          </div>
+        </section>
+
+        <!-- BENTO TILE 2 (Row 1, Right 4 Cols): Blueprint Pipeline & Deliverables -->
+        <section class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 flex flex-col justify-between gap-space-4">
+          <div>
+            <div class="flex items-center justify-between mb-space-3">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Blueprint Pipeline</span>
+              <span data-design-text-token="label-sm" class="px-space-2 py-space-1 rounded-md bg-pale-sage text-primary border border-soft-sage font-label text-label-sm">Full Output</span>
+            </div>
+            <div class="grid grid-cols-3 gap-space-2">
+              <div class="rounded-lg bg-surface-container-low border border-outline-variant px-space-2 py-space-2 text-center">
+                <span class="font-title text-title-lg text-primary block leading-tight">3</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block mt-space-1">Ideas</span>
+              </div>
+              <div class="rounded-lg bg-surface-container-low border border-outline-variant px-space-2 py-space-2 text-center">
+                <span class="font-title text-title-lg text-primary block leading-tight">1</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block mt-space-1">Deep Dive</span>
+              </div>
+              <div class="rounded-lg bg-surface-container-low border border-outline-variant px-space-2 py-space-2 text-center">
+                <span class="font-title text-title-lg text-primary block leading-tight">5+1</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block mt-space-1">Agent Docs</span>
+              </div>
+            </div>
+          </div>
+
+          <ol class="flex flex-col gap-space-2">
+            <li class="flex items-start gap-space-3 p-space-3 rounded-lg bg-surface-container-low">
+              <span class="font-label text-label-sm font-semibold px-space-2 py-space-1 rounded bg-pale-sage text-primary shrink-0 tabular-nums">01</span>
+              <div class="min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Three Comparable Ideas</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Compare scope, architecture, and learning value.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-space-3 p-space-3 rounded-lg bg-surface-container-low">
+              <span class="font-label text-label-sm font-semibold px-space-2 py-space-1 rounded bg-pale-sage text-primary shrink-0 tabular-nums">02</span>
+              <div class="min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Project Deep Dive &amp; 5+1 Docs</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">PRD, BRAIN, ARCHITECTURE, PLAN, PLAN-DAY + AGENTS.md.</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- BENTO TILE 3 (Row 2, Left 7 Cols): Technology Stack Catalog -->
+        <section aria-labelledby="tech-heading" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+          <div class="p-space-6 pb-space-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-space-4">
+            <div class="flex items-center gap-space-2">
+              <h2 id="tech-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                1. Technology Catalog
+              </h2>
+              <span id="tech-selected-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-space-2 rounded-lg bg-primary text-on-primary font-label text-label-sm tabular-nums">
+                4
+              </span>
+            </div>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full sm:w-56">
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-space-3 text-muted-ink pointer-events-none flex items-center">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+                <input id="tech-search" type="search" aria-label="Search technologies" placeholder="Search stack..." class="w-full rounded-lg border border-outline-variant bg-surface-container-low pl-9 pr-space-2 py-space-1 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary">
+              </div>
+            </label>
+          </div>
+
+          <div class="px-space-6 py-space-3 bg-surface-container-low border-b border-outline-variant">
+            <div role="tablist" aria-label="Technology categories" class="flex items-center gap-space-1 overflow-x-auto pb-space-1" id="category-tabs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="p-space-4 flex-1">
+            <div id="tech-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-space-2">
+              <!-- Populated by JS as 2-col Bento tiles -->
+            </div>
+
+            <div id="tech-empty" class="hidden py-space-6 text-center border border-dashed border-outline-variant rounded-lg bg-surface-container-low">
+              <i data-lucide="search-x" class="w-5 h-5 text-muted-ink mx-auto mb-space-2" aria-hidden="true"></i>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No matching technologies</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-space-1">Try another search or use &#34;+ Add Custom Tech&#34; above.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BENTO TILE 4 (Row 2, Right 5 Cols): Project Preferences -->
+        <section aria-labelledby="prefs-heading" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+          <div class="p-space-6 pb-space-4 border-b border-outline-variant flex items-center justify-between gap-space-3">
+            <div>
+              <h2 id="prefs-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                2. Project Preferences
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-space-1 text-balance">
+                Calibrate scope, timeline, and focus.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-space-2 py-space-1 rounded-lg bg-pale-sage text-primary border border-soft-sage shrink-0">3 req · 3 opt</span>
+          </div>
+
+          <!-- Core Segmented Controls -->
+          <div class="p-space-6 flex flex-col gap-space-4 border-b border-outline-variant">
+            <div class="flex flex-col gap-space-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Difficulty</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Required</span>
+              </div>
+              <div class="grid grid-cols-3 p-space-1 rounded-lg bg-surface-container-low border border-outline-variant gap-space-1" role="radiogroup" aria-label="Preferred difficulty">
+                <button type="button" data-difficulty="Beginner-Friendly" class="diff-btn py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Beginner</button>
+                <button type="button" data-difficulty="Intermediate" class="diff-btn py-space-2 px-space-3 rounded-md font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">Mid</button>
+                <button type="button" data-difficulty="Advanced" class="diff-btn py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Advanced</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-space-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Timeline</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Required</span>
+              </div>
+              <div class="grid grid-cols-3 p-space-1 rounded-lg bg-surface-container-low border border-outline-variant gap-space-1" role="radiogroup" aria-label="Available development time">
+                <button type="button" data-time="48h Hackathon" class="time-btn py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">48h</button>
+                <button type="button" data-time="2–3 Weeks" class="time-btn py-space-2 px-space-3 rounded-md font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">2–3 Wks</button>
+                <button type="button" data-time="6–8 Weeks" class="time-btn py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">6–8 Wks</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-space-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Format</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Required</span>
+              </div>
+              <div class="grid grid-cols-2 p-space-1 rounded-lg bg-surface-container-low border border-outline-variant gap-space-1" role="radiogroup" aria-label="Individual or team project">
+                <button type="button" data-team="Individual" class="team-btn flex items-center justify-center gap-space-2 py-space-2 px-space-3 rounded-md font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">
+                  <i data-lucide="user" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>Solo</span>
+                </button>
+                <button type="button" data-team="Team (2–4)" class="team-btn flex items-center justify-center gap-space-2 py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                  <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>Team (2–4)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain & Experience Selects -->
+          <div class="p-space-6 bg-surface-container-low flex flex-col gap-space-3 border-b border-outline-variant">
+            <label class="flex flex-col gap-space-1">
+              <span class="flex items-center justify-between font-label text-label-sm text-on-surface">
+                <span>Project Domain</span>
+                <span class="text-primary">Required</span>
+              </span>
+              <select id="pref-domain" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-space-3 py-space-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                <option value="Environmental &amp; Civic Tech">Environmental &amp; Civic Tech</option>
+                <option value="Education &amp; Study Tools">Education &amp; Study Tools</option>
+                <option value="Developer Productivity">Developer Productivity</option>
+                <option value="Open Science &amp; Research">Open Science &amp; Research</option>
+                <option value="Health &amp; Campus Life">Health &amp; Campus Life</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-3">
+              <label class="flex flex-col gap-space-1">
+                <span class="flex items-center justify-between font-label text-label-sm text-on-surface">
+                  <span>Experience</span>
+                  <span class="text-muted-ink">Optional</span>
+                </span>
+                <select id="pref-exp" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-space-3 py-space-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                  <option value="First real project">First real project</option>
+                  <option value="Fundamentals" selected>Comfortable with basics</option>
+                  <option value="Experienced">Built full apps</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-space-1">
+                <span class="flex items-center justify-between font-label text-label-sm text-on-surface">
+                  <span>App Type</span>
+                  <span class="text-muted-ink">Optional</span>
+                </span>
+                <select id="pref-apptype" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-space-3 py-space-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                  <option value="Web Application" selected>Web Application</option>
+                  <option value="Mobile App">Mobile App</option>
+                  <option value="CLI Tool">CLI &amp; Dev Tool</option>
+                  <option value="ML Pipeline">Data &amp; ML Pipeline</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Focus & Learning Intent -->
+          <div class="p-space-6 bg-pale-sage/40 flex-1 flex flex-col justify-center gap-space-4">
+            <div class="flex flex-col gap-space-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Areas of Interest</span>
+              <div class="flex flex-wrap gap-space-2" id="interest-toggles">
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="true">Offline-First</button>
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="true">Data Visualization</button>
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">Accessibility</button>
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">Open Data</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-space-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Learning Objectives</span>
+              <div class="flex flex-wrap gap-space-2" id="learning-toggles">
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="true">API Design</button>
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">Testing</button>
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="true">Database Modeling</button>
+                <button type="button" class="toggle-chip px-space-3 py-space-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">Deployment</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BENTO TILE 5 (Row 3, Left 7 Cols): Unique Creativity Switch & Generation Mode -->
+        <section aria-labelledby="mode-heading" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
+          <div class="p-space-6 pb-space-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-space-3 bg-surface-container-low">
+            <div>
+              <div class="flex items-center gap-space-2 mb-space-1">
+                <span class="font-label text-label-sm text-primary font-semibold tabular-nums">03</span>
+                <span class="w-4 h-px bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Creativity Switch</span>
+              </div>
+              <h2 id="mode-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                3. Generation Mode
+              </h2>
+            </div>
+            <span class="inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-md bg-pale-sage text-primary border border-soft-sage font-label text-label-sm">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Atelier Synthesis</span>
+            </span>
+          </div>
+
+          <div class="p-space-6 flex-1 flex flex-col justify-between gap-space-4">
+            <!-- Tactile Creativity Switch Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-3" role="radiogroup" aria-label="Idea generation mode">
+              <button type="button" id="mode-auto-btn" aria-checked="true" role="radio" class="text-left p-space-4 rounded-xl border-2 border-primary bg-pale-sage/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[transform,background-color,border-color,color] duration-150 flex flex-col justify-between gap-space-3">
+                <div class="flex items-center justify-between gap-space-2">
+                  <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-space-2 py-space-1 rounded-md bg-primary text-on-primary">Active</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary block">Automatic Mode</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-space-1">
+                    Synthesizes three distinct ideas directly from your stack and preferences.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-space-1 pt-space-2 border-t border-soft-sage">
+                  <span class="px-space-2 py-space-1 rounded-md bg-surface-container-lowest text-primary font-label text-label-sm">Zero-Input</span>
+                  <span class="px-space-2 py-space-1 rounded-md bg-surface-container-lowest text-primary font-label text-label-sm">3 Angles</span>
+                </div>
+              </button>
+
+              <button type="button" id="mode-custom-btn" aria-checked="false" role="radio" class="text-left p-space-4 rounded-xl border border-outline-variant bg-surface-container-low hover:bg-pale-sage/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[transform,background-color,border-color,color] duration-150 flex flex-col justify-between gap-space-3">
+                <div class="flex items-center justify-between gap-space-2">
+                  <div class="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-space-2 py-space-1 rounded-md bg-surface-container text-on-surface-variant">Custom Brief</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Customized</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-space-1">
+                    Steer synthesis with specific problems, target users, and hard constraints.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-space-1 pt-space-2 border-t border-outline-variant">
+                  <span class="px-space-2 py-space-1 rounded-md bg-surface-container-lowest text-on-surface-variant font-label text-label-sm">Problem Brief</span>
+                  <span class="px-space-2 py-space-1 rounded-md bg-surface-container-lowest text-on-surface-variant font-label text-label-sm">Guardrails</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Creativity Synthesis Spectrum Bar -->
+            <div class="p-space-3 rounded-lg bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-space-3">
+              <div class="flex items-center gap-space-2">
+                <i data-lucide="git-branch" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface">Output Spread:</span>
+                <span class="font-body text-body-sm text-on-surface-variant">1 Practical · 1 Creative · 1 Stretch</span>
+              </div>
+              <span class="font-label text-label-sm font-medium text-primary tabular-nums">3 Proposals</span>
+            </div>
+
+            <!-- Customized Mode Fields -->
+            <div id="custom-fields-panel" class="hidden border-t border-outline-variant pt-space-4">
+              <div class="flex items-center justify-between mb-space-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customized Project Brief</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink">2 required · 4 optional</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-4">
+                <label class="flex flex-col gap-space-1 md:col-span-2">
+                  <span class="flex items-center justify-between font-label text-label-md text-on-surface">
+                    <span data-design-text-token="label-md">Problems You Want to Solve</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-primary">Required</span>
+                  </span>
+                  <textarea id="custom-problem" rows="2" placeholder="e.g., Field biology students lose lab observations when working without reliable Wi-Fi." class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-space-3 py-space-2 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
+                  <span id="custom-problem-error" role="alert" class="hidden font-body text-body-sm text-error flex items-center gap-space-1">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span>Please describe the problem you want to solve in Customized Mode.</span>
+                  </span>
+                </label>
+
+                <label class="flex flex-col gap-space-1 md:col-span-2">
+                  <span class="flex items-center justify-between font-label text-label-md text-on-surface">
+                    <span data-design-text-token="label-md">Project Requirements</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-primary">Required</span>
+                  </span>
+                  <textarea id="custom-requirements" rows="2" placeholder="e.g., Must work offline in a browser, export clean CSV datasets, and run locally." class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-space-3 py-space-2 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
+                  <span id="custom-req-error" role="alert" class="hidden font-body text-body-sm text-error flex items-center gap-space-1">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span>Please enter at least one core project requirement.</span>
+                  </span>
+                </label>
+
+                <label class="flex flex-col gap-space-1">
+                  <span class="flex items-center justify-between font-label text-label-md text-on-surface">
+                    <span data-design-text-token="label-md">Target Audience</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-muted-ink">Optional</span>
+                  </span>
+                  <input id="custom-audience" type="text" placeholder="e.g., Ecology students &amp; lab TAs" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-space-3 py-space-2 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-space-1">
+                  <span class="flex items-center justify-between font-label text-label-md text-on-surface">
+                    <span data-design-text-token="label-md">Preferred Functionality</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-muted-ink">Optional</span>
+                  </span>
+                  <input id="custom-functionality" type="text" placeholder="e.g., Photo tagging, offline queue" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-space-3 py-space-2 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-space-1">
+                  <span class="flex items-center justify-between font-label text-label-md text-on-surface">
+                    <span data-design-text-token="label-md">Technical Restrictions</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-muted-ink">Optional</span>
+                  </span>
+                  <input id="custom-restrictions" type="text" placeholder="e.g., No paid cloud APIs" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-space-3 py-space-2 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-space-1">
+                  <span class="flex items-center justify-between font-label text-label-md text-on-surface">
+                    <span data-design-text-token="label-md">Additional Instructions</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-muted-ink">Optional</span>
+                  </span>
+                  <input id="custom-instructions" type="text" placeholder="e.g., Include unit test milestones" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-space-3 py-space-2 font-body text-body-sm text-on-surface placeholder:text-muted-ink focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary">
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BENTO TILE 6 (Row 3, Right 5 Cols): Live Configuration Brief & Generate Launchpad -->
+        <aside class="lg:col-span-5 bg-deep-forest text-on-deep-forest rounded-xl border border-primary overflow-hidden flex flex-col justify-between">
+          <!-- Brief Header + Readiness Meter -->
+          <div class="p-space-6 pb-space-4 border-b border-muted-forest">
+            <div class="flex items-start justify-between gap-space-3 mb-space-3">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-sage block">Ready to Launch</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-deep-forest">Configuration Brief</span>
+              </div>
+              <span id="summary-mode-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-space-3 py-space-1 rounded-md bg-muted-forest text-on-deep-forest shrink-0">Automatic</span>
+            </div>
+
+            <!-- 3-Segment Readiness Indicator -->
+            <div class="flex flex-col gap-space-1">
+              <div class="flex items-center justify-between font-label text-label-sm text-soft-sage">
+                <span>Readiness</span>
+                <span id="readiness-status-text" class="text-on-deep-forest">Ready to synthesize</span>
+              </div>
+              <div class="grid grid-cols-3 gap-space-1 pt-space-1">
+                <div id="ready-bar-stack" class="h-1.5 rounded-full bg-soft-sage transition-colors duration-state-change"></div>
+                <div id="ready-bar-prefs" class="h-1.5 rounded-full bg-soft-sage transition-colors duration-state-change"></div>
+                <div id="ready-bar-mode" class="h-1.5 rounded-full bg-soft-sage transition-colors duration-state-change"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brief Body + Generate CTA at Bottom -->
+          <div class="p-space-6 flex-1 flex flex-col justify-between gap-space-4">
+            <div class="flex flex-col gap-space-3">
+              <div class="rounded-lg bg-primary/60 border border-muted-forest p-space-3">
+                <div class="flex items-center justify-between mb-space-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-sage">Selected Stack</span>
+                  <span id="summary-tech-num" data-design-text-token="label-sm" class="font-label text-label-sm px-space-2 py-space-1 rounded-md bg-muted-forest text-on-deep-forest tabular-nums">4</span>
+                </div>
+                <div id="summary-tech-list" class="flex flex-wrap gap-space-1"></div>
+                <p id="summary-tech-warning" class="hidden text-body-sm text-warning-container bg-warning/30 border border-warning rounded-lg p-space-2 mt-space-2">
+                  Select at least 1 technology to enable idea generation.
+                </p>
+              </div>
+
+              <div class="rounded-lg bg-muted-forest/40 border border-muted-forest px-space-3 py-space-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-sage block">Project Domain</span>
+                <span id="summary-domain" class="font-label text-label-md text-on-deep-forest block mt-space-1">Environmental &amp; Civic Tech</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-space-2">
+                <div class="rounded-lg bg-muted-forest/40 border border-muted-forest p-space-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-sage block">Difficulty</span>
+                  <span id="summary-difficulty" class="font-label text-label-sm text-on-deep-forest block mt-space-1">Intermediate</span>
+                </div>
+                <div class="rounded-lg bg-muted-forest/40 border border-muted-forest p-space-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-sage block">Duration</span>
+                  <span id="summary-time" class="font-label text-label-sm text-on-deep-forest block mt-space-1">2–3 Weeks</span>
+                </div>
+                <div class="col-span-2 sm:col-span-1 rounded-lg bg-muted-forest/40 border border-muted-forest p-space-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-sage block">Format</span>
+                  <span id="summary-team" class="font-label text-label-sm text-on-deep-forest block mt-space-1">Individual</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-space-3">
+              <button id="generate-ideas-btn" data-component-id="button-with-icon-inverted" data-component-type="button" data-component-variant="inverted" type="button" class="w-full inline-flex items-center justify-center gap-space-2 px-space-4 py-space-3 rounded-lg bg-warm-white text-deep-forest font-label text-label-lg hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-sage disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+                <i data-lucide="sparkles" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Generate Three Project Ideas</span>
+              </button>
+
+              <div id="generation-progress" class="hidden p-space-3 rounded-lg bg-primary border border-muted-forest">
+                <div class="flex items-center gap-space-2 mb-space-2">
+                  <i data-lucide="loader-2" class="w-4 h-4 text-soft-sage animate-spin shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-deep-forest">Synthesizing 3 distinct project ideas...</span>
+                </div>
+                <div class="w-full h-1.5 bg-deep-forest rounded-full overflow-hidden">
+                  <div id="progress-bar" class="h-full bg-soft-sage transition-[width] duration-200 ease-linear" style="width: 35%"></div>
+                </div>
+                <p id="progress-step-label" class="font-body text-body-sm text-soft-sage mt-space-2">Matching stack capabilities to 2–3 week scope</p>
+              </div>
+
+              <div id="generation-success" class="hidden p-space-3 rounded-lg bg-success-container text-on-success-container border border-success">
+                <div class="flex items-center gap-space-2 mb-space-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Three project ideas ready</span>
+                </div>
+                <p class="font-body text-body-sm mb-space-3">FieldNote, ClauseLens, and PulseGrid have been prepared for comparison.</p>
+                <a href="../idea-generation/IdeaGenerationComparison.html" class="inline-flex items-center justify-center gap-space-2 w-full px-space-3 py-space-2 rounded-lg bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest transition-colors duration-state-change">
+                  <span>Compare Three Ideas</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Quiet Atelier Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-space-4 mt-space-8">
+      <div class="w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 flex flex-wrap items-center justify-between gap-space-4">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-ink">IdeaForge · Botanical Intelligence Atelier</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink">Discover → Evaluate → Select → Understand → Plan → Document → Build</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const TECHNOLOGIES = [
+      { id: 'python', name: 'Python', category: 'languages', icon: 'terminal', desc: 'APIs, data & automation', selected: true },
+      { id: 'typescript', name: 'TypeScript', category: 'languages', icon: 'code-2', desc: 'Typed web & Node.js', selected: true },
+      { id: 'react', name: 'React', category: 'frontend', icon: 'layout-grid', desc: 'Interactive web UI', selected: true },
+      { id: 'nextjs', name: 'Next.js', category: 'frontend', icon: 'globe', desc: 'Full-stack React framework', selected: false },
+      { id: 'fastapi', name: 'FastAPI', category: 'backend', icon: 'zap', desc: 'Fast Python REST APIs', selected: false },
+      { id: 'nodejs', name: 'Node.js', category: 'backend', icon: 'server', desc: 'JavaScript backend runtime', selected: false },
+      { id: 'postgresql', name: 'PostgreSQL', category: 'databases', icon: 'database', desc: 'Relational SQL database', selected: true },
+      { id: 'sqlite', name: 'SQLite', category: 'databases', icon: 'hard-drive', desc: 'Zero-config local DB', selected: false },
+      { id: 'pytorch', name: 'PyTorch', category: 'aiml', icon: 'cpu', desc: 'Deep learning models', selected: false },
+      { id: 'scikitlearn', name: 'scikit-learn', category: 'aiml', icon: 'bar-chart-3', desc: 'Classical ML & forecasting', selected: false },
+      { id: 'reactnative', name: 'React Native', category: 'mobile', icon: 'smartphone', desc: 'iOS & Android with React', selected: false },
+      { id: 'flutter', name: 'Flutter', category: 'mobile', icon: 'tablet-smartphone', desc: 'Cross-platform Dart UI', selected: false },
+      { id: 'aws', name: 'AWS', category: 'cloud', icon: 'cloud', desc: 'Cloud hosting & storage', selected: false },
+      { id: 'docker', name: 'Docker', category: 'devops', icon: 'box', desc: 'Reproducible containers', selected: false },
+      { id: 'git', name: 'Git & GitHub', category: 'devtools', icon: 'git-branch', desc: 'Version control workflows', selected: false },
+      { id: 'tailwind', name: 'Tailwind CSS', category: 'frontend', icon: 'palette', desc: 'Utility-first styling system', selected: false }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: 'All Categories' },
+      { id: 'languages', label: 'Languages' },
+      { id: 'frontend', label: 'Frontend' },
+      { id: 'backend', label: 'Backend' },
+      { id: 'databases', label: 'Databases' },
+      { id: 'aiml', label: 'AI & ML' },
+      { id: 'mobile', label: 'Mobile' },
+      { id: 'cloud', label: 'Cloud' },
+      { id: 'devops', label: 'DevOps' },
+      { id: 'devtools', label: 'Dev Tools' }
+    ];
+
+    const PRESETS = {
+      fullstack: ['python', 'typescript', 'react', 'fastapi', 'postgresql'],
+      aiml: ['python', 'pytorch', 'scikitlearn', 'sqlite'],
+      mobile: ['typescript', 'reactnative', 'nodejs', 'postgresql'],
+      cli: ['typescript', 'python', 'docker', 'git']
+    };
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let generationMode = 'automatic';
+
+    const techGrid = document.getElementById('tech-grid');
+    const techEmpty = document.getElementById('tech-empty');
+    const categoryTabsEl = document.getElementById('category-tabs');
+    const activeStackTray = document.getElementById('active-stack-tray');
+    const summaryTechList = document.getElementById('summary-tech-list');
+    const summaryTechNum = document.getElementById('summary-tech-num');
+    const techSelectedBadge = document.getElementById('tech-selected-badge');
+    const headerTechCount = document.getElementById('header-tech-count');
+    const summaryTechWarning = document.getElementById('summary-tech-warning');
+    const generateBtn = document.getElementById('generate-ideas-btn');
+
+    function renderCategoryTabs() {
+      categoryTabsEl.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const count = cat.id === 'all'
+          ? TECHNOLOGIES.filter(t => t.selected).length
+          : TECHNOLOGIES.filter(t => t.category === cat.id && t.selected).length;
+        const isActive = cat.id === activeCategory;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'cat-tab shrink-0 flex items-center justify-between gap-space-2 px-space-3 py-space-2 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'cat-tab shrink-0 flex items-center justify-between gap-space-2 px-space-3 py-space-2 rounded text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-sm transition-colors duration-state-change';
+        btn.innerHTML = `
+          <span>${cat.label}</span>
+          ${count > 0 ? `<span class="px-space-1.5 py-0.5 rounded-sm ${isActive ? 'bg-muted-forest text-on-deep-forest' : 'bg-pale-sage text-primary'} font-label text-label-sm tabular-nums">${count}</span>` : ''}
+        `;
+        btn.addEventListener('click', () => {
+          activeCategory = cat.id;
+          renderCategoryTabs();
+          renderTechnologies();
+        });
+        categoryTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderActiveStackTray() {
+      const selected = TECHNOLOGIES.filter(t => t.selected);
+      activeStackTray.innerHTML = '';
+      if (selected.length === 0) {
+        activeStackTray.innerHTML = '<span class="font-body text-body-sm text-muted-ink">No technologies selected yet. Pick a preset or select from the list below.</span>';
+        return;
+      }
+      selected.forEach(tech => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.setAttribute('aria-label', `Remove ${tech.name}`);
+        chip.className = 'inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-deep-forest transition-colors duration-state-change';
+        chip.innerHTML = `<span>${tech.name}</span><i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>`;
+        chip.addEventListener('click', () => {
+          tech.selected = false;
+          renderAllTech();
+        });
+        activeStackTray.appendChild(chip);
+      });
+    }
+
+    function renderTechnologies() {
+      const filtered = TECHNOLOGIES.filter(t => {
+        const catMatch = activeCategory === 'all' || t.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const searchMatch = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+        return catMatch && searchMatch;
+      });
+
+      techGrid.innerHTML = '';
+      if (filtered.length === 0) {
+        techGrid.classList.add('hidden');
+        techEmpty.classList.remove('hidden');
+      } else {
+        techGrid.classList.remove('hidden');
+        techEmpty.classList.add('hidden');
+        filtered.forEach(tech => {
+          const label = document.createElement('label');
+          label.className = tech.selected
+            ? 'cursor-pointer p-space-3 rounded-lg border border-primary bg-pale-sage/60 flex items-start justify-between gap-space-2 focus-within:ring-2 focus-within:ring-primary transition-[transform,background-color,border-color,color] duration-150'
+            : 'cursor-pointer p-space-3 rounded-lg border border-outline-variant bg-surface-container-low hover:bg-pale-sage/30 flex items-start justify-between gap-space-2 focus-within:ring-2 focus-within:ring-primary transition-[transform,background-color,border-color,color] duration-150';
+
+          label.innerHTML = `
+            <input type="checkbox" class="sr-only" ${tech.selected ? 'checked' : ''} aria-label="${tech.name}: ${tech.desc}">
+            <div class="flex items-start gap-space-2 min-w-0">
+              <div class="w-8 h-8 rounded-lg ${tech.selected ? 'bg-primary text-on-primary' : 'bg-surface-container text-primary'} flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="${tech.icon}" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-title text-title-md text-on-surface leading-tight">${tech.name}</div>
+                <p class="font-body text-body-sm text-on-surface-variant mt-space-1 line-clamp-2">${tech.desc}</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full ${tech.selected ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-primary'} font-label text-label-sm">
+              <i data-lucide="${tech.selected ? 'check' : 'plus'}" class="w-3 h-3" aria-hidden="true"></i>
+              <span>${tech.selected ? 'Active' : 'Add'}</span>
+            </span>
+          `;
+          label.querySelector('input').addEventListener('change', () => {
+            tech.selected = !tech.selected;
+            renderAllTech();
+          });
+          techGrid.appendChild(label);
+        });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateSummary() {
+      const selected = TECHNOLOGIES.filter(t => t.selected);
+      const count = selected.length;
+      summaryTechNum.textContent = String(count);
+      techSelectedBadge.textContent = String(count);
+      if (headerTechCount) {
+        headerTechCount.innerHTML = `<span data-design-text-token="label-sm">${count} ${count === 1 ? 'technology' : 'technologies'} selected</span>`;
+      }
+
+      summaryTechList.innerHTML = '';
+      selected.forEach(t => {
+        const tag = document.createElement('span');
+        tag.className = 'inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-lg bg-deep-forest/80 border border-muted-forest text-on-deep-forest font-label text-label-sm';
+        tag.textContent = t.name;
+        summaryTechList.appendChild(tag);
+      });
+
+      const stackBar = document.getElementById('ready-bar-stack');
+      const statusText = document.getElementById('readiness-status-text');
+      if (count === 0) {
+        summaryTechWarning.classList.remove('hidden');
+        generateBtn.disabled = true;
+        if (stackBar) stackBar.className = 'h-1.5 rounded-full bg-muted-forest transition-colors duration-state-change';
+        if (statusText) statusText.textContent = 'Select 1+ technology';
+      } else {
+        summaryTechWarning.classList.add('hidden');
+        generateBtn.disabled = false;
+        if (stackBar) stackBar.className = 'h-1.5 rounded-full bg-soft-sage transition-colors duration-state-change';
+        if (statusText) statusText.textContent = 'Ready to synthesize';
+      }
+    }
+
+    function renderAllTech() {
+      renderCategoryTabs();
+      renderActiveStackTray();
+      renderTechnologies();
+      updateSummary();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ids = PRESETS[btn.dataset.preset] || [];
+        TECHNOLOGIES.forEach(t => {
+          t.selected = ids.includes(t.id);
+        });
+        renderAllTech();
+      });
+    });
+
+    const customTechDrawer = document.getElementById('custom-tech-drawer');
+    document.getElementById('toggle-custom-tech-btn').addEventListener('click', () => {
+      customTechDrawer.classList.toggle('hidden');
+      if (!customTechDrawer.classList.contains('hidden')) {
+        document.getElementById('custom-tech-name').focus();
+      }
+    });
+
+    document.getElementById('add-custom-tech-submit').addEventListener('click', () => {
+      const nameInput = document.getElementById('custom-tech-name');
+      const catSelect = document.getElementById('custom-tech-cat');
+      const errEl = document.getElementById('custom-tech-error');
+      const name = nameInput.value.trim();
+      if (!name) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      const id = 'custom-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const existing = TECHNOLOGIES.find(t => t.id === id || t.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.selected = true;
+      } else {
+        TECHNOLOGIES.unshift({
+          id,
+          name,
+          category: catSelect.value,
+          icon: 'wrench',
+          desc: 'Custom technology added to your stack',
+          selected: true
+        });
+      }
+      nameInput.value = '';
+      customTechDrawer.classList.add('hidden');
+      activeCategory = 'all';
+      renderAllTech();
+    });
+
+    document.getElementById('tech-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTechnologies();
+    });
+
+    document.getElementById('clear-tech-btn').addEventListener('click', () => {
+      TECHNOLOGIES.forEach(t => t.selected = false);
+      renderAllTech();
+    });
+
+    document.getElementById('pref-domain').addEventListener('change', e => {
+      document.getElementById('summary-domain').textContent = e.target.value;
+    });
+
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.difficulty;
+        document.getElementById('summary-difficulty').textContent = val;
+        document.querySelectorAll('.diff-btn').forEach(b => {
+          const active = b.dataset.difficulty === val;
+          b.className = active
+            ? 'diff-btn py-space-2 px-space-3 rounded-md font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change'
+            : 'diff-btn py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change';
+        });
+      });
+    });
+
+    document.querySelectorAll('.time-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.time;
+        document.getElementById('summary-time').textContent = val;
+        document.querySelectorAll('.time-btn').forEach(b => {
+          const active = b.dataset.time === val;
+          b.className = active
+            ? 'time-btn py-space-2 px-space-3 rounded-md font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change'
+            : 'time-btn py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change';
+        });
+      });
+    });
+
+    document.querySelectorAll('.team-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.team;
+        document.getElementById('summary-team').textContent = val;
+        document.querySelectorAll('.team-btn').forEach(b => {
+          const active = b.dataset.team === val;
+          b.className = active
+            ? 'team-btn flex items-center justify-center gap-space-2 py-space-2 px-space-3 rounded-md font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change'
+            : 'team-btn flex items-center justify-center gap-space-2 py-space-2 px-space-3 rounded-md font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change';
+        });
+      });
+    });
+
+    document.querySelectorAll('.toggle-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const pressed = chip.getAttribute('aria-pressed') === 'true';
+        chip.setAttribute('aria-pressed', String(!pressed));
+        chip.className = !pressed
+          ? 'toggle-chip px-space-3 py-space-1 rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'toggle-chip px-space-3 py-space-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm transition-colors duration-state-change';
+      });
+    });
+
+    const modeAutoBtn = document.getElementById('mode-auto-btn');
+    const modeCustomBtn = document.getElementById('mode-custom-btn');
+    const customPanel = document.getElementById('custom-fields-panel');
+    const summaryModePill = document.getElementById('summary-mode-pill');
+
+    function setMode(mode) {
+      generationMode = mode;
+      const isAuto = mode === 'automatic';
+      modeAutoBtn.setAttribute('aria-checked', String(isAuto));
+      modeCustomBtn.setAttribute('aria-checked', String(!isAuto));
+      summaryModePill.textContent = isAuto ? 'Automatic' : 'Customized';
+
+      const activeClasses = 'text-left p-space-4 rounded-xl border-2 border-primary bg-pale-sage/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[transform,background-color,border-color,color] duration-150 flex flex-col justify-between gap-space-3';
+      const inactiveClasses = 'text-left p-space-4 rounded-xl border border-outline-variant bg-surface-container-low hover:bg-pale-sage/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[transform,background-color,border-color,color] duration-150 flex flex-col justify-between gap-space-3';
+      if (isAuto) {
+        customPanel.classList.add('hidden');
+        modeAutoBtn.className = activeClasses;
+        modeCustomBtn.className = inactiveClasses;
+      } else {
+        customPanel.classList.remove('hidden');
+        modeCustomBtn.className = activeClasses;
+        modeAutoBtn.className = inactiveClasses;
+      }
+    }
+
+    modeAutoBtn.addEventListener('click', () => setMode('automatic'));
+    modeCustomBtn.addEventListener('click', () => setMode('customized'));
+
+    generateBtn.addEventListener('click', () => {
+      if (generationMode === 'customized') {
+        const prob = document.getElementById('custom-problem').value.trim();
+        const req = document.getElementById('custom-requirements').value.trim();
+        let hasError = false;
+        if (!prob) {
+          document.getElementById('custom-problem-error').classList.remove('hidden');
+          hasError = true;
+        } else {
+          document.getElementById('custom-problem-error').classList.add('hidden');
+        }
+        if (!req) {
+          document.getElementById('custom-req-error').classList.remove('hidden');
+          hasError = true;
+        } else {
+          document.getElementById('custom-req-error').classList.add('hidden');
+        }
+        if (hasError) return;
+      }
+
+      const progressEl = document.getElementById('generation-progress');
+      const successEl = document.getElementById('generation-success');
+      const bar = document.getElementById('progress-bar');
+      const stepLabel = document.getElementById('progress-step-label');
+
+      successEl.classList.add('hidden');
+      progressEl.classList.remove('hidden');
+      bar.style.width = '35%';
+      stepLabel.textContent = 'Balancing selected technologies against project scope...';
+
+      setTimeout(() => {
+        bar.style.width = '75%';
+        stepLabel.textContent = 'Structuring three distinct architectural approaches...';
+      }, 450);
+
+      setTimeout(() => {
+        bar.style.width = '100%';
+        progressEl.classList.add('hidden');
+        successEl.classList.remove('hidden');
+      }, 950);
+    });
+
+    renderAllTech();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,825 @@
+﻿{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "id": "fbcf5d53c9ab46689d52c4ad7978c4c3",
+    "project": "14241817734568343067",
+    "title": "Ideas Botanical",
+    "device": "DESKTOP",
+    "screenType": "DESIGN",
+    "canvasUrl": "https://stitch.google.com/projects/14241817734568343067?node-id=fbcf5d53c9ab46689d52c4ad7978c4c3",
+    "imageUrl": "https://stitch.googleapis.com/v1/projects/14241817734568343067/files/61a0616e4e154b1b8ea02d3e5e6dcba5:download",
+    "htmlCode": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/14241817734568343067/files/b736a57571ab4d9b855625c4de463e8b:download",
+      "mimeType": "text/html",
+      "name": "projects/14241817734568343067/files/b736a57571ab4d9b855625c4de463e8b"
+    },
+    "ready": true,
+    "rawScreen": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Botanical Intelligence Atelier",
+                    "styleGuidelines": "## Brand & Style\n\nThe design system establishes a tactile, scholarly sanctuary for creation, synthesis, and deep architectural thought. Moving strictly away from generic synthetic gradients, high-frequency neon accents, and hyper-technological tropes, this aesthetic fuses the restraint of an apothecary herbalist archive with the meticulous precision of an editorial design studio.\n\n### Personality & Emotional Response\n- **Archival & Grounded:** Imparts the calm, tactile presence of heavyweight uncoated cotton paper, dried botanical specimens, and natural linework.\n- **Quiet Authority:** Evokes the feeling of working within a curated studio or reading room; deliberate, unhurried, and intellectually dense.\n- **Natural Precision:** Balances organic botanical greens and warm mineral neutrals with sharp, technical typographic annotations.\n\n### Design Style: Editorial Tactile Minimalism\nSurfaces exist as physical sheets and containers layered upon a warm stone canvas. Elevation is conveyed primarily through delicate hairline structural framing, tonal warmth shifts, and soft, ambient daylight shadows rather than digital luminescence. High-contrast friction is eschewed in favor of precise contrast ratios that respect prolonged focus and deep work.\n\n## Layout & Spacing\n\nThe layout philosophy mirrors an open studio drafting table: large, deliberate margins, balanced breathing room, and structured spatial hierarchy.\n\n### Spatial Model\n- **Grid Discipline:** Built on a responsive 12-column grid on desktop screens, transitioning to 8 columns on tablet devices and 4 columns on mobile viewports.\n- **Margins & Gutters:** Desktop experiences utilize generous 2.5rem (`40px`) canvas margins to create physical separation between the viewport frame and workspace modules. Gutters are held at 1.5rem (`24px`). On mobile devices, margins compress to 1rem (`16px`) with 1rem gutters to maintain information density without feeling congested.\n- **Component Rhythm:** Interior padding obeys a disciplined 4px/8px modular rhythm. Elements maintain predictable breathing rooms: dense metadata clusters use `space-xs` (4px) to `space-sm` (8px), general component padding leverages `space-md` (16px), and card surfaces utilize `space-lg` (24px) to `space-xl` (40px).\n\n## Elevation & Depth\n\nDepth is established through physical paper layering and soft ambient daylight dispersal rather than digital glow or deep drop shadows.\n\n### Surface Tiers\n1. **Base Layer (`#D7D2C8`):** The non-elevated foundation supporting the atelier canvas.\n2. **Low Rail Layer (`#EFECE4`):** Fixed utility rails, sub-navigation panels, and contextual inspectors that sit flush against the canvas.\n3. **Card & Sheet Surface (`#F5F3ED`):** Elevated document planes, main working canvases, and primary interaction modules.\n\n### Layering & Ambient Shadows\n- **Hairline Boundaries:** Every surface transition is reinforced by a crisp 1px solid border (`#C5C0B5`), anchoring the visual edges like trimmed heavy cardstock.\n- **Daylight Shadows:** Elevated cards use warm, multi-layered diffuse shadows tinted with the canvas base:\n  - Default Card: `0 1px 3px rgba(32, 37, 31, 0.04), 0 4px 12px rgba(32, 37, 31, 0.03)`\n  - Elevated Popover / Modal: `0 2px 6px rgba(32, 37, 31, 0.04), 0 12px 32px rgba(32, 37, 31, 0.06)`\n- **Low-Contrast Focus Framing:** Active or selected surfaces bypass heavy outer glows; they upgrade their hairline border to `#687064` with an optional 1px interior inset ring.\n\n## Components\n\n### Buttons\n- **Primary:** Background `#1F3D28`, text `#F5F3ED`, border 1px solid `#14291B`, radius 8px. Hover: background `#35543C`. Active: background `#14291B`, subtle inward shift.\n- **Secondary:** Background `#F5F3ED`, text `#20251F`, border 1px solid `#C5C0B5`, radius 8px. Hover: background `#EFECE4`, border `#687064`.\n- **Ghost / Subtle:** Background transparent, text `#434A40`, radius 8px. Hover: background `#E6E2D8`, text `#20251F`.\n- **Transitions:** All interactive states transition in 120ms with an ease-out timing curve.\n\n### Chips & Tags\n- **Default Metadata Chip:** Background `#E6E2D8`, text `#434A40`, border 1px solid `#C5C0B5`, full pill radius. JetBrains Mono 11px uppercase.\n- **Active / Selected Chip:** Background `#E5E9DF`, text `#1F3D28`, border 1px solid `#A9B9A0`.\n- **Status Indicator Pill:** Embeds a 6px circular dot using the restrained lime accent `#A3C962` for live activity, set against `#F5F3ED` with a 1px `#C5C0B5` border.\n\n### Input Fields & Controls\n- **Text Inputs:** Background `#F5F3ED`, border 1px solid `#C5C0B5`, radius 8px, text `#20251F`, padding 10px 14px. Focus state: border 1px solid `#1F3D28`, outline none. Placeholder: text `#4A5247`.\n- **Checkboxes & Radios:** 18px square (or circle), background `#F5F3ED`, border 1px solid `#C5C0B5`, radius 4px (or full circle). Checked state: fill `#1F3D28`, border `#1F3D28`, interior glyph warm white `#F5F3ED`.\n\n### Cards & Worksheets\n- **Primary Card:** Background `#F5F3ED`, border 1px solid `#C5C0B5`, radius 8px (or 10px for nested modules), ambient diffuse shadow. Hover: 1px lift via `translateY(-1px)` and subtle shadow expansion across 120ms.\n- **Nested Parameter Container:** Background `#E6E2D8`, border 1px solid `#C5C0B5`, radius 8px, padding 16px.\n\n### Lists & Feed Rows\n- **List Items:** Separated by 1px solid `#C5C0B5` dividers. Hover row background shifts gently to `#EFECE4` without altering border colors. Active items display a 2px `#1F3D28` indicator on the leading edge.\n\n### Atelier Prompt & Execution Console\n- A multi-tier input container: outer shell `#F5F3ED`, nested execution parameter strip `#E6E2D8`, monospace model parameter badges, and a restrained `#A3C962` live readiness dot at the trailing edge.",
+                    "theme": {
+                      "bodyFont": "DM_SANS",
+                      "bodyFontFamily": "DM Sans",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "FIDELITY",
+                      "customColor": "#1f3d28",
+                      "font": "MANROPE",
+                      "headlineFont": "MANROPE",
+                      "headlineFontFamily": "Manrope",
+                      "labelFont": "JETBRAINS_MONO",
+                      "labelFontFamily": "JetBrains Mono",
+                      "namedColors": {
+                        "background": "#fef9ee",
+                        "error": "#ba1a1a",
+                        "error_container": "#ffdad6",
+                        "inverse_on_surface": "#f6f0e6",
+                        "inverse_primary": "#accfb2",
+                        "inverse_surface": "#32302a",
+                        "on_background": "#1d1c15",
+                        "on_error": "#ffffff",
+                        "on_error_container": "#93000a",
+                        "on_primary": "#ffffff",
+                        "on_primary_container": "#87a88d",
+                        "on_primary_fixed": "#02210e",
+                        "on_primary_fixed_variant": "#2f4d37",
+                        "on_secondary": "#ffffff",
+                        "on_secondary_container": "#4c6c52",
+                        "on_secondary_fixed": "#02210d",
+                        "on_secondary_fixed_variant": "#2f4d36",
+                        "on_surface": "#1d1c15",
+                        "on_surface_variant": "#424842",
+                        "on_tertiary": "#ffffff",
+                        "on_tertiary_container": "#94a48c",
+                        "on_tertiary_fixed": "#121f0e",
+                        "on_tertiary_fixed_variant": "#3d4b37",
+                        "outline": "#727972",
+                        "outline_variant": "#c2c8c0",
+                        "primary": "#082714",
+                        "primary_container": "#1f3d28",
+                        "primary_fixed": "#c8ebcd",
+                        "primary_fixed_dim": "#accfb2",
+                        "secondary": "#46664c",
+                        "secondary_container": "#c8eccb",
+                        "secondary_fixed": "#c8eccb",
+                        "secondary_fixed_dim": "#accfb0",
+                        "surface": "#fef9ee",
+                        "surface_bright": "#fef9ee",
+                        "surface_container": "#f3ede3",
+                        "surface_container_high": "#ede8dd",
+                        "surface_container_highest": "#e7e2d8",
+                        "surface_container_low": "#f9f3e8",
+                        "surface_container_lowest": "#ffffff",
+                        "surface_dim": "#dfd9cf",
+                        "surface_tint": "#46654e",
+                        "surface_variant": "#e7e2d8",
+                        "tertiary": "#182414",
+                        "tertiary_container": "#2d3a28",
+                        "tertiary_fixed": "#d7e8cd",
+                        "tertiary_fixed_dim": "#bbcbb2"
+                      },
+                      "overrideNeutralColor": "#d7d2c8",
+                      "overridePrimaryColor": "#1f3d28",
+                      "overrideSecondaryColor": "#35543c",
+                      "overrideTertiaryColor": "#a9b9a0",
+                      "roundness": "ROUND_EIGHT",
+                      "spacing": {
+                        "gutter": "1.5rem",
+                        "gutter-mobile": "1rem",
+                        "margin": "2.5rem",
+                        "margin-mobile": "1rem",
+                        "space-lg": "1.5rem",
+                        "space-md": "1rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2.5rem",
+                        "space-xs": "0.25rem"
+                      },
+                      "spacingScale": 2,
+                      "typography": {
+                        "body-lg": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "18px",
+                          "fontWeight": "400",
+                          "letterSpacing": "-0.005em",
+                          "lineHeight": "28px"
+                        },
+                        "body-md": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "15px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "24px"
+                        },
+                        "body-sm": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "13px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0.005em",
+                          "lineHeight": "20px"
+                        },
+                        "display-lg": {
+                          "fontFamily": "Manrope",
+                          "fontSize": "52px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.03em",
+                          "lineHeight": "60px"
+                        },
+                        "display-lg-mobile": {
+                          "fontFamily": "Manrope",
+                          "fontSize": "36px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.025em",
+                          "lineHeight": "44px"
+                        },
+                        "display-md": {
+                          "fontFamily": "Manrope",
+                          "fontSize": "44px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.03em",
+                          "lineHeight": "52px"
+                        },
+                        "display-md-mobile": {
+                          "fontFamily": "Manrope",
+                          "fontSize": "30px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "38px"
+                        },
+                        "headline-lg": {
+                          "fontFamily": "Manrope",
+                          "fontSize": "32px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "40px"
+                        },
+                        "headline-md": {
+                          "fontFamily": "Manrope",
+                          "fontSize": "24px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "32px"
+                        },
+                        "headline-sm": {
+                          "fontFamily": "Manrope",
+                          "fontSize": "20px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "28px"
+                        },
+                        "label-md": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "14px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.01em",
+                          "lineHeight": "20px"
+                        },
+                        "label-sm": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "12px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.01em",
+                          "lineHeight": "16px"
+                        },
+                        "technical-code": {
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": "12px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "18px"
+                        },
+                        "technical-eyebrow": {
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": "11px",
+                          "fontWeight": "700",
+                          "letterSpacing": "0.07em",
+                          "lineHeight": "16px"
+                        }
+                      }
+                    }
+                  },
+                  "name": "assets/cf424a81787248119dfef4af4c79ffcc",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2474",
+                "htmlCode": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/14241817734568343067/files/b736a57571ab4d9b855625c4de463e8b:download",
+                  "mimeType": "text/html",
+                  "name": "projects/14241817734568343067/files/b736a57571ab4d9b855625c4de463e8b"
+                },
+                "id": "fbcf5d53c9ab46689d52c4ad7978c4c3",
+                "name": "projects/14241817734568343067/screens/fbcf5d53c9ab46689d52c4ad7978c4c3",
+                "prompt": "Ideas comparison workspace (02 / IDEAS) for IdeaForge 'Botanical Intelligence Atelier' at 1440px desktop. Ensure 'Ideas 02' is the active forest-green pill in the top navigation bar.\n\nMAIN: padding 32px, max-width 1240px centered on warm stone #D7D2C8 canvas.\n\nPAGE HEADER:\n- Left: small tracked uppercase mono eyebrow '02 / IDEAS' in muted ink #4A5247 above a 44px Manrope (weight 500, -0.03em tracking) display heading 'Three sheets', and beneath it an 18px lead in #434A40 reading 'Ranked by fit. Three genres, equal weight - placemark the project you want to build.'\n- Right: a small pale-sage #E5E9DF pill reading 'AI generated' with a 6px lime #A3C962 dot, beside a muted mono plate '03 SHEETS'.\n\nRECEIPT STRIP:\n- Full-width warm-white #F5F3ED strip with 1px #C5C0B5 hairline top and bottom, divided into six equal mono cells by vertical hairlines. Each cell has a 10px uppercase eyebrow above a 13px value:\n  1. SOURCE: nvidia\n  2. KEY: managed\n  3. MODEL: nemotron-3-ultra-550b\n  4. PHASES: 5/5\n  5. ELAPSED: 42.6s\n  6. TOKENS: 8,412\n\nTHREE IDEA CARDS:\n- Three equal-width cards in a 3-column grid, 8px radius, 1px #C5C0B5 hairline border, soft layered shadow, 24px padding, vertically stacked content aligned across all three:\n  - Top row: rank numeral (01, 02, 03) in forest green #1F3D28 beside a tracked uppercase genre eyebrow (SYSTEMS, PRODUCT, RESEARCH).\n  - 24px Manrope card title.\n  - Two-line descriptive summary in 16px #434A40.\n  - Fit meter row: five sage #A9B9A0 ticks with filled forest green #1F3D28 ticks and label 'Fit 3 of 5 - strong' (or 4 of 5 for #01).\n  - Labelled block 'WHY THIS RANK' with two lines of reason copy naming the user's matched interests and skills (Systems Architecture, Ecological Informatics, Rust, TypeScript, Vector Engine, Storage Fabric).\n  - Feature ledger of four rows separated by #C5C0B5 hairlines, each with a small forest-green check icon and a short feature name.\n  - Footer row of three small outline stack chips.\n  - Bottom: full-width outline button 'Placemark this project' with a map-pin icon.\n- Card 01 (selected state): 2px forest-green #1F3D28 top border, pale-sage #E5E9DF surface wash, and a small forest-green 'PLACEMARKED' pill in its top row. Cards 02 and 03 use warm-white #F5F3ED surface.\n\nBELOW:\n- Collapsed full-width warm-white #F5F3ED disclosure bar 'Show reasoning' with a chevron on the right, 8px radius, 1px #C5C0B5 hairline.\n- Beneath it, a single-line phase rail of five steps (Brief, Contract, Engine, Guard, Rank) joined by hairlines with all five completed steps marked by filled forest-green #1F3D28 circles and check glyphs.",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/14241817734568343067/files/61a0616e4e154b1b8ea02d3e5e6dcba5:download",
+                  "name": "projects/14241817734568343067/files/61a0616e4e154b1b8ea02d3e5e6dcba5"
+                },
+                "theme": {
+                  "bodyFont": "DM_SANS",
+                  "bodyFontFamily": "DM Sans",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#1f3d28",
+                  "font": "MANROPE",
+                  "headlineFont": "MANROPE",
+                  "headlineFontFamily": "Manrope",
+                  "labelFont": "JETBRAINS_MONO",
+                  "labelFontFamily": "JetBrains Mono",
+                  "namedColors": {
+                    "background": "#fef9ee",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#f6f0e6",
+                    "inverse_primary": "#accfb2",
+                    "inverse_surface": "#32302a",
+                    "on_background": "#1d1c15",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#87a88d",
+                    "on_primary_fixed": "#02210e",
+                    "on_primary_fixed_variant": "#2f4d37",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#4c6c52",
+                    "on_secondary_fixed": "#02210d",
+                    "on_secondary_fixed_variant": "#2f4d36",
+                    "on_surface": "#1d1c15",
+                    "on_surface_variant": "#424842",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#94a48c",
+                    "on_tertiary_fixed": "#121f0e",
+                    "on_tertiary_fixed_variant": "#3d4b37",
+                    "outline": "#727972",
+                    "outline_variant": "#c2c8c0",
+                    "primary": "#082714",
+                    "primary_container": "#1f3d28",
+                    "primary_fixed": "#c8ebcd",
+                    "primary_fixed_dim": "#accfb2",
+                    "secondary": "#46664c",
+                    "secondary_container": "#c8eccb",
+                    "secondary_fixed": "#c8eccb",
+                    "secondary_fixed_dim": "#accfb0",
+                    "surface": "#fef9ee",
+                    "surface_bright": "#fef9ee",
+                    "surface_container": "#f3ede3",
+                    "surface_container_high": "#ede8dd",
+                    "surface_container_highest": "#e7e2d8",
+                    "surface_container_low": "#f9f3e8",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#dfd9cf",
+                    "surface_tint": "#46654e",
+                    "surface_variant": "#e7e2d8",
+                    "tertiary": "#182414",
+                    "tertiary_container": "#2d3a28",
+                    "tertiary_fixed": "#d7e8cd",
+                    "tertiary_fixed_dim": "#bbcbb2"
+                  },
+                  "overrideNeutralColor": "#d7d2c8",
+                  "overridePrimaryColor": "#1f3d28",
+                  "overrideSecondaryColor": "#35543c",
+                  "overrideTertiaryColor": "#a9b9a0",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1.5rem",
+                    "gutter-mobile": "1rem",
+                    "margin": "2.5rem",
+                    "margin-mobile": "1rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2.5rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "18px",
+                      "fontWeight": "400",
+                      "letterSpacing": "-0.005em",
+                      "lineHeight": "28px"
+                    },
+                    "body-md": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "15px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "24px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "13px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0.005em",
+                      "lineHeight": "20px"
+                    },
+                    "display-lg": {
+                      "fontFamily": "Manrope",
+                      "fontSize": "52px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.03em",
+                      "lineHeight": "60px"
+                    },
+                    "display-lg-mobile": {
+                      "fontFamily": "Manrope",
+                      "fontSize": "36px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.025em",
+                      "lineHeight": "44px"
+                    },
+                    "display-md": {
+                      "fontFamily": "Manrope",
+                      "fontSize": "44px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.03em",
+                      "lineHeight": "52px"
+                    },
+                    "display-md-mobile": {
+                      "fontFamily": "Manrope",
+                      "fontSize": "30px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "38px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Manrope",
+                      "fontSize": "32px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "40px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Manrope",
+                      "fontSize": "24px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Manrope",
+                      "fontSize": "20px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "28px"
+                    },
+                    "label-md": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "16px"
+                    },
+                    "technical-code": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "18px"
+                    },
+                    "technical-eyebrow": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "11px",
+                      "fontWeight": "700",
+                      "letterSpacing": "0.07em",
+                      "lineHeight": "16px"
+                    }
+                  }
+                },
+                "title": "Ideas Botanical",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "I have generated the **Ideas Botanical** (`02 / IDEAS`) comparison workspace for IdeaForge using the Botanical Intelligence Atelier design system and shared app shell.\n\n### What Was Built\n- **Header & Navigation**: Sticky warm-white (`#F5F3ED`) header with the forest-green compass mark, `IdeaForge` wordmark, and six-stage journey navigation with `Ideas 02` highlighted as the active forest-green pill.\n- **Page Header & Status**: `02 / IDEAS` tracked mono eyebrow, `44px` Manrope display heading (`Three sheets`), editorial lead copy, and the right-aligned `AI generated` pale-sage pill (with the single `6px` lime `#A3C962` dot) beside `03 SHEETS`.\n- **Receipt Strip**: Full-width warm-white strip divided into six equal mono cells (`SOURCE: nvidia`, `KEY: managed`, `MODEL: nemotron-3-ultra-550b`, `PHASES: 5/5`, `ELAPSED: 42.6s`, `TOKENS: 8,412`).\n- **Three Idea Cards**: Equal-width `8px`-radius cards for `01 SYSTEMS`, `02 PRODUCT`, and `03 RESEARCH` with aligned fit meters, `WHY THIS RANK` blocks referencing your matched interests and stack, four-row hairline feature ledgers, stack chips, and `Placemark this project` buttons. Card `01` is styled in its selected state with a `2px` forest-green top border, pale-sage `#E5E9DF` wash, and `PLACEMARKED` pill.\n- **Reasoning & Phase Rail**: Collapsed `Show reasoning` disclosure bar above the five-step completed phase rail (`Brief`, `Contract`, `Engine`, `Guard`, `Rank`)."
+        },
+        {
+          "suggestion": "Generate the Project 03 workspace next"
+        },
+        {
+          "suggestion": "Expand the \"Show reasoning\" panel to preview the synthesis trace"
+        },
+        {
+          "suggestion": "Adjust the copy or stack chips on one of the three sheets"
+        }
+      ],
+      "projectId": "14241817734568343067",
+      "sessionId": "17046242684721213671",
+      "designSystem": {
+        "designSystem": {
+          "displayName": "Botanical Intelligence Atelier",
+          "styleGuidelines": "## Brand & Style\n\nThe design system establishes a tactile, scholarly sanctuary for creation, synthesis, and deep architectural thought. Moving strictly away from generic synthetic gradients, high-frequency neon accents, and hyper-technological tropes, this aesthetic fuses the restraint of an apothecary herbalist archive with the meticulous precision of an editorial design studio.\n\n### Personality & Emotional Response\n- **Archival & Grounded:** Imparts the calm, tactile presence of heavyweight uncoated cotton paper, dried botanical specimens, and natural linework.\n- **Quiet Authority:** Evokes the feeling of working within a curated studio or reading room; deliberate, unhurried, and intellectually dense.\n- **Natural Precision:** Balances organic botanical greens and warm mineral neutrals with sharp, technical typographic annotations.\n\n### Design Style: Editorial Tactile Minimalism\nSurfaces exist as physical sheets and containers layered upon a warm stone canvas. Elevation is conveyed primarily through delicate hairline structural framing, tonal warmth shifts, and soft, ambient daylight shadows rather than digital luminescence. High-contrast friction is eschewed in favor of precise contrast ratios that respect prolonged focus and deep work.\n\n## Layout & Spacing\n\nThe layout philosophy mirrors an open studio drafting table: large, deliberate margins, balanced breathing room, and structured spatial hierarchy.\n\n### Spatial Model\n- **Grid Discipline:** Built on a responsive 12-column grid on desktop screens, transitioning to 8 columns on tablet devices and 4 columns on mobile viewports.\n- **Margins & Gutters:** Desktop experiences utilize generous 2.5rem (`40px`) canvas margins to create physical separation between the viewport frame and workspace modules. Gutters are held at 1.5rem (`24px`). On mobile devices, margins compress to 1rem (`16px`) with 1rem gutters to maintain information density without feeling congested.\n- **Component Rhythm:** Interior padding obeys a disciplined 4px/8px modular rhythm. Elements maintain predictable breathing rooms: dense metadata clusters use `space-xs` (4px) to `space-sm` (8px), general component padding leverages `space-md` (16px), and card surfaces utilize `space-lg` (24px) to `space-xl` (40px).\n\n## Elevation & Depth\n\nDepth is established through physical paper layering and soft ambient daylight dispersal rather than digital glow or deep drop shadows.\n\n### Surface Tiers\n1. **Base Layer (`#D7D2C8`):** The non-elevated foundation supporting the atelier canvas.\n2. **Low Rail Layer (`#EFECE4`):** Fixed utility rails, sub-navigation panels, and contextual inspectors that sit flush against the canvas.\n3. **Card & Sheet Surface (`#F5F3ED`):** Elevated document planes, main working canvases, and primary interaction modules.\n\n### Layering & Ambient Shadows\n- **Hairline Boundaries:** Every surface transition is reinforced by a crisp 1px solid border (`#C5C0B5`), anchoring the visual edges like trimmed heavy cardstock.\n- **Daylight Shadows:** Elevated cards use warm, multi-layered diffuse shadows tinted with the canvas base:\n  - Default Card: `0 1px 3px rgba(32, 37, 31, 0.04), 0 4px 12px rgba(32, 37, 31, 0.03)`\n  - Elevated Popover / Modal: `0 2px 6px rgba(32, 37, 31, 0.04), 0 12px 32px rgba(32, 37, 31, 0.06)`\n- **Low-Contrast Focus Framing:** Active or selected surfaces bypass heavy outer glows; they upgrade their hairline border to `#687064` with an optional 1px interior inset ring.\n\n## Components\n\n### Buttons\n- **Primary:** Background `#1F3D28`, text `#F5F3ED`, border 1px solid `#14291B`, radius 8px. Hover: background `#35543C`. Active: background `#14291B`, subtle inward shift.\n- **Secondary:** Background `#F5F3ED`, text `#20251F`, border 1px solid `#C5C0B5`, radius 8px. Hover: background `#EFECE4`, border `#687064`.\n- **Ghost / Subtle:** Background transparent, text `#434A40`, radius 8px. Hover: background `#E6E2D8`, text `#20251F`.\n- **Transitions:** All interactive states transition in 120ms with an ease-out timing curve.\n\n### Chips & Tags\n- **Default Metadata Chip:** Background `#E6E2D8`, text `#434A40`, border 1px solid `#C5C0B5`, full pill radius. JetBrains Mono 11px uppercase.\n- **Active / Selected Chip:** Background `#E5E9DF`, text `#1F3D28`, border 1px solid `#A9B9A0`.\n- **Status Indicator Pill:** Embeds a 6px circular dot using the restrained lime accent `#A3C962` for live activity, set against `#F5F3ED` with a 1px `#C5C0B5` border.\n\n### Input Fields & Controls\n- **Text Inputs:** Background `#F5F3ED`, border 1px solid `#C5C0B5`, radius 8px, text `#20251F`, padding 10px 14px. Focus state: border 1px solid `#1F3D28`, outline none. Placeholder: text `#4A5247`.\n- **Checkboxes & Radios:** 18px square (or circle), background `#F5F3ED`, border 1px solid `#C5C0B5`, radius 4px (or full circle). Checked state: fill `#1F3D28`, border `#1F3D28`, interior glyph warm white `#F5F3ED`.\n\n### Cards & Worksheets\n- **Primary Card:** Background `#F5F3ED`, border 1px solid `#C5C0B5`, radius 8px (or 10px for nested modules), ambient diffuse shadow. Hover: 1px lift via `translateY(-1px)` and subtle shadow expansion across 120ms.\n- **Nested Parameter Container:** Background `#E6E2D8`, border 1px solid `#C5C0B5`, radius 8px, padding 16px.\n\n### Lists & Feed Rows\n- **List Items:** Separated by 1px solid `#C5C0B5` dividers. Hover row background shifts gently to `#EFECE4` without altering border colors. Active items display a 2px `#1F3D28` indicator on the leading edge.\n\n### Atelier Prompt & Execution Console\n- A multi-tier input container: outer shell `#F5F3ED`, nested execution parameter strip `#E6E2D8`, monospace model parameter badges, and a restrained `#A3C962` live readiness dot at the trailing edge.",
+          "theme": {
+            "bodyFont": "DM_SANS",
+            "bodyFontFamily": "DM Sans",
+            "colorMode": "LIGHT",
+            "colorVariant": "FIDELITY",
+            "customColor": "#1f3d28",
+            "font": "MANROPE",
+            "headlineFont": "MANROPE",
+            "headlineFontFamily": "Manrope",
+            "labelFont": "JETBRAINS_MONO",
+            "labelFontFamily": "JetBrains Mono",
+            "namedColors": {
+              "background": "#fef9ee",
+              "error": "#ba1a1a",
+              "error_container": "#ffdad6",
+              "inverse_on_surface": "#f6f0e6",
+              "inverse_primary": "#accfb2",
+              "inverse_surface": "#32302a",
+              "on_background": "#1d1c15",
+              "on_error": "#ffffff",
+              "on_error_container": "#93000a",
+              "on_primary": "#ffffff",
+              "on_primary_container": "#87a88d",
+              "on_primary_fixed": "#02210e",
+              "on_primary_fixed_variant": "#2f4d37",
+              "on_secondary": "#ffffff",
+              "on_secondary_container": "#4c6c52",
+              "on_secondary_fixed": "#02210d",
+              "on_secondary_fixed_variant": "#2f4d36",
+              "on_surface": "#1d1c15",
+              "on_surface_variant": "#424842",
+              "on_tertiary": "#ffffff",
+              "on_tertiary_container": "#94a48c",
+              "on_tertiary_fixed": "#121f0e",
+              "on_tertiary_fixed_variant": "#3d4b37",
+              "outline": "#727972",
+              "outline_variant": "#c2c8c0",
+              "primary": "#082714",
+              "primary_container": "#1f3d28",
+              "primary_fixed": "#c8ebcd",
+              "primary_fixed_dim": "#accfb2",
+              "secondary": "#46664c",
+              "secondary_container": "#c8eccb",
+              "secondary_fixed": "#c8eccb",
+              "secondary_fixed_dim": "#accfb0",
+              "surface": "#fef9ee",
+              "surface_bright": "#fef9ee",
+              "surface_container": "#f3ede3",
+              "surface_container_high": "#ede8dd",
+              "surface_container_highest": "#e7e2d8",
+              "surface_container_low": "#f9f3e8",
+              "surface_container_lowest": "#ffffff",
+              "surface_dim": "#dfd9cf",
+              "surface_tint": "#46654e",
+              "surface_variant": "#e7e2d8",
+              "tertiary": "#182414",
+              "tertiary_container": "#2d3a28",
+              "tertiary_fixed": "#d7e8cd",
+              "tertiary_fixed_dim": "#bbcbb2"
+            },
+            "overrideNeutralColor": "#d7d2c8",
+            "overridePrimaryColor": "#1f3d28",
+            "overrideSecondaryColor": "#35543c",
+            "overrideTertiaryColor": "#a9b9a0",
+            "roundness": "ROUND_EIGHT",
+            "spacing": {
+              "gutter": "1.5rem",
+              "gutter-mobile": "1rem",
+              "margin": "2.5rem",
+              "margin-mobile": "1rem",
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "space-sm": "0.5rem",
+              "space-xl": "2.5rem",
+              "space-xs": "0.25rem"
+            },
+            "spacingScale": 2,
+            "typography": {
+              "body-lg": {
+                "fontFamily": "DM Sans",
+                "fontSize": "18px",
+                "fontWeight": "400",
+                "letterSpacing": "-0.005em",
+                "lineHeight": "28px"
+              },
+              "body-md": {
+                "fontFamily": "DM Sans",
+                "fontSize": "15px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "24px"
+              },
+              "body-sm": {
+                "fontFamily": "DM Sans",
+                "fontSize": "13px",
+                "fontWeight": "400",
+                "letterSpacing": "0.005em",
+                "lineHeight": "20px"
+              },
+              "display-lg": {
+                "fontFamily": "Manrope",
+                "fontSize": "52px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.03em",
+                "lineHeight": "60px"
+              },
+              "display-lg-mobile": {
+                "fontFamily": "Manrope",
+                "fontSize": "36px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.025em",
+                "lineHeight": "44px"
+              },
+              "display-md": {
+                "fontFamily": "Manrope",
+                "fontSize": "44px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.03em",
+                "lineHeight": "52px"
+              },
+              "display-md-mobile": {
+                "fontFamily": "Manrope",
+                "fontSize": "30px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.02em",
+                "lineHeight": "38px"
+              },
+              "headline-lg": {
+                "fontFamily": "Manrope",
+                "fontSize": "32px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.02em",
+                "lineHeight": "40px"
+              },
+              "headline-md": {
+                "fontFamily": "Manrope",
+                "fontSize": "24px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.015em",
+                "lineHeight": "32px"
+              },
+              "headline-sm": {
+                "fontFamily": "Manrope",
+                "fontSize": "20px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.01em",
+                "lineHeight": "28px"
+              },
+              "label-md": {
+                "fontFamily": "DM Sans",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "letterSpacing": "0.01em",
+                "lineHeight": "20px"
+              },
+              "label-sm": {
+                "fontFamily": "DM Sans",
+                "fontSize": "12px",
+                "fontWeight": "500",
+                "letterSpacing": "0.01em",
+                "lineHeight": "16px"
+              },
+              "technical-code": {
+                "fontFamily": "JetBrains Mono",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "18px"
+              },
+              "technical-eyebrow": {
+                "fontFamily": "JetBrains Mono",
+                "fontSize": "11px",
+                "fontWeight": "700",
+                "letterSpacing": "0.07em",
+                "lineHeight": "16px"
+              }
+            }
+          }
+        },
+        "name": "assets/cf424a81787248119dfef4af4c79ffcc",
+        "version": "1"
+      },
+      "deviceType": "DESKTOP",
+      "generatedBy": "figaro_agent",
+      "height": "2474",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/14241817734568343067/files/b736a57571ab4d9b855625c4de463e8b:download",
+        "mimeType": "text/html",
+        "name": "projects/14241817734568343067/files/b736a57571ab4d9b855625c4de463e8b"
+      },
+      "id": "fbcf5d53c9ab46689d52c4ad7978c4c3",
+      "name": "projects/14241817734568343067/screens/fbcf5d53c9ab46689d52c4ad7978c4c3",
+      "prompt": "Ideas comparison workspace (02 / IDEAS) for IdeaForge 'Botanical Intelligence Atelier' at 1440px desktop. Ensure 'Ideas 02' is the active forest-green pill in the top navigation bar.\n\nMAIN: padding 32px, max-width 1240px centered on warm stone #D7D2C8 canvas.\n\nPAGE HEADER:\n- Left: small tracked uppercase mono eyebrow '02 / IDEAS' in muted ink #4A5247 above a 44px Manrope (weight 500, -0.03em tracking) display heading 'Three sheets', and beneath it an 18px lead in #434A40 reading 'Ranked by fit. Three genres, equal weight - placemark the project you want to build.'\n- Right: a small pale-sage #E5E9DF pill reading 'AI generated' with a 6px lime #A3C962 dot, beside a muted mono plate '03 SHEETS'.\n\nRECEIPT STRIP:\n- Full-width warm-white #F5F3ED strip with 1px #C5C0B5 hairline top and bottom, divided into six equal mono cells by vertical hairlines. Each cell has a 10px uppercase eyebrow above a 13px value:\n  1. SOURCE: nvidia\n  2. KEY: managed\n  3. MODEL: nemotron-3-ultra-550b\n  4. PHASES: 5/5\n  5. ELAPSED: 42.6s\n  6. TOKENS: 8,412\n\nTHREE IDEA CARDS:\n- Three equal-width cards in a 3-column grid, 8px radius, 1px #C5C0B5 hairline border, soft layered shadow, 24px padding, vertically stacked content aligned across all three:\n  - Top row: rank numeral (01, 02, 03) in forest green #1F3D28 beside a tracked uppercase genre eyebrow (SYSTEMS, PRODUCT, RESEARCH).\n  - 24px Manrope card title.\n  - Two-line descriptive summary in 16px #434A40.\n  - Fit meter row: five sage #A9B9A0 ticks with filled forest green #1F3D28 ticks and label 'Fit 3 of 5 - strong' (or 4 of 5 for #01).\n  - Labelled block 'WHY THIS RANK' with two lines of reason copy naming the user's matched interests and skills (Systems Architecture, Ecological Informatics, Rust, TypeScript, Vector Engine, Storage Fabric).\n  - Feature ledger of four rows separated by #C5C0B5 hairlines, each with a small forest-green check icon and a short feature name.\n  - Footer row of three small outline stack chips.\n  - Bottom: full-width outline button 'Placemark this project' with a map-pin icon.\n- Card 01 (selected state): 2px forest-green #1F3D28 top border, pale-sage #E5E9DF surface wash, and a small forest-green 'PLACEMARKED' pill in its top row. Cards 02 and 03 use warm-white #F5F3ED surface.\n\nBELOW:\n- Collapsed full-width warm-white #F5F3ED disclosure bar 'Show reasoning' with a chevron on the right, 8px radius, 1px #C5C0B5 hairline.\n- Beneath it, a single-line phase rail of five steps (Brief, Contract, Engine, Guard, Rank) joined by hairlines with all five completed steps marked by filled forest-green #1F3D28 circles and check glyphs.",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/14241817734568343067/files/61a0616e4e154b1b8ea02d3e5e6dcba5:download",
+        "name": "projects/14241817734568343067/files/61a0616e4e154b1b8ea02d3e5e6dcba5"
+      },
+      "theme": {
+        "bodyFont": "DM_SANS",
+        "bodyFontFamily": "DM Sans",
+        "colorMode": "LIGHT",
+        "colorVariant": "FIDELITY",
+        "customColor": "#1f3d28",
+        "font": "MANROPE",
+        "headlineFont": "MANROPE",
+        "headlineFontFamily": "Manrope",
+        "labelFont": "JETBRAINS_MONO",
+        "labelFontFamily": "JetBrains Mono",
+        "namedColors": {
+          "background": "#fef9ee",
+          "error": "#ba1a1a",
+          "error_container": "#ffdad6",
+          "inverse_on_surface": "#f6f0e6",
+          "inverse_primary": "#accfb2",
+          "inverse_surface": "#32302a",
+          "on_background": "#1d1c15",
+          "on_error": "#ffffff",
+          "on_error_container": "#93000a",
+          "on_primary": "#ffffff",
+          "on_primary_container": "#87a88d",
+          "on_primary_fixed": "#02210e",
+          "on_primary_fixed_variant": "#2f4d37",
+          "on_secondary": "#ffffff",
+          "on_secondary_container": "#4c6c52",
+          "on_secondary_fixed": "#02210d",
+          "on_secondary_fixed_variant": "#2f4d36",
+          "on_surface": "#1d1c15",
+          "on_surface_variant": "#424842",
+          "on_tertiary": "#ffffff",
+          "on_tertiary_container": "#94a48c",
+          "on_tertiary_fixed": "#121f0e",
+          "on_tertiary_fixed_variant": "#3d4b37",
+          "outline": "#727972",
+          "outline_variant": "#c2c8c0",
+          "primary": "#082714",
+          "primary_container": "#1f3d28",
+          "primary_fixed": "#c8ebcd",
+          "primary_fixed_dim": "#accfb2",
+          "secondary": "#46664c",
+          "secondary_container": "#c8eccb",
+          "secondary_fixed": "#c8eccb",
+          "secondary_fixed_dim": "#accfb0",
+          "surface": "#fef9ee",
+          "surface_bright": "#fef9ee",
+          "surface_container": "#f3ede3",
+          "surface_container_high": "#ede8dd",
+          "surface_container_highest": "#e7e2d8",
+          "surface_container_low": "#f9f3e8",
+          "surface_container_lowest": "#ffffff",
+          "surface_dim": "#dfd9cf",
+          "surface_tint": "#46654e",
+          "surface_variant": "#e7e2d8",
+          "tertiary": "#182414",
+          "tertiary_container": "#2d3a28",
+          "tertiary_fixed": "#d7e8cd",
+          "tertiary_fixed_dim": "#bbcbb2"
+        },
+        "overrideNeutralColor": "#d7d2c8",
+        "overridePrimaryColor": "#1f3d28",
+        "overrideSecondaryColor": "#35543c",
+        "overrideTertiaryColor": "#a9b9a0",
+        "roundness": "ROUND_EIGHT",
+        "spacing": {
+          "gutter": "1.5rem",
+          "gutter-mobile": "1rem",
+          "margin": "2.5rem",
+          "margin-mobile": "1rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem"
+        },
+        "spacingScale": 2,
+        "typography": {
+          "body-lg": {
+            "fontFamily": "DM Sans",
+            "fontSize": "18px",
+            "fontWeight": "400",
+            "letterSpacing": "-0.005em",
+            "lineHeight": "28px"
+          },
+          "body-md": {
+            "fontFamily": "DM Sans",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "24px"
+          },
+          "body-sm": {
+            "fontFamily": "DM Sans",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "0.005em",
+            "lineHeight": "20px"
+          },
+          "display-lg": {
+            "fontFamily": "Manrope",
+            "fontSize": "52px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.03em",
+            "lineHeight": "60px"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Manrope",
+            "fontSize": "36px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.025em",
+            "lineHeight": "44px"
+          },
+          "display-md": {
+            "fontFamily": "Manrope",
+            "fontSize": "44px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.03em",
+            "lineHeight": "52px"
+          },
+          "display-md-mobile": {
+            "fontFamily": "Manrope",
+            "fontSize": "30px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "38px"
+          },
+          "headline-lg": {
+            "fontFamily": "Manrope",
+            "fontSize": "32px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "40px"
+          },
+          "headline-md": {
+            "fontFamily": "Manrope",
+            "fontSize": "24px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.015em",
+            "lineHeight": "32px"
+          },
+          "headline-sm": {
+            "fontFamily": "Manrope",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.01em",
+            "lineHeight": "28px"
+          },
+          "label-md": {
+            "fontFamily": "DM Sans",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "letterSpacing": "0.01em",
+            "lineHeight": "20px"
+          },
+          "label-sm": {
+            "fontFamily": "DM Sans",
+            "fontSize": "12px",
+            "fontWeight": "500",
+            "letterSpacing": "0.01em",
+            "lineHeight": "16px"
+          },
+          "technical-code": {
+            "fontFamily": "JetBrains Mono",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "18px"
+          },
+          "technical-eyebrow": {
+            "fontFamily": "JetBrains Mono",
+            "fontSize": "11px",
+            "fontWeight": "700",
+            "letterSpacing": "0.07em",
+            "lineHeight": "16px"
+          }
+        }
+      },
+      "title": "Ideas Botanical",
+      "width": "2560",
+      "agentText": "I have generated the **Ideas Botanical** (`02 / IDEAS`) comparison workspace for IdeaForge using the Botanical Intelligence Atelier design system and shared app shell.\n\n### What Was Built\n- **Header & Navigation**: Sticky warm-white (`#F5F3ED`) header with the forest-green compass mark, `IdeaForge` wordmark, and six-stage journey navigation with `Ideas 02` highlighted as the active forest-green pill.\n- **Page Header & Status**: `02 / IDEAS` tracked mono eyebrow, `44px` Manrope display heading (`Three sheets`), editorial lead copy, and the right-aligned `AI generated` pale-sage pill (with the single `6px` lime `#A3C962` dot) beside `03 SHEETS`.\n- **Receipt Strip**: Full-width warm-white strip divided into six equal mono cells (`SOURCE: nvidia`, `KEY: managed`, `MODEL: nemotron-3-ultra-550b`, `PHASES: 5/5`, `ELAPSED: 42.6s`, `TOKENS: 8,412`).\n- **Three Idea Cards**: Equal-width `8px`-radius cards for `01 SYSTEMS`, `02 PRODUCT`, and `03 RESEARCH` with aligned fit meters, `WHY THIS RANK` blocks referencing your matched interests and stack, four-row hairline feature ledgers, stack chips, and `Placemark this project` buttons. Card `01` is styled in its selected state with a `2px` forest-green top border, pale-sage `#E5E9DF` wash, and `PLACEMARKED` pill.\n- **Reasoning & Phase Rail**: Collapsed `Show reasoning` disclosure bar above the five-step completed phase rail (`Brief`, `Contract`, `Engine`, `Guard`, `Rank`).",
+      "suggestions": [
+        "Generate the Project 03 workspace next",
+        "Expand the \"Show reasoning\" panel to preview the synthesis trace",
+        "Adjust the copy or stack chips on one of the three sheets"
+      ],
+      "imageUrl": "https://stitch.googleapis.com/v1/projects/14241817734568343067/files/61a0616e4e154b1b8ea02d3e5e6dcba5:download"
+    }
+  }
+}

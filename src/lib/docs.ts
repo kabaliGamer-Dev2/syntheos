@@ -78,7 +78,10 @@ const SLUG_TO_FILE: Record<string, DocFile> = Object.fromEntries(
 /** Accepts "prd", "PRD", "PRD.md", "plan-day" … and returns the canonical file. */
 export function resolveDocFile(slug: string | null | undefined): DocFile | null {
   if (typeof slug !== "string") return null;
-  return SLUG_TO_FILE[slug.trim().toLowerCase()] ?? null;
+  const key = slug.trim().toLowerCase();
+  // Own-property check only: "__proto__" / "constructor" / "toString" must not
+  // resolve through the prototype chain.
+  return Object.prototype.hasOwnProperty.call(SLUG_TO_FILE, key) ? SLUG_TO_FILE[key] : null;
 }
 
 export function docSpecFor(file: DocFile): DocSpec {

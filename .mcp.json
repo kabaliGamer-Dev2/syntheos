@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "node_modules/@playwright/mcp/cli.js",
+        "--browser",
+        "chrome",
+        "--isolated",
+        "--viewport-size",
+        "1536x900",
+        "--output-dir",
+        ".impeccable/shots"
+      ]
+    },
+    "chrome-devtools": {
+      "command": "node",
+      "args": [
+        "node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+        "--isolated=true",
+        "--viewport",
+        "1536x900",
+        "--usageStatistics=false"
+      ]
+    },
+    "agentation": {
+      "command": "node",
+      "args": [
+        "node_modules/agentation-mcp/dist/cli.js",
+        "server",
+        "--mcp-only",
+        "--http-url",
+        "http://localhost:4747"
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+:root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    [data-enter] {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeIn 300ms var(--ease-out) forwards;
+    }
+    [data-enter]:nth-child(2) { animation-delay: 50ms; }
+    [data-enter]:nth-child(3) { animation-delay: 90ms; }
+    [data-enter]:nth-child(4) { animation-delay: 120ms; }
+    button, a[class*="inline-flex"] {
+      transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    button:active:not(:disabled), a[class*="inline-flex"]:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .bento-lift:hover {
+        transform: translateY(-2px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-enter] {
+        transform: none;
+        animation-name: fade;
+      }
+      button:active:not(:disabled), a[class*="inline-flex"]:active, .bento-lift:hover {
+        transform: none;
+      }
+    }

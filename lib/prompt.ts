@@ -80,7 +80,7 @@ function projectContext(idea: Idea, input: GenerateInput, research?: ResearchDos
     `CONSTRAINTS / PROJECT DESCRIPTION FROM THE STUDENT: ${input.notes?.trim() || "(none given)"}`,
   ];
   // The browser may send an empty or partial dossier; never assume array shapes.
-  const dossier = research ?? {};
+  const dossier: Partial<ResearchDossier> = research ?? {};
   const marketContext = Array.isArray(dossier.market_context) ? dossier.market_context : [];
   const existingSolutions = Array.isArray(dossier.existing_solutions) ? dossier.existing_solutions : [];
   const advancedFeatures = Array.isArray(dossier.advanced_features) ? dossier.advanced_features : [];
@@ -137,9 +137,12 @@ export function buildGeneratePrompt(input: GenerateInput): { system: string; use
     ),
     [
       "HARD RULES",
+      "- Return EXACTLY THREE ideas, ordered strongest first. Each must be the best, most complete and most defensible project you can propose for this brief.",
       "- Every idea must be buildable by ONE student inside the stated weeks with the preferred languages/frameworks when supplied.",
       "- The supplied stack/layers, when present, are a constraint: use them; do not silently swap in unrelated tools.",
-      "- Ideas must be materially different from each other (different problem, users and approach) — no cosmetic variants.",
+      "- UNIQUENESS IS MANDATORY: the three ideas must be three genuinely different projects — a different problem domain, a different target user, a different core mechanism and a different primary build emphasis. Pick three distinct product archetypes (for example: an analysis/insight tool, a workflow automation or productivity tool, an interactive/visual tool) so no two ideas could be mistaken for each other.",
+      "- ANTI-OVERLAP TEST: before answering, compare every pair. If two ideas share the same core workflow, the same headline feature, or the same demo, replace one of them. Never return a renamed or cosmetic variant of another idea, and never split one project into two.",
+      "- Each idea must stand on its own: its features, stack emphasis and roadmap must not duplicate another idea's.",
       "- summary: 2–3 sentences naming the problem, the user and the mechanism. No marketing adjectives.",
       "- why_fits: 2 sentences that name the student's actual interest and actual skill and state feasibility in the given weeks.",
       "- features: concrete, demonstrable capabilities (not 'nice UI'). stack: the exact tools actually used.",
@@ -353,7 +356,7 @@ export function buildMentorPrompt(
 }
 
 const INTENT_KEYWORDS: [MentorIntent, string[]][] = [
-  ["viva", ["viva", "defense", "defence", "examiner", "question", "justify", "explain why", "present"]],
+  ["viva", ["viva", "defense", "defence", "examiner", "justify", "explain why", "present"]],
   ["timeline", ["week", "timeline", "schedule", "time", "deadline", "finish", "semester", "months"]],
   ["scope", ["scope", "cut", "reduce", "simplify", "too much", "too big", "downsize", "minimal"]],
   ["improvements", ["improve", "improvement", "better", "enhance", "enhancement", "upgrade", "extend", "what next", "next step", "stronger", "impress", "stand out"]],
@@ -361,10 +364,20 @@ const INTENT_KEYWORDS: [MentorIntent, string[]][] = [
   ["stack", ["stack", "framework", "library", "database", "frontend", "backend", "api", "tool", "language", "deploy"]],
 ];
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// Word-boundary patterns: short keywords ("time", "api", "cut") must not match
+// inside unrelated words ("sometimes", "capital", "execute").
+const INTENT_PATTERNS: [MentorIntent, RegExp[]][] = INTENT_KEYWORDS.map(([intent, keywords]) => [
+  intent,
+  keywords.map((keyword) => new RegExp(`\\b${escapeRegex(keyword).replace(/\s+/g, "\\s+")}\\b`, "i")),
+]);
+
 export function classifyIntent(message: string): MentorIntent {
-  const lower = message.toLowerCase();
-  for (const [intent, keywords] of INTENT_KEYWORDS) {
-    if (keywords.some((k) => lower.includes(k))) return intent;
+  for (const [intent, patterns] of INTENT_PATTERNS) {
+    if (patterns.some((pattern) => pattern.test(message))) return intent;
   }
   return "general";
 }
