@@ -38,7 +38,7 @@ sheets — not by effects. A bold gesture that costs scanability is out of scope
 
 The category (AI project-idea generators, capstone advisors) ships one thing every time: a centred,
 symmetric hero followed by three equal feature cards and a grid of idea cards, in purple/blue, with
-rounded-xl everything and a pill-chip soup. IdeaForge must look like a working atelier and read like a
+rounded-xl everything and a pill-chip soup. SYNTH EOS must look like a working atelier and read like a
 filed ledger: asymmetric margin column, hairline rules with filing tabs, layered paper sheets, square
 specimen labels. These are *structural* decisions (they change how every view is composed), not a skin.
 

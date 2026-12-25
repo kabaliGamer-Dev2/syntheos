@@ -1,4 +1,4 @@
-# Research Summary — IdeaForge
+# Research Summary — SYNTH EOS
 
 ## 1. Existing Solutions & Gaps
 
@@ -17,7 +17,7 @@ Judges respond well to tools that reduce real anxiety (will I finish this projec
 
 ## 3. Positioning
 
-> "ChatGPT gives you an idea. IdeaForge gives you a professor."
+> "ChatGPT gives you an idea. SYNTH EOS gives you a professor."
 
 ## 4. Why this wins the demo
 

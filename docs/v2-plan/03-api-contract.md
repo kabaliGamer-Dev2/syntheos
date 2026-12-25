@@ -1,4 +1,4 @@
-# IdeaForge — API Contract
+# SYNTH EOS — API Contract
 
 All endpoints are Next.js App Router route handlers under `app/api/`. All accept and return `application/json`. All are same-origin; there is no CORS configuration and none is needed.
 

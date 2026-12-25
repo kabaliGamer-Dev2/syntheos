@@ -10,7 +10,7 @@ const CAPABILITIES = [
 ];
 
 const CONTENT_SECTIONS = [
-  { numeral: "01", title: "What IdeaForge does" },
+  { numeral: "01", title: "What SYNTH EOS does" },
   { numeral: "02", title: "What it is capable of" },
   { numeral: "03", title: "Who it is for" },
 ];
@@ -52,11 +52,11 @@ export default function GuideView() {
               </span>
             </div>
             <h2 className="if-guide__title" id="if-guide-what-title">
-              What IdeaForge does
+              What SYNTH EOS does
             </h2>
             <p className="if-prose">
               You enter your interests, optionally your existing skills, and how many weeks you have.
-              IdeaForge returns three ranked project ideas, each fully specified — problem, features,
+              SYNTH EOS returns three ranked project ideas, each fully specified — problem, features,
               tech stack, difficulty, duration — with the reason for its rank shown by name, plus a
               week-by-week build order you can actually finish.
             </p>

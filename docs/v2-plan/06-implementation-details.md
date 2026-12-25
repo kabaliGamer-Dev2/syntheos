@@ -1,4 +1,4 @@
-# IdeaForge — Implementation Details (as-built)
+# SYNTH EOS — Implementation Details (as-built)
 
 **Date** 2026-09-05 · **Status** Blocks 0–5 complete and verified locally · Supabase/mentor (Block 6) and Vercel deploy (Block 7) pending accounts
 

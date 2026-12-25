@@ -49,12 +49,55 @@ export const DOMAINS = [
   "Developer Productivity",
   "Open Science & Research",
   "Health & Campus Life",
+  "Finance & Personal Budgeting",
+  "E-Commerce & Retail Operations",
+  "Agriculture & Field Work",
+  "Logistics & Transportation",
+  "Accessibility & Assistive Tech",
+  "Sustainability & Climate Action",
+  "Media, Content & Creativity",
+  "Security & Privacy",
+  "Social & Community Platforms",
+  "AI, Data & Automation",
+  "Productivity & Workflow Tools",
 ];
 
 export const EXPERIENCES = ["First real project", "Comfortable with basics", "Built full apps"];
-export const APP_TYPES = ["Web Application", "Mobile App", "CLI & Dev Tool", "Data & ML Pipeline"];
-export const INTEREST_TOGGLES = ["Offline-First", "Data Visualization", "Accessibility", "Open Data"];
-export const LEARNING_TOGGLES = ["API Design", "Testing", "Database Modeling", "Deployment"];
+export const APP_TYPES = [
+  "Web Application",
+  "Mobile App",
+  "Progressive Web App",
+  "Desktop Application",
+  "Browser Extension",
+  "API & Backend Service",
+  "CLI & Dev Tool",
+  "Data & ML Pipeline",
+  "AI Agent & Chatbot",
+  "Dashboard & Analytics Tool",
+  "IoT & Hardware Prototype",
+  "Game & Interactive Experience",
+];
+export const INTEREST_TOGGLES = [
+  "Offline-First",
+  "Data Visualization",
+  "Accessibility",
+  "Open Data",
+  "AI & Automation",
+  "Real-Time Collaboration",
+  "Mobile-First",
+  "Security & Privacy",
+];
+
+export const LEARNING_TOGGLES = [
+  "API Design",
+  "Testing",
+  "Database Modeling",
+  "Deployment",
+  "System Design",
+  "UI/UX Design",
+  "Version Control",
+  "Performance Tuning",
+];
 
 const LAYER_BY_CATEGORY: Record<TechOption["category"], string | null> = {
   languages: null,

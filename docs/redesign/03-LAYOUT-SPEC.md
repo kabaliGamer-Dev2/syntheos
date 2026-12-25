@@ -21,7 +21,7 @@ pattern is retired).
 | 02 | `#/ideas` | Ideas — three ranked sheets | Operate | ≥1 successful generation | "Generate your three ideas first" |
 | 03 | `#/project` | Project — one sheet, deep dive | Operate | an idea is selected | "Open a sheet from Ideas first" |
 | 04 | `#/documents` | Documents — five-document workspace + handoff | Read | documents generated | "Generate documents from a project first" |
-| 05 | `#/guide` | Guide — how IdeaForge works | Read | always | — |
+| 05 | `#/guide` | Guide — how SYNTH EOS works | Read | always | — |
 | 06 | `#/settings` | Settings — provider, session, workspace status | Operate | always | — |
 
 Default route on load: `#/atelier` (missing/unknown hash → Atelier). `hashchange` → render view, reset
@@ -416,7 +416,7 @@ one measure, generous leading, numbered sections, no cards.
 
 ```
 ┌ margin 1–3 (sticky Contents) │ essay 4–9 (66ch)                                    │ 10–12 empty ┐
-│ 01 What IdeaForge does       │ h1 (--fs-view) + lead (--fs-lead)                    │             │
+│ 01 What SYNTH EOS does       │ h1 (--fs-view) + lead (--fs-lead)                    │             │
 │ 02 What it can do            │ [01] rule + heading + prose                          │             │
 │ 03 Who it is for             │ [02] rule + heading + 6-row capability ledger        │             │
 │                              │ [03] rule + heading + prose                          │             │

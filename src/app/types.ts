@@ -1,5 +1,6 @@
 import type { ClientIdea, ResearchDossier } from "@/lib/types";
 import type { DocKey } from "@/lib/docs";
+import type { SavedProject } from "@/lib/saved";
 import type { GeneratedResult, Source } from "@/lib/workspace";
 
 /** The five destinations in the new front end. */
@@ -145,5 +146,13 @@ export interface AppContextValue extends AppSnapshot {
   /** Rebuild AGENTS.md from the documents that already exist (no new requests). */
   buildHandoff: () => void;
   selectedIdea: ClientIdea | null;
+  /** Projects saved to this browser (localStorage), newest first. */
+  savedProjects: SavedProject[];
+  /** Save one idea from the current generation snapshot. */
+  saveProject: (ideaId: string) => void;
+  /** Remove a saved project by its saved id. */
+  unsaveProject: (id: string) => void;
+  /** Restore a saved snapshot into the workspace (clears stale research/docs). */
+  openSavedProject: (id: string) => void;
   reset: () => void;
 }

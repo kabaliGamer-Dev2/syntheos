@@ -251,8 +251,14 @@ check(
 );
 check("ideas: no leftover invented skills (Next.js not claimed for Python+React)", !/skill · next\.js/i.test(ideasText));
 
-await page.getByRole("button", { name: /Placemark this project/i }).first().click();
-check("ideas: placemark marks one project", (await page.getByRole("button", { name: /Project selected/i }).count()) === 1);
+await page.getByRole("button", { name: /Save project/i }).first().click();
+const savedProjectVisible = /Saved projects/i.test(await page.locator("main").innerText());
+await page.getByRole("button", { name: /Open deep dive/i }).first().click();
+await page.waitForURL("**/#/deep-dive", { timeout: 10000 });
+check(
+  "ideas: save project + open deep dive selects the project",
+  savedProjectVisible && (await page.locator("main h1").innerText()).trim().length > 3,
+);
 
 /* ── J5: deep dive research + blueprint files ──────────────────────────────── */
 await open(page, "#/deep-dive");

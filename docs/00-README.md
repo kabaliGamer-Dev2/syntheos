@@ -1,4 +1,4 @@
-# Docs Index — IdeaForge: AI Project Idea Generator & Mentor
+# Docs Index — SYNTH EOS: AI Project Idea Generator & Mentor
 
 Hackathon: **3 hours**. This index tells you what to feed your AI coding agent, and in what order.
 

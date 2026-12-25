@@ -20,7 +20,7 @@ export default function BrandMark({
       strokeLinecap="round"
       strokeLinejoin="round"
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : "IdeaForge"}
+      aria-label={decorative ? undefined : "SYNTH EOS"}
       aria-hidden={decorative ? true : undefined}
       focusable="false"
       {...rest}

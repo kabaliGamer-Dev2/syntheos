@@ -13,7 +13,7 @@ export function buildAgentHandoff(idea: ClientIdea, files: ProjectFiles, profile
   lines.push(`# AGENTS.md — ${idea.title}`);
   lines.push("");
   lines.push(
-    "> Assembled in-browser by IdeaForge from the generated project documents and the selected sheet. This handoff is a derived artefact, not an API document. It ships as an extra file in the ZIP and is not one of the five core documents.",
+    "> Assembled in-browser by SYNTH EOS from the generated project documents and the selected sheet. This handoff is a derived artefact, not an API document. It ships as an extra file in the ZIP and is not one of the five core documents.",
   );
   lines.push("");
 

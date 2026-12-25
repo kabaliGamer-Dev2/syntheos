@@ -157,11 +157,8 @@ await seedPage.getByRole("button", { name: /Automatic/ }).click();
 await seedPage.getByRole("button", { name: /Synthesise three ideas/i }).click();
 await seedPage.waitForURL("**/#/ideas", { timeout: 30000 });
 await seedPage.waitForSelector("article", { timeout: 30000 });
-await seedPage.getByRole("button", { name: /Placemark this project/i }).first().click();
-await seedPage.evaluate(() => {
-  window.location.hash = "#/deep-dive";
-});
-await seedPage.waitForTimeout(300);
+await seedPage.getByRole("button", { name: /Open deep dive/i }).first().click();
+await seedPage.waitForURL("**/#/deep-dive", { timeout: 10000 });
 await seedPage.getByRole("button", { name: /Run deep research/i }).click();
 await seedPage.waitForSelector("text=/Template fallback research/i", { timeout: 30000 });
 await seedPage.getByRole("button", { name: /Generate all five/i }).first().click();

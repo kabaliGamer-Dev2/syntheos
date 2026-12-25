@@ -1,4 +1,4 @@
-# IdeaForge — References and Source Repositories
+# SYNTH EOS — References and Source Repositories
 
 ---
 
@@ -20,7 +20,7 @@ Confidence key — **High**: major project, stable organisation, path unlikely t
 
 ### Next.js — App Router, route handlers, server/client component boundary
 
-The App Router's file-based routing and the `route.ts` handler convention are the structural basis of this project. What is worth reading specifically is the server/client component split: the rule that a component is a server component unless marked `"use client"`, and what that implies for where a secret may be referenced. IdeaForge depends on that boundary for its security model — every credential is touched only in a server context.
+The App Router's file-based routing and the `route.ts` handler convention are the structural basis of this project. What is worth reading specifically is the server/client component split: the rule that a component is a server component unless marked `"use client"`, and what that implies for where a secret may be referenced. SYNTH EOS depends on that boundary for its security model — every credential is touched only in a server context.
 
 ```
 https://github.com/vercel/next.js
@@ -38,7 +38,7 @@ https://github.com/facebook/react
 
 ### Vercel platform examples
 
-Worth a skim for one narrow reason: how example projects declare environment variables and what their `next.config` files do and do not contain. IdeaForge's config is deliberately close to empty, and it is useful to confirm that this is normal rather than an omission.
+Worth a skim for one narrow reason: how example projects declare environment variables and what their `next.config` files do and do not contain. SYNTH EOS's config is deliberately close to empty, and it is useful to confirm that this is normal rather than an omission.
 
 ```
 https://github.com/vercel/examples
@@ -51,7 +51,7 @@ https://github.com/vercel/examples
 
 ### Supabase — platform monorepo
 
-The reference for the SQL surface, row-level-security semantics, and the difference between the anon key and the service role key. That distinction is load-bearing in IdeaForge: RLS is enabled with zero policies precisely so the anon key is inert and only the server-side service role can reach the data.
+The reference for the SQL surface, row-level-security semantics, and the difference between the anon key and the service role key. That distinction is load-bearing in SYNTH EOS: RLS is enabled with zero policies precisely so the anon key is inert and only the server-side service role can reach the data.
 
 ```
 https://github.com/supabase/supabase
@@ -60,7 +60,7 @@ https://github.com/supabase/supabase
 
 ### supabase-js — the JavaScript client
 
-The only external dependency IdeaForge adds. Used solely inside route handlers.
+The only external dependency SYNTH EOS adds. Used solely inside route handlers.
 
 ```
 https://github.com/supabase/supabase-js
@@ -71,7 +71,7 @@ https://github.com/supabase/supabase-js
 
 There is a real, disruptive change here that you should know about before an agent generates code against the old package. The older `@supabase/auth-helpers-nextjs` package was **deprecated in favour of `@supabase/ssr`**. Tutorials, blog posts, and — importantly — AI coding agents trained on older material will confidently generate imports from the deprecated package.
 
-IdeaForge sidesteps this entirely: with no authentication and no client-side database access, neither package is needed. Plain `supabase-js` with the service role key inside a route handler is sufficient. **If your agent tries to install an auth-helpers package, stop it — that is a symptom of it inventing an auth requirement you did not ask for.**
+SYNTH EOS sidesteps this entirely: with no authentication and no client-side database access, neither package is needed. Plain `supabase-js` with the service role key inside a route handler is sufficient. **If your agent tries to install an auth-helpers package, stop it — that is a symptom of it inventing an auth requirement you did not ask for.**
 
 ```
 https://github.com/supabase/auth-helpers
@@ -84,9 +84,9 @@ https://github.com/supabase/auth-helpers
 
 ### Vercel AI SDK
 
-The most directly relevant reference in this document, and the one most likely to save you time. It covers streaming responses from a language model through a Next.js route handler and consuming them in a client component. It also standardises across providers, which is the same problem IdeaForge's `lib/llm.ts` solves in a smaller way.
+The most directly relevant reference in this document, and the one most likely to save you time. It covers streaming responses from a language model through a Next.js route handler and consuming them in a client component. It also standardises across providers, which is the same problem SYNTH EOS's `lib/llm.ts` solves in a smaller way.
 
-IdeaForge deliberately does **not** use it. A hand-rolled `fetch` against an OpenAI-compatible endpoint is about forty lines, adds no dependency, and gives you full control over the timeout and error-to-fallback mapping — which is the part of the design you actually need to defend. Streaming is the feature you give up, and at a three-hour budget that is the right trade. Read the SDK to understand the pattern; implement the small version.
+SYNTH EOS deliberately does **not** use it. A hand-rolled `fetch` against an OpenAI-compatible endpoint is about forty lines, adds no dependency, and gives you full control over the timeout and error-to-fallback mapping — which is the part of the design you actually need to defend. Streaming is the feature you give up, and at a three-hour budget that is the right trade. Read the SDK to understand the pattern; implement the small version.
 
 ```
 https://github.com/vercel/ai
@@ -95,7 +95,7 @@ https://github.com/vercel/ai
 
 ### Next.js AI chatbot template
 
-The closest public analogue to IdeaForge's mentor feature: a Next.js chat interface with persistence. Study the message-thread rendering and the optimistic-send behaviour. IdeaForge differs in that its chat is scoped to a single stored idea and passes that idea's specification as context on every turn, so replies stay grounded in a specific project rather than roaming.
+The closest public analogue to SYNTH EOS's mentor feature: a Next.js chat interface with persistence. Study the message-thread rendering and the optimistic-send behaviour. SYNTH EOS differs in that its chat is scoped to a single stored idea and passes that idea's specification as context on every turn, so replies stay grounded in a specific project rather than roaming.
 
 ```
 https://github.com/vercel/ai-chatbot
@@ -115,7 +115,7 @@ https://github.com/openai/openai-node
 
 The core insight to take from this space is that a language model asked for JSON will sometimes return prose, sometimes a fenced block, and sometimes a fenced block with commentary around it. Libraries in this category solve it with schema-guided retry loops.
 
-IdeaForge takes the opposite approach on purpose: **extract and discard rather than retry.** A retry loop costs a second round trip on every malformed response, and in a demo you cannot afford latency you did not plan for. The three-stage extractor plus field-level sanitisation handles the realistic failure modes in a single pass, and an unsalvageable candidate is dropped rather than repaired.
+SYNTH EOS takes the opposite approach on purpose: **extract and discard rather than retry.** A retry loop costs a second round trip on every malformed response, and in a demo you cannot afford latency you did not plan for. The three-stage extractor plus field-level sanitisation handles the realistic failure modes in a single pass, and an unsalvageable candidate is dropped rather than repaired.
 
 ```
 https://github.com/instructor-ai/instructor
@@ -125,7 +125,7 @@ https://github.com/instructor-ai/instructor-js
 
 ### Multi-provider routing
 
-Relevant if you later want to switch providers without changing application code — which is the direction IdeaForge's `LLM_BASE_URL` environment variable already points, in miniature.
+Relevant if you later want to switch providers without changing application code — which is the direction SYNTH EOS's `LLM_BASE_URL` environment variable already points, in miniature.
 
 ```
 https://github.com/BerriAI/litellm
@@ -138,7 +138,7 @@ https://github.com/BerriAI/litellm
 
 ### Surprise — recommender algorithms
 
-Studied for the framing distinction that shaped IdeaForge's ranking: collaborative filtering needs interaction history, which a first-time user does not have. IdeaForge therefore uses content-based matching against self-declared interests and skills — a cold-start-only system, by necessity.
+Studied for the framing distinction that shaped SYNTH EOS's ranking: collaborative filtering needs interaction history, which a first-time user does not have. SYNTH EOS therefore uses content-based matching against self-declared interests and skills — a cold-start-only system, by necessity.
 
 If asked why you did not use collaborative filtering, that is the answer: there is no interaction data to filter on, and inventing some would be dishonest.
 
@@ -187,7 +187,7 @@ Five minutes with a browser. Open each path, and record what you find. If a path
 
 For the report section that asks what came from where.
 
-| IdeaForge component | Pattern taken from | How this implementation differs |
+| SYNTH EOS component | Pattern taken from | How this implementation differs |
 |---|---|---|
 | Route handlers, server/client split | Next.js App Router conventions | Standard usage; no framework extension |
 | Database access with service role | Supabase RLS model | RLS enabled with zero policies, server-only access, no client SDK |

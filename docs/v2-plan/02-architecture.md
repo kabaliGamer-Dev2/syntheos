@@ -1,4 +1,4 @@
-# IdeaForge — Architecture and Data Model
+# SYNTH EOS — Architecture and Data Model
 
 **Stack** Next.js 14+ App Router · TypeScript · React · Supabase Postgres · deployed on Vercel
 **Companion docs** `01-product-requirements.md` for the *what*, `03-api-contract.md` for exact payloads
@@ -168,7 +168,7 @@ ideaforge/
 Paste this whole block into the Supabase SQL editor. It is written to be re-runnable.
 
 ```sql
--- IdeaForge schema. Safe to re-run.
+-- SYNTH EOS schema. Safe to re-run.
 
 create table if not exists public.ideas (
   id             uuid primary key default gen_random_uuid(),

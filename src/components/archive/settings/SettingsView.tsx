@@ -275,7 +275,7 @@ export default function SettingsView({
 
           <SectionShell id="if-settings-about" numeral="04" title="About">
             <dl className="if-spec">
-              <SpecRow label="Application" value="IdeaForge — the digital project atelier" />
+              <SpecRow label="Application" value="SYNTH EOS — the digital project atelier" />
               <SpecRow label="Build" value="demo build · no auth, no tracking" />
               <SpecRow
                 label="Version"

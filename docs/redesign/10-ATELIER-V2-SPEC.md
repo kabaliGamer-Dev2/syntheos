@@ -37,7 +37,7 @@ Committed baseline: `a083305`. Dev servers: Vite `:5173` → Express `:4000`.
   - **Forget** removes the stored key after a confirmation dialog (never silent).
   - **Test** calls `POST /api/nvidia/verify` with the *draft* key and model; states: idle → testing →
     valid (shows account model count) / invalid / unreachable. Result never infers success from saving.
-  - Explanation block: what is stored, where (this browser only), what it is sent to (IdeaForge
+  - Explanation block: what is stored, where (this browser only), what it is sent to (SYNTH EOS
     server → `integrate.api.nvidia.com`), that it is never written to the repo/logs, and how to remove it.
     A "no key saved" state must still allow generation via the server engine.
 - **Model deck** (`ModelDeck`):

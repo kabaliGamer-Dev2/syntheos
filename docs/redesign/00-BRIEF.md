@@ -1,4 +1,4 @@
-# IdeaForge â€” Frontend Redesign Brief (single source of truth)
+# SYNTH EOS â€” Frontend Redesign Brief (single source of truth)
 
 Status: authoritative for the five-agent council. Read this before touching anything.
 Repo: `C:\Users\KABALI GAMER\Documents\Project\hackathon-2` (github.com/kabaliGamer-Dev2/ideaforge, branch `main`).
@@ -8,7 +8,7 @@ Baseline commit for the redesign: `8bb659b`.
 
 ## 1. Mission
 
-Redesign the entire IdeaForge frontend as **BOTANICAL INTELLIGENCE â€” THE DIGITAL PROJECT ATELIER**:
+Redesign the entire SYNTH EOS frontend as **BOTANICAL INTELLIGENCE â€” THE DIGITAL PROJECT ATELIER**:
 a premium editorial workspace where a final-year student configures a profile, receives exactly
 three ranked project ideas, opens one as a project deep dive, and generates/reads/downloads a
 five-document starter pack plus a coding-agent handoff.
@@ -239,13 +239,13 @@ Screenshots go to `.design-review/` (gitignored). Never print secrets from `.env
 
 ---
 
-## Addendum (Atelier v2, 2026-12-02) — provider policy updated by direct user request
+## Addendum (Atelier v2, 2026-12-02) ï¿½ provider policy updated by direct user request
 
 - **NVIDIA is the only LLM provider** (was: "NVIDIA only" as a UI policy backed by a multi-provider
   server pool; the pool is now physically NVIDIA-only in lib/llm.ts). No Gemini/Groq/Zen/other model
   is ever called. Deterministic templates remain the last-resort answer and stay labelled as fallback.
 - The visitor may now **save their own NVIDIA API key** in the Atelier (explicit Save ? this browser's
-  localStorage; masked thereafter; Forget removes it). Supersedes §2.4's "remove key UI" rule, which
+  localStorage; masked thereafter; Forget removes it). Supersedes ï¿½2.4's "remove key UI" rule, which
   applied to the retired Gemini/key-modal UI. No other provider UI may return.
 - Default model is **
 vidia/nemotron-3-ultra-550b-a55b** (Nemotron 3 Ultra 550B); the NVIDIA REST
@@ -253,4 +253,4 @@ vidia/nemotron-3-ultra-550b-a55b** (Nemotron 3 Ultra 550B); the NVIDIA REST
   is rejected by the REST API), 	emperature 1, 	op_p 0.95, max_tokens 16384, and consumes
   easoning_content when content is empty.
 - Backend changes are authorised for this feature only; API additions are documented in
-  10-ATELIER-V2-SPEC.md §3. The previous frontend-only constraint does not apply to this pass.
+  10-ATELIER-V2-SPEC.md ï¿½3. The previous frontend-only constraint does not apply to this pass.

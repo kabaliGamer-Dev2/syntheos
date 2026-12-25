@@ -1,8 +1,8 @@
-# IdeaForge — Start Here
+# SYNTH EOS — Start Here
 
 Markdown documents only. No application code — your AI agents build that from the prompts in doc 04.
 
-**Product** IdeaForge: a student enters interests, skills, and constraints, and gets ranked, fully-specified capstone project ideas with a visible reason for each ranking, then can ask a mentor follow-up questions about a chosen idea.
+**Product** SYNTH EOS: a student enters interests, skills, and constraints, and gets ranked, fully-specified capstone project ideas with a visible reason for each ranking, then can ask a mentor follow-up questions about a chosen idea.
 
 **Stack** Next.js App Router · TypeScript · Supabase Postgres · deployed on Vercel
 **Budget** 180 minutes, start to public URL

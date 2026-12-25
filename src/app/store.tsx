@@ -11,6 +11,7 @@ import {
 import { generateDocDocument, getDocPlan, researchIdea, streamIdeas, toFailure } from "@/lib/api";
 import { DOC_PLAN, type DocKey } from "@/lib/docs";
 import { buildAgentsMd } from "@/lib/agents-md";
+import { createSavedProject, readSavedProjects, writeSavedProjects, type SavedProject } from "@/lib/saved";
 import type { ClientIdea } from "@/lib/types";
 import type { GeneratedResult } from "@/lib/workspace";
 import { configureToEngine, configureToProfile } from "@/app/mapping";
@@ -106,6 +107,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [stream, setStream] = useState<StreamView>(initialStream);
   const [docPlan, setDocPlan] = useState(fallbackPlan);
   const [docsRunning, setDocsRunning] = useState(false);
+  const [savedProjects, setSavedProjects] = useState<SavedProject[]>(() => readSavedProjects());
 
   const abortRef = useRef<AbortController | null>(null);
   const docsRunningRef = useRef(false);
@@ -457,6 +459,49 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setAgentsMd(buildAgentsMd(snapshot.generated, idea, docsNow));
   }, []);
 
+  const saveProject = useCallback((ideaId: string) => {
+    const snapshot = stateRef.current.generated;
+    if (!snapshot) return;
+    const entry = createSavedProject(snapshot, ideaId);
+    if (!entry) return;
+    setSavedProjects((current) => {
+      const next = [entry, ...current.filter((project) => project.id !== entry.id)];
+      writeSavedProjects(next);
+      return next;
+    });
+  }, []);
+
+  const unsaveProject = useCallback((id: string) => {
+    setSavedProjects((current) => {
+      const next = current.filter((project) => project.id !== id);
+      writeSavedProjects(next);
+      return next;
+    });
+  }, []);
+
+  const openSavedProject = useCallback(
+    (id: string) => {
+      const entry = savedProjects.find((project) => project.id === id);
+      if (!entry) return;
+      abortRef.current?.abort();
+      abortRef.current = null;
+      generationJobRef.current += 1;
+      jobTokenRef.current += 1;
+      researchJobRef.current += 1;
+      docsJobRef.current += 1;
+      researchRunningRef.current = false;
+      docsRunningRef.current = false;
+      setDocsRunning(false);
+      setGenerated(entry.result);
+      setSelectedIdeaId(entry.ideaId);
+      setResearch(null);
+      setDocs(initialDocs(DOC_KEYS));
+      setAgentsMd(null);
+      setStream(initialStream());
+    },
+    [savedProjects],
+  );
+
   const reset = useCallback(() => {
     abortRef.current?.abort();
     generationJobRef.current += 1;
@@ -505,6 +550,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       runAllDocs,
       buildHandoff,
       selectedIdea,
+      savedProjects,
+      saveProject,
+      unsaveProject,
+      openSavedProject,
       reset,
     }),
     [
@@ -517,6 +566,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       docPlan,
       stream,
       docsRunning,
+      savedProjects,
       updateConfigure,
       generate,
       cancelGenerate,
@@ -526,6 +576,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       runAllDocs,
       buildHandoff,
       selectedIdea,
+      saveProject,
+      unsaveProject,
+      openSavedProject,
       reset,
     ],
   );

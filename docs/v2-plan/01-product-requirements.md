@@ -1,4 +1,4 @@
-# IdeaForge — Product Requirements
+# SYNTH EOS — Product Requirements
 
 **Version** 1.0 · **Date** 2026-09-05 · **Build budget** 3 hours, single builder + AI coding agents
 **Target platform** Next.js on Vercel, Supabase Postgres as the backend
@@ -7,9 +7,9 @@
 
 ## 1. What the product is
 
-IdeaForge takes a final-year student's interests, existing skills, and practical constraints, and returns a small set of ranked, fully-specified capstone project ideas. Each idea arrives complete enough to start on: a feature list, a technology stack, a difficulty rating, a realistic duration, and a week-by-week build order. The student can then open a chat against any one of those ideas and ask follow-up questions — how to scope a feature down, what to do about a missing skill, what the examiner is likely to probe.
+SYNTH EOS takes a final-year student's interests, existing skills, and practical constraints, and returns a small set of ranked, fully-specified capstone project ideas. Each idea arrives complete enough to start on: a feature list, a technology stack, a difficulty rating, a realistic duration, and a week-by-week build order. The student can then open a chat against any one of those ideas and ask follow-up questions — how to scope a feature down, what to do about a missing skill, what the examiner is likely to probe.
 
-The problem it solves is narrow and real. Students do not lack ambition; they lack a well-specified starting point. The typical failure mode is picking a project that sounds impressive, discovering in month two that it needs a skill nobody on the team has, and shipping a hollow version of it. IdeaForge attacks that by making the *fit* between student and project explicit and visible before any code is written.
+The problem it solves is narrow and real. Students do not lack ambition; they lack a well-specified starting point. The typical failure mode is picking a project that sounds impressive, discovering in month two that it needs a skill nobody on the team has, and shipping a hollow version of it. SYNTH EOS attacks that by making the *fit* between student and project explicit and visible before any code is written.
 
 ### One-sentence scope statement
 

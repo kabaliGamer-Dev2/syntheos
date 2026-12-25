@@ -1,4 +1,4 @@
-# IdeaForge — Task Register
+# SYNTH EOS — Task Register
 
 Live status of every build task, per Plan B (2.0). Updated at each checkpoint.
 Companion: `incomplete/incomplete.md` (everything not yet done, with the reason).

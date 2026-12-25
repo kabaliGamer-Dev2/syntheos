@@ -1,4 +1,4 @@
-# PRD — IdeaForge: AI Project Idea Generator & Mentor
+# PRD — SYNTH EOS: AI Project Idea Generator & Mentor
 
 ## 1. Problem
 

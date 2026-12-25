@@ -6,7 +6,7 @@
 
 ---
 
-**Project:** IdeaForge
+**Project:** SYNTH EOS
 **Generated:** 2026-09-05 07:49:05
 **Category:** Productivity Tool
 

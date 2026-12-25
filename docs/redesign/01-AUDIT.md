@@ -118,7 +118,7 @@ Ten findings that determine the redesign (details and evidence in §5–§8):
 
 ## 3. Current user journey (verified from source)
 
-1. **Land** on a single `<main class="wrap">` (`App.tsx:45-54`). Above the fold: brand kicker + h1 + lead, then three explainer sections "What IdeaForge does" (01), "What it is capable of" (02), "Who it is for" (03) — roughly 100 lines of copy before any control (`App.tsx:56-93`).
+1. **Land** on a single `<main class="wrap">` (`App.tsx:45-54`). Above the fold: brand kicker + h1 + lead, then three explainer sections "What SYNTH EOS does" (01), "What it is capable of" (02), "Who it is for" (03) — roughly 100 lines of copy before any control (`App.tsx:56-93`).
 2. **Provider detour**: "Your own Gemini key" section 04 (`ApiKeyField.tsx:14-58`), optional, stores key in `sessionStorage` and injects it into every later request.
 3. **Step 1 — profile** (`App.tsx:97-110`): interests free-text with comma parsing + 6 random suggestions (`InterestField.tsx`), 54-chip skill grid with a "Random" fill (`SkillPicker.tsx`), difficulty select (5), **model select (4 providers)** (`ModelPicker.tsx`), weeks number (default 12), ideas count (default 4, min 3), CTA. Validation requires **interests or skills AND at least one skill** (`IdeaForm.tsx:45-52`) — stricter than the API and than brief §4.
 4. **Generate** → POST `/api/generate` with `count`, `user_model`, `user_api_key` (`IdeaForm.tsx:55-68`). Button shows a spinner dot + "working" blink text (`IdeaForm.tsx:142-146`); no progress, no cancel, no elapsed time, no duplicate-click protection beyond `disabled`.

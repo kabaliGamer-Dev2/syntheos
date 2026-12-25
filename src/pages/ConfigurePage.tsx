@@ -150,6 +150,10 @@ const INTEREST_ICONS: Record<string, string> = {
   "Data Visualization": "bar-chart-3",
   Accessibility: "user",
   "Open Data": "globe",
+  "AI & Automation": "cpu",
+  "Real-Time Collaboration": "users",
+  "Mobile-First": "smartphone",
+  "Security & Privacy": "shield-check",
 };
 
 const LEARNING_ICONS: Record<string, string> = {
@@ -157,6 +161,10 @@ const LEARNING_ICONS: Record<string, string> = {
   Testing: "check-circle-2",
   "Database Modeling": "database",
   Deployment: "cloud",
+  "System Design": "layers",
+  "UI/UX Design": "palette",
+  "Version Control": "git-branch",
+  "Performance Tuning": "gauge",
 };
 
 const LABEL = "font-label text-[12.5px] font-medium text-muted-forest";

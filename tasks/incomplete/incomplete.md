@@ -1,4 +1,4 @@
-# IdeaForge — Incomplete Tasks
+# SYNTH EOS — Incomplete Tasks
 
 Everything not yet done, with the blocker named. Updated at each checkpoint.
 Companion: `tasks/complete.md` (24 tasks completed).

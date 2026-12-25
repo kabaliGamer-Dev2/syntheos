@@ -227,7 +227,7 @@ export function fallbackResearch(input: GenerateInput, idea: Idea): ResearchDoss
       "Templates and boilerplate repos cover the happy path but stop at real data, real errors, and real users.",
       "DIY blog-post builds demonstrate parts but rarely ship a coherent product.",
     ],
-    gap: `No existing solution combines (a) a ${idea.domain} focus, (b) the student's actual skills, and (c) a documented ${weeks}-week build order. IdeaForge's fit line already names (b); this project fills the gap by making (c) real and reviewable.`,
+    gap: `No existing solution combines (a) a ${idea.domain} focus, (b) the student's actual skills, and (c) a documented ${weeks}-week build order. SYNTH EOS's fit line already names (b); this project fills the gap by making (c) real and reviewable.`,
     advanced_features: [
       `A measured claim: one visible success metric (${idea.features[0] ?? "the core flow"} completion rate) tracked and reported.`,
       "Real (even small) data instead of mockups — a CSV, a public dataset, or hand-collected records.",

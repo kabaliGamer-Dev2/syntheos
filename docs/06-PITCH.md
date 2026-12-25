@@ -1,9 +1,9 @@
-# Hackathon Pitch — IdeaForge
+# Hackathon Pitch — SYNTH EOS
 
 ## Elevator Pitch (30 sec)
 
 > "Every final-year student wastes weeks picking a project, then gets stuck
-> mid-way because no one told them it wasn't feasible. IdeaForge is an AI
+> mid-way because no one told them it wasn't feasible. SYNTH EOS is an AI
 > mentor: tell it your skills and time, it gives you a feasible idea AND a
 > week-by-week plan to actually finish it — like a professor in your pocket."
 

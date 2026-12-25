@@ -1,4 +1,4 @@
-# IdeaForge — 3-Hour Build Plan and Agent Prompts
+# SYNTH EOS — 3-Hour Build Plan and Agent Prompts
 
 **Budget** 180 minutes, start to public URL. **Builder** you, driving AI coding agents.
 **Read `03-api-contract.md` before starting.** The prompts below reference it.

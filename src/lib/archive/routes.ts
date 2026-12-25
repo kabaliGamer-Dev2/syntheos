@@ -112,7 +112,7 @@ export function useHashRoute(): { view: ViewId; navigate: (view: ViewId) => void
   }, []);
 
   useEffect(() => {
-    document.title = `IdeaForge — ${routeFor(view).label}`;
+    document.title = `SYNTH EOS — ${routeFor(view).label}`;
   }, [view]);
 
   const navigate = useCallback((next: ViewId) => {
