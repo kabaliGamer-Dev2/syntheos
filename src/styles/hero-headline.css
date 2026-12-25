@@ -1,0 +1,120 @@
+/*
+ * Landing hero headline — set in the site's own display face (Manrope / DM Sans).
+ * The lead line carries the weight (700); the second line steps down to a lighter
+ * weight for "deserves a" and returns to 700 on "Better Blueprint.", where an
+ * authored lime swash draws itself. Both lines rise in on load; reduced motion
+ * skips the entrance.
+ */
+.hero-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  gap: 0.06em;
+  color: #14291b;
+  font-family: "Manrope", "DM Sans", sans-serif;
+}
+
+.hero-stage__lead {
+  font-weight: 700;
+  font-size: clamp(2.35rem, 5.4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  animation: hero-stage-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stage__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.2em;
+  row-gap: 0.02em;
+  padding-bottom: 0.16em;
+  font-weight: 500;
+  font-size: clamp(2.15rem, 5.15vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #3d5b44;
+  animation: hero-stage-rise 820ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stage__soft {
+  font-weight: 500;
+  color: #3d5b44;
+}
+
+.hero-stage__emph {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  white-space: nowrap;
+  font-weight: 700;
+  color: #14291b;
+}
+
+.hero-stage__dot {
+  color: #4e7a2e;
+}
+
+.hero-stage__swash {
+  position: absolute;
+  left: -1.5%;
+  bottom: -0.2em;
+  z-index: -1;
+  width: 103%;
+  height: 0.3em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-stage__swash path {
+  fill: none;
+  stroke: #a3c962;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  animation: hero-stage-swash 820ms 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-stage__swash path:last-child {
+  stroke-width: 3;
+  opacity: 0.6;
+  stroke-dasharray: 540;
+  stroke-dashoffset: 540;
+  animation-delay: 540ms;
+}
+
+@keyframes hero-stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-stage-swash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage__lead,
+  .hero-stage__line {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-stage__swash path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

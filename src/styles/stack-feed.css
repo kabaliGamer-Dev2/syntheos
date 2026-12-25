@@ -1,0 +1,52 @@
+/* Side-feeding stack marquee: the row enters from the right and keeps moving
+   in one direction, so logos continuously feed through the strip.
+   Hovering or focusing the strip pauses it; reduced-motion users get a static
+   row they can scroll manually. */
+
+.stack-feed {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+.stack-feed__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 12px;
+  animation: stack-feed-slide 48s linear infinite;
+  will-change: transform;
+}
+
+.stack-feed:hover .stack-feed__track,
+.stack-feed:focus-within .stack-feed__track {
+  animation-play-state: paused;
+}
+
+@keyframes stack-feed-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-feed {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .stack-feed__track {
+    animation: none;
+  }
+}

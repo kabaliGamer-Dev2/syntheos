@@ -13,8 +13,9 @@ export async function copyText(text: string): Promise<boolean> {
     }
   }
   if (typeof document === "undefined" || typeof document.execCommand !== "function") return false;
+  const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const textarea = document.createElement("textarea");
   try {
-    const textarea = document.createElement("textarea");
     textarea.value = text;
     textarea.setAttribute("readonly", "");
     textarea.style.position = "fixed";
@@ -22,10 +23,12 @@ export async function copyText(text: string): Promise<boolean> {
     textarea.style.opacity = "0";
     document.body.appendChild(textarea);
     textarea.select();
-    const ok = document.execCommand("copy");
-    textarea.remove();
-    return ok;
+    return document.execCommand("copy");
   } catch {
     return false;
+  } finally {
+    // Always remove the helper node and give focus back, even when copy throws.
+    textarea.remove();
+    previousFocus?.focus({ preventScroll: true });
   }
 }

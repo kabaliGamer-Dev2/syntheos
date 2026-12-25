@@ -5,11 +5,7 @@ import { getSessionId } from "@/lib/session";import type {
   ProjectFiles,
   ResearchDossier,
 } from "@/lib/types";
-import type {
-  DocKey,
-  DocSpec,
-} from "@/lib/docs";
-import { LANGUAGE_SPECS, LAYER_SPECS } from "@/lib/tech-v3";
+import { DOC_PLAN, type DocKey, type DocSpec } from "@/lib/docs";
 import type {
   EngineReceipt,
   EngineSettings,
@@ -75,25 +71,22 @@ async function postJson<T>(path: string, body: unknown): Promise<T> {
   return payload as T;
 }
 
-/** Effective skills: declared tools + everything the languages/layers imply. */
+/**
+ * Effective skills: the tools the visitor actually chose (deduped, order kept).
+ * Languages and layers travel as their own fields — they must not be expanded
+ * into unselected tool names (picking Python + React does not mean the student
+ * knows Django, Flask, Pandas, Next.js or Redux).
+ */
 export function effectiveSkills(profile: Profile): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  const add = (value: string): void => {
-    const key = value.toLowerCase();
-    if (value.trim().length === 0 || seen.has(key)) return;
+  for (const value of profile.skills) {
+    const trimmed = value.trim();
+    const key = trimmed.toLowerCase();
+    if (key.length === 0 || seen.has(key)) continue;
     seen.add(key);
-    out.push(value);
-  };
-  profile.languages.forEach((lang) => {
-    const spec = LANGUAGE_SPECS.find((entry) => entry.name.toLowerCase() === lang.toLowerCase());
-    spec?.tools.forEach(add);
-  });
-  profile.layers.forEach((layer) => {
-    const spec = LAYER_SPECS.find((entry) => entry.name.toLowerCase() === layer.toLowerCase());
-    spec?.tools.forEach(add);
-  });
-  profile.skills.forEach(add);
+    out.push(trimmed);
+  }
   return out;
 }
 
@@ -170,6 +163,8 @@ export interface StreamHandlers {
   onContent: (text: string) => void;
   onSlot: (index: 0 | 1 | 2, state: "waiting" | "composing" | "ready") => void;
   onError: (message: string, code: number) => void;
+  /** Real progress from the server: percent 0-100 plus answered character counts. */
+  onProgress?: (progress: { percent: number; reasoningChars: number; contentChars: number }) => void;
 }
 
 /**
@@ -252,6 +247,19 @@ export async function streamIdeas(
         }
         break;
       }
+      case "progress": {
+        const percent = Number(payload.percent);
+        const reasoningChars = Number(payload.reasoning_chars);
+        const contentChars = Number(payload.content_chars);
+        if (Number.isFinite(percent)) {
+          handlers.onProgress?.({
+            percent: Math.max(0, Math.min(100, percent)),
+            reasoningChars: Number.isFinite(reasoningChars) ? reasoningChars : 0,
+            contentChars: Number.isFinite(contentChars) ? contentChars : 0,
+          });
+        }
+        break;
+      }
       case "done":
         done = payload as unknown as GenerateResponse;
         break;
@@ -329,7 +337,7 @@ export async function generateDocDocument(
   input: DocRequestInput,
 ): Promise<{ content: string; source: Source; provider: string | null }> {
   const payload = await postJson<{
-    doc: DocSpec;
+    doc: string;
     content: string;
     source: Source;
     provider: string | null;
@@ -344,7 +352,15 @@ export async function generateDocDocument(
     duration_weeks: input.profile.duration_weeks,
     ...(input.profile.notes.trim().length > 0 ? { notes: input.profile.notes } : {}),
     ...(input.research ? { research: input.research } : {}),
-    context: { docs: input.contextDocs },
+    // The server keys sibling documents by canonical file name (`PRD.md`, …).
+    context: {
+      docs: Object.fromEntries(
+        DOC_PLAN.flatMap((spec) => {
+          const content = input.contextDocs[spec.key];
+          return typeof content === "string" && content.trim().length > 0 ? [[spec.file, content]] : [];
+        }),
+      ),
+    },
     ...engineBody(input.engine, input.apiKey),
   });
   if (typeof payload.content !== "string") {

@@ -1,0 +1,194 @@
+/* ArrowFillButton — hover/press fill animation, adapted from Hyperiux Vault
+   (https://vault.hyperiux.com). A circular arrow orb sits at the right; on
+   hover (or press on compact layouts) it expands to flood the pill while a
+   clip-path-matched label inverts and the arrow swaps from left to right. */
+
+.afb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--afb-height, 40px);
+  width: fit-content;
+  min-width: fit-content;
+  max-width: none;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid var(--afb-bg);
+  background: var(--afb-bg);
+  color: var(--afb-text);
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: var(--afb-pad-x, 18px);
+  padding-right: calc(var(--afb-icon, 30px) + var(--afb-icon-right, 5px) + var(--afb-gap, 14px));
+  white-space: nowrap;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-rendering: geometricPrecision;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.afb:active {
+  transform: scale(0.97);
+}
+
+.afb:focus-visible {
+  outline: 2px solid #1f3d28;
+  outline-offset: 2px;
+}
+
+.afb__label {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1px;
+}
+
+.afb__fill {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: var(--afb-fill-bg);
+  top: calc((100% - var(--afb-icon, 30px)) / 2);
+  bottom: calc((100% - var(--afb-icon, 30px)) / 2);
+  right: var(--afb-icon-right, 5px);
+  left: calc(100% - var(--afb-icon-right, 5px) - var(--afb-icon, 30px));
+}
+
+.afb__reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding-left: var(--afb-pad-x, 18px);
+  padding-right: calc(var(--afb-icon, 30px) + var(--afb-icon-right, 5px) + var(--afb-gap, 14px));
+  pointer-events: none;
+  color: var(--afb-fill-text);
+  clip-path: inset(
+    calc((100% - var(--afb-icon, 30px)) / 2)
+    var(--afb-icon-right, 5px)
+    calc((100% - var(--afb-icon, 30px)) / 2)
+    calc(100% - var(--afb-icon-right, 5px) - var(--afb-icon, 30px))
+  );
+}
+
+.afb__reveal-text {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1px;
+  white-space: nowrap;
+}
+
+.afb__circle {
+  position: absolute;
+  right: var(--afb-icon-right, 5px);
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  width: var(--afb-icon, 30px);
+  height: var(--afb-icon, 30px);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--afb-fill-bg);
+  color: var(--afb-arrow);
+  transform: translateY(-50%);
+  pointer-events: none;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+
+.afb__arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform-origin: center;
+}
+
+.afb__arrow--rest {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.afb__arrow--in {
+  transform: translate(-170%, -50%) scale(0);
+}
+
+/* Transitions switch on after first paint so the initial state snaps in. */
+.afb--ready .afb__fill,
+.afb--ready .afb__reveal,
+.afb--ready .afb__circle {
+  transition: all var(--afb-duration, 450ms) cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.afb--ready .afb__arrow {
+  transition: transform var(--afb-duration, 450ms) cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.afb[data-fill="true"]:hover .afb__fill,
+.afb[data-fill="true"][data-pressed="true"] .afb__fill {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--afb-fill-bg-hover);
+}
+
+.afb[data-fill="true"]:hover .afb__reveal,
+.afb[data-fill="true"][data-pressed="true"] .afb__reveal {
+  color: var(--afb-fill-text-hover);
+  clip-path: inset(0 0 0 0);
+}
+
+.afb[data-fill="true"]:hover .afb__circle,
+.afb[data-fill="true"][data-pressed="true"] .afb__circle {
+  background: var(--afb-fill-bg-hover);
+  color: var(--afb-arrow-hover);
+}
+
+.afb[data-fill="true"]:hover .afb__arrow--rest,
+.afb[data-fill="true"][data-pressed="true"] .afb__arrow--rest {
+  transform: translate(70%, -50%) scale(0);
+}
+
+.afb[data-fill="true"]:hover .afb__arrow--in,
+.afb[data-fill="true"][data-pressed="true"] .afb__arrow--in {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Larger variant for landing-page closing CTAs. */
+.afb--lg {
+  --afb-height: 48px;
+  --afb-pad-x: 24px;
+  --afb-icon: 36px;
+  --afb-icon-right: 6px;
+  --afb-gap: 16px;
+  font-size: 14px;
+}
+
+.afb--lg .afb__arrow {
+  width: 17px;
+  height: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afb,
+  .afb--ready .afb__fill,
+  .afb--ready .afb__reveal,
+  .afb--ready .afb__circle,
+  .afb--ready .afb__arrow {
+    transition: none;
+  }
+
+  .afb:active {
+    transform: none;
+  }
+}

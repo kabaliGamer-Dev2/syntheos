@@ -8,8 +8,8 @@
 
 export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 
-/** Default model: NVIDIA Nemotron 3 Ultra 550B. */
-export const NVIDIA_DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b";
+/** Default model: NVIDIA Nemotron 3.5 Super VL 120B. */
+export const NVIDIA_DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b";
 
 export interface NvidiaModelSpec {
   /** Exact model id sent to the OpenAI-compatible endpoint. */
@@ -25,22 +25,15 @@ export interface NvidiaModelSpec {
   blurb: string;
 }
 
+/** NVIDIA is the only provider, and this is the only model it may use. */
 export const NVIDIA_MODELS: readonly NvidiaModelSpec[] = [
   {
     id: NVIDIA_DEFAULT_MODEL,
-    label: "Nemotron 3 Ultra 550B",
-    totalParams: "550B",
-    activeParams: "55B",
-    thinking: true,
-    blurb: "The default engine: deepest reasoning for defensible, fully specified capstone ideas.",
-  },
-  {
-    id: "nvidia/nemotron-3-super-120b-a12b",
-    label: "Nemotron 3 Super 120B",
+    label: "Nemotron 3.5 Super VL 120B",
     totalParams: "120B",
     activeParams: "12B",
     thinking: true,
-    blurb: "Faster, lighter reasoning for quick drafts when latency matters more than depth.",
+    blurb: "The engine: 3.5-generation vision-language reasoning over text, diagrams and screenshots.",
   },
 ];
 
@@ -60,7 +53,7 @@ export const ENGINE_LIMITS = {
 const MODEL_ID_PATTERN = /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i;
 const API_KEY_PATTERN = /^[A-Za-z0-9._-]{20,200}$/;
 
-/** `vendor/model` model ids, e.g. `nvidia/nemotron-3-ultra-550b-a55b`. */
+/** `vendor/model` model ids, e.g. `nvidia/nemotron-3.5-super-vl-120b-a12b`. */
 export function isValidModelId(value: string): boolean {
   return MODEL_ID_PATTERN.test(value.trim());
 }
@@ -79,7 +72,7 @@ export function modelLabel(id: string | null | undefined): string {
 export function displayModelShort(id: string | null | undefined): string {
   if (!id) return "Server engine";
   const known = NVIDIA_MODELS.find((model) => model.id === id);
-  if (known) return known.label.replace(/^Nemotron\s+\d+\s+/, "") || known.label;
+  if (known) return known.label.replace(/^Nemotron\s+[\d.]+\s+/, "") || known.label;
   return id;
 }
 

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   NVIDIA_BASE_URL,
   NVIDIA_DEFAULT_MODEL,
@@ -115,8 +116,14 @@ function serialized<T>(fn: () => Promise<T>): Promise<T> {
 // instantly for the rest of its window instead of burning retry backoff.
 const cooldownUntil = new Map<string, number>();
 
+// A hash of the actual credential scopes a cooldown to the key that earned it —
+// one visitor's rejected key must never throttle every other visitor's key.
+function credentialId(apiKey: string): string {
+  return createHash("sha256").update(apiKey).digest("hex").slice(0, 16);
+}
+
 function cooldownKey(p: ProviderConfig): string {
-  return `${p.baseUrl}#${p.userKey ? "user" : "managed"}`;
+  return `${p.baseUrl}#${credentialId(p.apiKey)}`;
 }
 
 function providerOnCooldown(p: ProviderConfig): boolean {
@@ -192,7 +199,11 @@ async function callProvider(
           await sleep(Math.min(MAX_BACKOFF_MS, base) + Math.random() * 400);
           continue;
         }
-        cooldownUntil.set(cooldownKey(p), Date.now() + COOLDOWN_RATE_LIMIT_MS);
+        // Only transient rate/server limits earn an account cooldown — a rejected
+        // or malformed key must not poison the next corrected attempt.
+        if (res.status === 429 || (res.status >= 500 && res.status <= 504)) {
+          cooldownUntil.set(cooldownKey(p), Date.now() + COOLDOWN_RATE_LIMIT_MS);
+        }
         return { error: `http_${res.status}` };
       }
       if (!res.ok) {
@@ -272,23 +283,43 @@ async function streamProvider(
     if (p.thinking !== false) {
       body.chat_template_kwargs = { enable_thinking: true };
     }
-    const res = await fetch(`${p.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${p.apiKey}`,
-        Accept: "text/event-stream",
-      },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
-
-    if (!res.ok || !res.body) {
+    let res: Response | null = null;
+    for (let attempt = 0; attempt <= RATE_LIMIT_RETRIES; attempt += 1) {
+      if (externalSignal?.aborted) return { error: "cancelled" };
+      res = await fetch(`${p.baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${p.apiKey}`,
+          Accept: "text/event-stream",
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      if (res.ok && res.body) break;
       const detail = await res.text().catch(() => "");
+      const quota = QUOTA_PATTERNS.test(detail);
+      if (quota) {
+        // Account-level exhaustion — retrying can never succeed.
+        cooldownUntil.set(cooldownKey(p), Date.now() + COOLDOWN_QUOTA_MS);
+        console.log(`[llm] NVIDIA stream http_${res.status}: quota/usage limit`);
+        return { error: res.status === 429 ? "http_429_quota" : `http_${res.status}` };
+      }
       const retryable = res.status === 429 || (res.status >= 500 && res.status <= 504);
-      cooldownUntil.set(cooldownKey(p), Date.now() + (QUOTA_PATTERNS.test(detail) ? COOLDOWN_QUOTA_MS : COOLDOWN_RATE_LIMIT_MS));
+      if (retryable && attempt < RATE_LIMIT_RETRIES) {
+        const retryAfter = Number(res.headers.get("retry-after"));
+        const base = retryAfter > 0 ? retryAfter * 1000 : RATE_LIMIT_BACKOFF_MS * 2 ** attempt;
+        await sleep(Math.min(MAX_BACKOFF_MS, base) + Math.random() * 400);
+        continue;
+      }
+      if (retryable) {
+        cooldownUntil.set(cooldownKey(p), Date.now() + COOLDOWN_RATE_LIMIT_MS);
+      }
       console.log(`[llm] NVIDIA stream http_${res.status}: ${detail.slice(0, 200)}`);
       return { error: `http_${res.status}${retryable ? "_retryable" : ""}` };
+    }
+    if (!res || !res.ok || !res.body) {
+      return { error: res ? `http_${res.status}` : "network" };
     }
 
     const reader = res.body.getReader();

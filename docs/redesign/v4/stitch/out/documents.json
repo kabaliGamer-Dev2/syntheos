@@ -1,0 +1,677 @@
+﻿{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "id": "ec59fb4b62d94e078f711086e3e68a79",
+    "project": "4868431929765093744",
+    "title": "Documents",
+    "device": "DESKTOP",
+    "screenType": "DESIGN",
+    "canvasUrl": "https://stitch.google.com/projects/4868431929765093744?node-id=ec59fb4b62d94e078f711086e3e68a79",
+    "imageUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/f3b6786735084423bbd7768dc65a8893:download",
+    "htmlCode": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/b683fe22f46048fc9cb4283ad1033d8f:download",
+      "mimeType": "text/html",
+      "name": "projects/4868431929765093744/files/b683fe22f46048fc9cb4283ad1033d8f"
+    },
+    "ready": true,
+    "rawScreen": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Precision Instrument Atelier",
+                    "styleGuidelines": "## Brand & Style\n\nThe design system establishes a high-performance advisory console designed for orchestrating and evaluating capstone AI projects. The target audience encompasses researchers, senior engineering mentors, and thesis advisors who require absolute analytical rigor, rapid navigation, and zero cognitive fatigue. \n\nThe aesthetic is grounded in a \"Precision Instrument on Cool Paper\" paradigm—combining the exactitude of archival scientific drafting tools with the modern utility of minimalist developer workspaces. Every element serves an explicit structural purpose. \n\n- **Primary Visual Tone:** Cool architectural drafting, flat planes, tactile precision, deliberate restraint.\n- **Rules of Engagement:** Flat surfaces exclusively. Absolute absence of gradients, blur-based drop shadows, decorative illustrations, rounded pill containers, and emoji. Contrast and structure are communicated solely via physical placement, hairline dividers, weight hierarchy, and a singular, disciplined vermilion signal accent.\n\n## Layout & Spacing\n\nThe workspace uses a deterministic desktop grid architecture anchored at 1440px wide:\n\n- **Fixed Vertical Filing Rail:** Positioned on the extreme left at exactly 76px width with an ink background (`#101418`). It holds vertically stacked navigation cells composed of a 16px icon and 9px uppercase label, each with a fixed height of 64px.\n- **Top Utility Shelf:** A fixed 48px hairline-bordered bar running horizontally across the top from the edge of the filing rail to the right viewport border.\n- **Analytical Grid:** The content area operates on an explicit layout grid:\n  - Base Layout: Primary panel column (default 65% width) paired with an analytical inspector sidebar (35% width).\n  - Gutters and Hairline Divisions: Sub-regions are separated by strict 1px rules (`#D6DAE0`), with 16px (`1rem`) internal content gutters.\n  - Spacing Steps: Element spacing strictly complies with the 4px/8px rhythm (`0.25rem`, `0.5rem`, `1rem`, `1.5rem`, `2rem`). Padding and gaps never interpolate arbitrary values.\n\n## Elevation & Depth\n\nThis system intentionally eliminates blur shadows, z-plane casting, and ambient drop shadows. Depth and hierarchy are achieved entirely through **surface separation, edge definition, and tonal contrast**:\n\n- **Hairline Framing:** All panels, cards, headers, and inspector frames are bound by a 1px solid border in `#D6DAE0`.\n- **Surface Nesting:** Hierarchy transitions between `#F2F3F5` (the application canvas) and `#FFFFFF` (the interactive work surface). Recessed data areas (such as code terminals, parameter inspectors, and system metrics) employ `#F2F3F5` borders or fills.\n- **Visual Stacking:** Modals and flyout inspectors retain a flat white fill (`#FFFFFF`) framed by a crisp 1px `#101418` boundary line, paired with a solid 30% alpha neutral scrim (`rgba(16, 20, 24, 0.3)`), preserving the mechanical drafting look.\n\n## Components\n\n### Buttons\n- **Primary Action:** Solid `#E4452A` background, `#FFFFFF` text, 4px corner radius, zero shadow. Hover state shifts to `#C93B23`.\n- **Secondary Action:** Transparent background, 1px hairline border in `#D6DAE0`, `#101418` text. Hover state shifts background to `#F2F3F5`.\n- **Ghost Action:** Flat `#101418` text, no border. Hover applies an underline or a `#F2F3F5` tint.\n- **Internal Spacing:** Compact height of 32px or 36px, with horizontal padding set to `0.75rem` (`12px`).\n\n### Filing Rail Nav Items\n- **Dimensions:** 76px width by 64px height.\n- **Structure:** Stacked layout with a 16px monochrome icon above an uppercase `JetBrains Mono` label at 9px (`letter-spacing: 0.14em`).\n- **Inactive State:** Glyph and label in `#5B6470`.\n- **Active State:** Glyph and label in `#FFFFFF`. The left boundary features a flush, vertical 3px by 64px accent rule in `#E4452A`.\n\n### Cards & Analytical Panels\n- Flat `#FFFFFF` container with a continuous 1px `#D6DAE0` border.\n- Header bands are partitioned by a horizontal 1px hairline rule, featuring `label-mono-caps` section indicators (e.g., `SECTION // 04 - ADVISORY EVALUATION`) in `#5B6470`.\n\n### Form Fields & Inputs\n- **Height:** 32px compact baseline.\n- **Styling:** `#FFFFFF` fill with a 1px `#D6DAE0` boundary; active focus state transforms the border to `#101418` (1px solid) without a drop-shadow glow ring.\n- **Typography:** `Hanken Grotesk` 13px text accompanied by an uppercase `JetBrains Mono` label placed above.\n\n### Step Indicators & Milestone Trackers\n- Continuous linear tracks rendered with 1px `#D6DAE0` lines.\n- **Past Steps:** Solid `#101418` fill, 16px square or 4px-radius box with white check mark.\n- **Current Step:** Bounded by an `#E4452A` border with an `#E4452A` center indicator.\n- **Upcoming Steps:** Muted outline in `#D6DAE0` with `#5B6470` text.\n\n### Chips & Micro Status Tags\n- **Structure:** Rectangular tags with a 2px radius and 1px hairline outline.\n- **Coloration:** Background `#F2F3F5`, text `#101418`, border `#D6DAE0`.\n- **Type:** Uppercase `JetBrains Mono` 10px with `0.14em` tracking. No filled pastel backgrounds.",
+                    "theme": {
+                      "bodyFont": "HANKEN_GROTESK",
+                      "bodyFontFamily": "Hanken Grotesk",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "FIDELITY",
+                      "customColor": "#e4452a",
+                      "font": "SPACE_GROTESK",
+                      "headlineFont": "SPACE_GROTESK",
+                      "headlineFontFamily": "Space Grotesk",
+                      "labelFont": "JETBRAINS_MONO",
+                      "labelFontFamily": "JetBrains Mono",
+                      "namedColors": {
+                        "background": "#f8f9fb",
+                        "error": "#ba1a1a",
+                        "error_container": "#ffdad6",
+                        "inverse_on_surface": "#f0f1f3",
+                        "inverse_primary": "#ffb4a5",
+                        "inverse_surface": "#2e3132",
+                        "on_background": "#191c1e",
+                        "on_error": "#ffffff",
+                        "on_error_container": "#93000a",
+                        "on_primary": "#ffffff",
+                        "on_primary_container": "#fffbff",
+                        "on_primary_fixed": "#3f0400",
+                        "on_primary_fixed_variant": "#8f1200",
+                        "on_secondary": "#ffffff",
+                        "on_secondary_container": "#5f6368",
+                        "on_secondary_fixed": "#181c20",
+                        "on_secondary_fixed_variant": "#43474c",
+                        "on_surface": "#191c1e",
+                        "on_surface_variant": "#5b403b",
+                        "on_tertiary": "#ffffff",
+                        "on_tertiary_container": "#fdfcff",
+                        "on_tertiary_fixed": "#131c26",
+                        "on_tertiary_fixed_variant": "#3f4853",
+                        "outline": "#8f706a",
+                        "outline_variant": "#e3beb7",
+                        "primary": "#b32109",
+                        "primary_container": "#d63b21",
+                        "primary_fixed": "#ffdad3",
+                        "primary_fixed_dim": "#ffb4a5",
+                        "secondary": "#5b5f64",
+                        "secondary_container": "#dde0e5",
+                        "secondary_fixed": "#e0e3e8",
+                        "secondary_fixed_dim": "#c3c7cc",
+                        "surface": "#f8f9fb",
+                        "surface_bright": "#f8f9fb",
+                        "surface_container": "#edeef0",
+                        "surface_container_high": "#e7e8ea",
+                        "surface_container_highest": "#e1e2e4",
+                        "surface_container_low": "#f3f4f6",
+                        "surface_container_lowest": "#ffffff",
+                        "surface_dim": "#d9dadc",
+                        "surface_tint": "#b6240c",
+                        "surface_variant": "#e1e2e4",
+                        "tertiary": "#545d69",
+                        "tertiary_container": "#6c7582",
+                        "tertiary_fixed": "#dae3f1",
+                        "tertiary_fixed_dim": "#bec7d5"
+                      },
+                      "overrideNeutralColor": "#f2f3f5",
+                      "overridePrimaryColor": "#e4452a",
+                      "overrideSecondaryColor": "#101418",
+                      "overrideTertiaryColor": "#5b6470",
+                      "roundness": "ROUND_FOUR",
+                      "spacing": {
+                        "gutter": "1rem",
+                        "margin": "1.5rem",
+                        "space-lg": "1.5rem",
+                        "space-md": "1rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2rem",
+                        "space-xs": "0.25rem"
+                      },
+                      "spacingScale": 2,
+                      "typography": {
+                        "body-lg": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "15px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "24px"
+                        },
+                        "body-md": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "13px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "18px"
+                        },
+                        "body-sm": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "12px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "16px"
+                        },
+                        "display-lg": {
+                          "fontFamily": "Space Grotesk",
+                          "fontSize": "32px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "40px"
+                        },
+                        "headline-md": {
+                          "fontFamily": "Space Grotesk",
+                          "fontSize": "24px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "32px"
+                        },
+                        "headline-sm": {
+                          "fontFamily": "Space Grotesk",
+                          "fontSize": "18px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "24px"
+                        },
+                        "label-mono-caps": {
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": "10px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.14em",
+                          "lineHeight": "16px"
+                        },
+                        "label-mono-reg": {
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": "12px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0.02em",
+                          "lineHeight": "16px"
+                        },
+                        "label-sans-sm": {
+                          "fontFamily": "Hanken Grotesk",
+                          "fontSize": "11px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.01em",
+                          "lineHeight": "14px"
+                        }
+                      }
+                    }
+                  },
+                  "name": "assets/7a6bd06752c7461e8c11c800d141439d",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2760",
+                "htmlCode": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/b683fe22f46048fc9cb4283ad1033d8f:download",
+                  "mimeType": "text/html",
+                  "name": "projects/4868431929765093744/files/b683fe22f46048fc9cb4283ad1033d8f"
+                },
+                "id": "ec59fb4b62d94e078f711086e3e68a79",
+                "name": "projects/4868431929765093744/screens/ec59fb4b62d94e078f711086e3e68a79",
+                "prompt": "Generate the Documents dispatch console screen conforming strictly to the 'Precision Instrument Atelier' design system:\n- App canvas #F2F3F5, panels #FFFFFF, ink #101418, muted ink #5B6470, hairline rules 1px #D6DAE0.\n- Single signal accent vermilion #E4452A, used ONLY for the primary action, the active navigation edge, and the current step/progress.\n- Typography: Space Grotesk for view titles and section numerals, JetBrains Mono uppercase micro-labels at 0.14em tracking for tags and metadata, compact grotesque sans (Hanken Grotesk / Inter) for all UI text.\n- Flat surfaces, 1px hairlines instead of shadows, 4px maximum corner radius, strict 8px rhythm. Strictly no gradients, no emoji, no illustrations, no pill-shaped cards, no dark mode.\n\nHEADER:\n- Mono tag: '04 // DOCUMENTS' or '04 / DOCUMENTS'\n- Display title: 'Project documents' in Space Grotesk\n- Lead paragraph: 'Five files, five separate requests — each request carries the project, your profile, the research and every earlier document.'\n- Right header area: A 'Placemarked: Autonomous maritime telemetry orchestrator' indicator line plus a crisp bordered status tag '3 OF 5 DONE' (or mono badge).\n\nBODY:\n- A two-column split: 65% left queue panel and 35% right context inspector, with a 24px gutter.\n- LEFT QUEUE PANEL (border 1px #D6DAE0, bg #FFFFFF, rounded-sm):\n  - Header band: progress text '3 of 5 done — ARCHITECTURE.md generating' (with active indicator dot), a primary vermilion button on the right 'Generate starter pack' (#E4452A background, white text, 4px radius), and a mono sub-line 'One request per file, in order: PRD → ARCHITECTURE → BRAIN → PLAN → PLAN-DAY'.\n  - Five queue rows separated by 1px hairlines:\n    * Row 01: Numeral '01', mono file tag 'PRD.MD', title 'Product requirements', one-line purpose 'Defines target problem scope, operational boundaries, and system invariant definitions.', right-aligned status: 'DONE — 4,120 chars' with a ghost 'Re-run' button.\n    * Row 02: Active row with pale canvas fill (#F8F9FA or #F2F3F5), a flush 2px vermilion left edge (#E4452A). Numeral '02', mono file tag 'ARCHITECTURE.MD', title 'System architecture & data paths', one-line purpose 'eBPF network ingress hooks, zero-loss NVMe ring buffers, and Raft consensus topology.', right-aligned status: 'GENERATING...' in vermilion mono with a thin vermilion animated/static progress bar (height 2px or 3px).\n    * Row 03: Numeral '03', mono file tag 'BRAIN.MD', title 'Reasoning trace & memory model', one-line purpose 'Deterministic decision matrix, failure recovery trees, and state cache synchronizer.', right-aligned status: 'NOT STARTED' in muted ink mono.\n    * Row 04: Numeral '04', mono file tag 'PLAN.MD', title 'Sequential milestone roadmap', one-line purpose '12-week development execution arc partitioned across 6 foundational tiers.', right-aligned status: 'NOT STARTED' in muted ink mono.\n    * Row 05: Numeral '05', mono file tag 'PLAN-DAY.MD', title 'Granular daily sprint runbook', one-line purpose 'Day-by-day technical execution checklists, test harnesses, and validation gates.', right-aligned status: 'NOT STARTED' in muted ink mono.\n\n- RIGHT CONTEXT INSPECTOR (border 1px #D6DAE0, bg #FFFFFF, rounded-sm p-5):\n  - Titled 'CONTEXT CARRIED' in mono uppercase with tracking.\n  - Six key/value rows separated by 1px hairlines:\n    1. Project: 'Placemarked' (Autonomous maritime telemetry orchestrator)\n    2. Profile: '48 chars — 3 languages — 2 layers — 4 tools'\n    3. Research: 'No dossier' (standby)\n    4. Engine: 'nemotron-3-ultra-550b — thinking on'\n    5. Siblings: '0 to 4 earlier files'\n    6. Limit: '6,000 chars'\n  - Small muted footnote at the bottom: 'Context window dynamically pruned to fit 128k token budget with deterministic zero-loss serialization.'\n\nBELOW THE SPLIT:\n- Document preview panel (border 1px #D6DAE0, bg #FFFFFF, rounded-sm mt-6):\n  - Top action bar: holding the filename 'ARCHITECTURE.MD' in Space Grotesk/Mono, a small mono tag 'TEMPLATE' or 'IN-PROGRESS', and action buttons: 'Copy' (ghost), 'Download' (ghost), and a primary vermilion button 'Download all (ZIP)' with crisp 4px corners.\n  - White markdown reading surface below the bar (p-6 or p-8, clean editorial layout):\n    * H1 in Space Grotesk: '# Maritime Telemetry Edge Architecture'\n    * A lead paragraph: 'This specification outlines the real-time ingest pipeline, asymmetric consensus boundary, and cryptographic audit log storage deployed to edge marine nodes operating over intermittent L-band satcom connections.'\n    * A bordered code block (bg #F8F9FA, border 1px #D6DAE0, p-4, font mono, text-xs/sm):\n      ```rust\n      pub struct TelemetryRingBuffer {\n          ring_buffer: Arc<RwLock<DuckDbStorage>>,\n          wal_flush_interval_ms: u64,\n          max_nvme_capacity_bytes: usize,\n          e_bpf_filter_state: FilterContract,\n      }\n      ```\n    * Sub-heading H2: '## Ingestion & Consensus Pipeline' with a bulleted or structured list verifying the 5ms jitter constraints and automated IMO audit bundles.\n\nEnsure the entire layout strictly respects the 1240px container, 1px hairlines, Space Grotesk, JetBrains Mono tracking, and vermilion accents.",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/f3b6786735084423bbd7768dc65a8893:download",
+                  "name": "projects/4868431929765093744/files/f3b6786735084423bbd7768dc65a8893"
+                },
+                "theme": {
+                  "bodyFont": "HANKEN_GROTESK",
+                  "bodyFontFamily": "Hanken Grotesk",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#e4452a",
+                  "font": "SPACE_GROTESK",
+                  "headlineFont": "SPACE_GROTESK",
+                  "headlineFontFamily": "Space Grotesk",
+                  "labelFont": "JETBRAINS_MONO",
+                  "labelFontFamily": "JetBrains Mono",
+                  "namedColors": {
+                    "background": "#f8f9fb",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#f0f1f3",
+                    "inverse_primary": "#ffb4a5",
+                    "inverse_surface": "#2e3132",
+                    "on_background": "#191c1e",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#fffbff",
+                    "on_primary_fixed": "#3f0400",
+                    "on_primary_fixed_variant": "#8f1200",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#5f6368",
+                    "on_secondary_fixed": "#181c20",
+                    "on_secondary_fixed_variant": "#43474c",
+                    "on_surface": "#191c1e",
+                    "on_surface_variant": "#5b403b",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#fdfcff",
+                    "on_tertiary_fixed": "#131c26",
+                    "on_tertiary_fixed_variant": "#3f4853",
+                    "outline": "#8f706a",
+                    "outline_variant": "#e3beb7",
+                    "primary": "#b32109",
+                    "primary_container": "#d63b21",
+                    "primary_fixed": "#ffdad3",
+                    "primary_fixed_dim": "#ffb4a5",
+                    "secondary": "#5b5f64",
+                    "secondary_container": "#dde0e5",
+                    "secondary_fixed": "#e0e3e8",
+                    "secondary_fixed_dim": "#c3c7cc",
+                    "surface": "#f8f9fb",
+                    "surface_bright": "#f8f9fb",
+                    "surface_container": "#edeef0",
+                    "surface_container_high": "#e7e8ea",
+                    "surface_container_highest": "#e1e2e4",
+                    "surface_container_low": "#f3f4f6",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#d9dadc",
+                    "surface_tint": "#b6240c",
+                    "surface_variant": "#e1e2e4",
+                    "tertiary": "#545d69",
+                    "tertiary_container": "#6c7582",
+                    "tertiary_fixed": "#dae3f1",
+                    "tertiary_fixed_dim": "#bec7d5"
+                  },
+                  "overrideNeutralColor": "#f2f3f5",
+                  "overridePrimaryColor": "#e4452a",
+                  "overrideSecondaryColor": "#101418",
+                  "overrideTertiaryColor": "#5b6470",
+                  "roundness": "ROUND_FOUR",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "15px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "13px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "18px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "16px"
+                    },
+                    "display-lg": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "32px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "40px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "18px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "24px"
+                    },
+                    "label-mono-caps": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "10px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.14em",
+                      "lineHeight": "16px"
+                    },
+                    "label-mono-reg": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sans-sm": {
+                      "fontFamily": "Hanken Grotesk",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                },
+                "title": "Documents",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "I have generated the **Documents** dispatch console view (`04 / DOCUMENTS`) adhering strictly to the **Precision Instrument Atelier** design system.\n\n### Key Highlights & Architecture:\n- **Persistent Shell & Navigation**: Integrated within the standard 76px near-black filing rail with destination `04 DOCS` highlighted by the flush 2px vermilion left edge (`#E4452A`) and crisp white typography. The top utility shelf displays `SYS // ARCHIVAL AI ADVISORY` alongside `NODE_REF: DOCS-DISPATCH-04` and the `ONLINE` status.\n- **Header Section**: Features the mono tag `04 // DOCUMENTS`, the display title in Space Grotesk, the descriptive lead statement, and the top-right indicators showing the placemarked project reference and `3 OF 5 DONE` badge.\n- **Queue Panel (65%)**:\n  - Header band with progress display (`3 of 5 done — ARCHITECTURE.md generating`), the primary vermilion `Generate starter pack` CTA, and the execution order mono sequence (`PRD → ARCHITECTURE → BRAIN → PLAN → PLAN-DAY`).\n  - Five distinct queue rows separated by 1px hairlines:\n    - **Row 01 (`PRD.MD`)**: `DONE — 4,120 chars` with a ghost `Re-run` action.\n    - **Row 02 (`ARCHITECTURE.MD`)**: Active row with pale canvas background, 2px vermilion active indicator, `GENERATING...` mono badge, and a hairline progress rule.\n    - **Rows 03–05 (`BRAIN.MD`, `PLAN.MD`, `PLAN-DAY.MD`)**: Clean `NOT STARTED` standby states.\n- **Context Inspector (35%)**: Bordered white surface with mono micro-labels displaying the six serialized parameters (`Project`, `Profile`, `Research`, `Engine`, `Siblings`, `Limit`) with the token-pruning footnote.\n- **Document Preview Panel**: Mounted beneath the split with a top control bar holding filename tags, `Copy`, `Download`, and `Download all (ZIP)` actions, followed by a rendered markdown article featuring code blocks and structured architectural specifications."
+        },
+        {
+          "suggestion": "View the Guide screen (05 GUIDE)"
+        },
+        {
+          "suggestion": "Inspect the Config screen (06 CONFIG)"
+        },
+        {
+          "suggestion": "Show the completed state with all 5 documents generated"
+        }
+      ],
+      "projectId": "4868431929765093744",
+      "sessionId": "8999269296474049656",
+      "designSystem": {
+        "designSystem": {
+          "displayName": "Precision Instrument Atelier",
+          "styleGuidelines": "## Brand & Style\n\nThe design system establishes a high-performance advisory console designed for orchestrating and evaluating capstone AI projects. The target audience encompasses researchers, senior engineering mentors, and thesis advisors who require absolute analytical rigor, rapid navigation, and zero cognitive fatigue. \n\nThe aesthetic is grounded in a \"Precision Instrument on Cool Paper\" paradigm—combining the exactitude of archival scientific drafting tools with the modern utility of minimalist developer workspaces. Every element serves an explicit structural purpose. \n\n- **Primary Visual Tone:** Cool architectural drafting, flat planes, tactile precision, deliberate restraint.\n- **Rules of Engagement:** Flat surfaces exclusively. Absolute absence of gradients, blur-based drop shadows, decorative illustrations, rounded pill containers, and emoji. Contrast and structure are communicated solely via physical placement, hairline dividers, weight hierarchy, and a singular, disciplined vermilion signal accent.\n\n## Layout & Spacing\n\nThe workspace uses a deterministic desktop grid architecture anchored at 1440px wide:\n\n- **Fixed Vertical Filing Rail:** Positioned on the extreme left at exactly 76px width with an ink background (`#101418`). It holds vertically stacked navigation cells composed of a 16px icon and 9px uppercase label, each with a fixed height of 64px.\n- **Top Utility Shelf:** A fixed 48px hairline-bordered bar running horizontally across the top from the edge of the filing rail to the right viewport border.\n- **Analytical Grid:** The content area operates on an explicit layout grid:\n  - Base Layout: Primary panel column (default 65% width) paired with an analytical inspector sidebar (35% width).\n  - Gutters and Hairline Divisions: Sub-regions are separated by strict 1px rules (`#D6DAE0`), with 16px (`1rem`) internal content gutters.\n  - Spacing Steps: Element spacing strictly complies with the 4px/8px rhythm (`0.25rem`, `0.5rem`, `1rem`, `1.5rem`, `2rem`). Padding and gaps never interpolate arbitrary values.\n\n## Elevation & Depth\n\nThis system intentionally eliminates blur shadows, z-plane casting, and ambient drop shadows. Depth and hierarchy are achieved entirely through **surface separation, edge definition, and tonal contrast**:\n\n- **Hairline Framing:** All panels, cards, headers, and inspector frames are bound by a 1px solid border in `#D6DAE0`.\n- **Surface Nesting:** Hierarchy transitions between `#F2F3F5` (the application canvas) and `#FFFFFF` (the interactive work surface). Recessed data areas (such as code terminals, parameter inspectors, and system metrics) employ `#F2F3F5` borders or fills.\n- **Visual Stacking:** Modals and flyout inspectors retain a flat white fill (`#FFFFFF`) framed by a crisp 1px `#101418` boundary line, paired with a solid 30% alpha neutral scrim (`rgba(16, 20, 24, 0.3)`), preserving the mechanical drafting look.\n\n## Components\n\n### Buttons\n- **Primary Action:** Solid `#E4452A` background, `#FFFFFF` text, 4px corner radius, zero shadow. Hover state shifts to `#C93B23`.\n- **Secondary Action:** Transparent background, 1px hairline border in `#D6DAE0`, `#101418` text. Hover state shifts background to `#F2F3F5`.\n- **Ghost Action:** Flat `#101418` text, no border. Hover applies an underline or a `#F2F3F5` tint.\n- **Internal Spacing:** Compact height of 32px or 36px, with horizontal padding set to `0.75rem` (`12px`).\n\n### Filing Rail Nav Items\n- **Dimensions:** 76px width by 64px height.\n- **Structure:** Stacked layout with a 16px monochrome icon above an uppercase `JetBrains Mono` label at 9px (`letter-spacing: 0.14em`).\n- **Inactive State:** Glyph and label in `#5B6470`.\n- **Active State:** Glyph and label in `#FFFFFF`. The left boundary features a flush, vertical 3px by 64px accent rule in `#E4452A`.\n\n### Cards & Analytical Panels\n- Flat `#FFFFFF` container with a continuous 1px `#D6DAE0` border.\n- Header bands are partitioned by a horizontal 1px hairline rule, featuring `label-mono-caps` section indicators (e.g., `SECTION // 04 - ADVISORY EVALUATION`) in `#5B6470`.\n\n### Form Fields & Inputs\n- **Height:** 32px compact baseline.\n- **Styling:** `#FFFFFF` fill with a 1px `#D6DAE0` boundary; active focus state transforms the border to `#101418` (1px solid) without a drop-shadow glow ring.\n- **Typography:** `Hanken Grotesk` 13px text accompanied by an uppercase `JetBrains Mono` label placed above.\n\n### Step Indicators & Milestone Trackers\n- Continuous linear tracks rendered with 1px `#D6DAE0` lines.\n- **Past Steps:** Solid `#101418` fill, 16px square or 4px-radius box with white check mark.\n- **Current Step:** Bounded by an `#E4452A` border with an `#E4452A` center indicator.\n- **Upcoming Steps:** Muted outline in `#D6DAE0` with `#5B6470` text.\n\n### Chips & Micro Status Tags\n- **Structure:** Rectangular tags with a 2px radius and 1px hairline outline.\n- **Coloration:** Background `#F2F3F5`, text `#101418`, border `#D6DAE0`.\n- **Type:** Uppercase `JetBrains Mono` 10px with `0.14em` tracking. No filled pastel backgrounds.",
+          "theme": {
+            "bodyFont": "HANKEN_GROTESK",
+            "bodyFontFamily": "Hanken Grotesk",
+            "colorMode": "LIGHT",
+            "colorVariant": "FIDELITY",
+            "customColor": "#e4452a",
+            "font": "SPACE_GROTESK",
+            "headlineFont": "SPACE_GROTESK",
+            "headlineFontFamily": "Space Grotesk",
+            "labelFont": "JETBRAINS_MONO",
+            "labelFontFamily": "JetBrains Mono",
+            "namedColors": {
+              "background": "#f8f9fb",
+              "error": "#ba1a1a",
+              "error_container": "#ffdad6",
+              "inverse_on_surface": "#f0f1f3",
+              "inverse_primary": "#ffb4a5",
+              "inverse_surface": "#2e3132",
+              "on_background": "#191c1e",
+              "on_error": "#ffffff",
+              "on_error_container": "#93000a",
+              "on_primary": "#ffffff",
+              "on_primary_container": "#fffbff",
+              "on_primary_fixed": "#3f0400",
+              "on_primary_fixed_variant": "#8f1200",
+              "on_secondary": "#ffffff",
+              "on_secondary_container": "#5f6368",
+              "on_secondary_fixed": "#181c20",
+              "on_secondary_fixed_variant": "#43474c",
+              "on_surface": "#191c1e",
+              "on_surface_variant": "#5b403b",
+              "on_tertiary": "#ffffff",
+              "on_tertiary_container": "#fdfcff",
+              "on_tertiary_fixed": "#131c26",
+              "on_tertiary_fixed_variant": "#3f4853",
+              "outline": "#8f706a",
+              "outline_variant": "#e3beb7",
+              "primary": "#b32109",
+              "primary_container": "#d63b21",
+              "primary_fixed": "#ffdad3",
+              "primary_fixed_dim": "#ffb4a5",
+              "secondary": "#5b5f64",
+              "secondary_container": "#dde0e5",
+              "secondary_fixed": "#e0e3e8",
+              "secondary_fixed_dim": "#c3c7cc",
+              "surface": "#f8f9fb",
+              "surface_bright": "#f8f9fb",
+              "surface_container": "#edeef0",
+              "surface_container_high": "#e7e8ea",
+              "surface_container_highest": "#e1e2e4",
+              "surface_container_low": "#f3f4f6",
+              "surface_container_lowest": "#ffffff",
+              "surface_dim": "#d9dadc",
+              "surface_tint": "#b6240c",
+              "surface_variant": "#e1e2e4",
+              "tertiary": "#545d69",
+              "tertiary_container": "#6c7582",
+              "tertiary_fixed": "#dae3f1",
+              "tertiary_fixed_dim": "#bec7d5"
+            },
+            "overrideNeutralColor": "#f2f3f5",
+            "overridePrimaryColor": "#e4452a",
+            "overrideSecondaryColor": "#101418",
+            "overrideTertiaryColor": "#5b6470",
+            "roundness": "ROUND_FOUR",
+            "spacing": {
+              "gutter": "1rem",
+              "margin": "1.5rem",
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "space-sm": "0.5rem",
+              "space-xl": "2rem",
+              "space-xs": "0.25rem"
+            },
+            "spacingScale": 2,
+            "typography": {
+              "body-lg": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "15px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "24px"
+              },
+              "body-md": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "13px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "18px"
+              },
+              "body-sm": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "16px"
+              },
+              "display-lg": {
+                "fontFamily": "Space Grotesk",
+                "fontSize": "32px",
+                "fontWeight": "600",
+                "letterSpacing": "-0.02em",
+                "lineHeight": "40px"
+              },
+              "headline-md": {
+                "fontFamily": "Space Grotesk",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "letterSpacing": "-0.015em",
+                "lineHeight": "32px"
+              },
+              "headline-sm": {
+                "fontFamily": "Space Grotesk",
+                "fontSize": "18px",
+                "fontWeight": "500",
+                "letterSpacing": "-0.01em",
+                "lineHeight": "24px"
+              },
+              "label-mono-caps": {
+                "fontFamily": "JetBrains Mono",
+                "fontSize": "10px",
+                "fontWeight": "500",
+                "letterSpacing": "0.14em",
+                "lineHeight": "16px"
+              },
+              "label-mono-reg": {
+                "fontFamily": "JetBrains Mono",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "letterSpacing": "0.02em",
+                "lineHeight": "16px"
+              },
+              "label-sans-sm": {
+                "fontFamily": "Hanken Grotesk",
+                "fontSize": "11px",
+                "fontWeight": "500",
+                "letterSpacing": "0.01em",
+                "lineHeight": "14px"
+              }
+            }
+          }
+        },
+        "name": "assets/7a6bd06752c7461e8c11c800d141439d",
+        "version": "1"
+      },
+      "deviceType": "DESKTOP",
+      "generatedBy": "figaro_agent",
+      "height": "2760",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/b683fe22f46048fc9cb4283ad1033d8f:download",
+        "mimeType": "text/html",
+        "name": "projects/4868431929765093744/files/b683fe22f46048fc9cb4283ad1033d8f"
+      },
+      "id": "ec59fb4b62d94e078f711086e3e68a79",
+      "name": "projects/4868431929765093744/screens/ec59fb4b62d94e078f711086e3e68a79",
+      "prompt": "Generate the Documents dispatch console screen conforming strictly to the 'Precision Instrument Atelier' design system:\n- App canvas #F2F3F5, panels #FFFFFF, ink #101418, muted ink #5B6470, hairline rules 1px #D6DAE0.\n- Single signal accent vermilion #E4452A, used ONLY for the primary action, the active navigation edge, and the current step/progress.\n- Typography: Space Grotesk for view titles and section numerals, JetBrains Mono uppercase micro-labels at 0.14em tracking for tags and metadata, compact grotesque sans (Hanken Grotesk / Inter) for all UI text.\n- Flat surfaces, 1px hairlines instead of shadows, 4px maximum corner radius, strict 8px rhythm. Strictly no gradients, no emoji, no illustrations, no pill-shaped cards, no dark mode.\n\nHEADER:\n- Mono tag: '04 // DOCUMENTS' or '04 / DOCUMENTS'\n- Display title: 'Project documents' in Space Grotesk\n- Lead paragraph: 'Five files, five separate requests — each request carries the project, your profile, the research and every earlier document.'\n- Right header area: A 'Placemarked: Autonomous maritime telemetry orchestrator' indicator line plus a crisp bordered status tag '3 OF 5 DONE' (or mono badge).\n\nBODY:\n- A two-column split: 65% left queue panel and 35% right context inspector, with a 24px gutter.\n- LEFT QUEUE PANEL (border 1px #D6DAE0, bg #FFFFFF, rounded-sm):\n  - Header band: progress text '3 of 5 done — ARCHITECTURE.md generating' (with active indicator dot), a primary vermilion button on the right 'Generate starter pack' (#E4452A background, white text, 4px radius), and a mono sub-line 'One request per file, in order: PRD → ARCHITECTURE → BRAIN → PLAN → PLAN-DAY'.\n  - Five queue rows separated by 1px hairlines:\n    * Row 01: Numeral '01', mono file tag 'PRD.MD', title 'Product requirements', one-line purpose 'Defines target problem scope, operational boundaries, and system invariant definitions.', right-aligned status: 'DONE — 4,120 chars' with a ghost 'Re-run' button.\n    * Row 02: Active row with pale canvas fill (#F8F9FA or #F2F3F5), a flush 2px vermilion left edge (#E4452A). Numeral '02', mono file tag 'ARCHITECTURE.MD', title 'System architecture & data paths', one-line purpose 'eBPF network ingress hooks, zero-loss NVMe ring buffers, and Raft consensus topology.', right-aligned status: 'GENERATING...' in vermilion mono with a thin vermilion animated/static progress bar (height 2px or 3px).\n    * Row 03: Numeral '03', mono file tag 'BRAIN.MD', title 'Reasoning trace & memory model', one-line purpose 'Deterministic decision matrix, failure recovery trees, and state cache synchronizer.', right-aligned status: 'NOT STARTED' in muted ink mono.\n    * Row 04: Numeral '04', mono file tag 'PLAN.MD', title 'Sequential milestone roadmap', one-line purpose '12-week development execution arc partitioned across 6 foundational tiers.', right-aligned status: 'NOT STARTED' in muted ink mono.\n    * Row 05: Numeral '05', mono file tag 'PLAN-DAY.MD', title 'Granular daily sprint runbook', one-line purpose 'Day-by-day technical execution checklists, test harnesses, and validation gates.', right-aligned status: 'NOT STARTED' in muted ink mono.\n\n- RIGHT CONTEXT INSPECTOR (border 1px #D6DAE0, bg #FFFFFF, rounded-sm p-5):\n  - Titled 'CONTEXT CARRIED' in mono uppercase with tracking.\n  - Six key/value rows separated by 1px hairlines:\n    1. Project: 'Placemarked' (Autonomous maritime telemetry orchestrator)\n    2. Profile: '48 chars — 3 languages — 2 layers — 4 tools'\n    3. Research: 'No dossier' (standby)\n    4. Engine: 'nemotron-3-ultra-550b — thinking on'\n    5. Siblings: '0 to 4 earlier files'\n    6. Limit: '6,000 chars'\n  - Small muted footnote at the bottom: 'Context window dynamically pruned to fit 128k token budget with deterministic zero-loss serialization.'\n\nBELOW THE SPLIT:\n- Document preview panel (border 1px #D6DAE0, bg #FFFFFF, rounded-sm mt-6):\n  - Top action bar: holding the filename 'ARCHITECTURE.MD' in Space Grotesk/Mono, a small mono tag 'TEMPLATE' or 'IN-PROGRESS', and action buttons: 'Copy' (ghost), 'Download' (ghost), and a primary vermilion button 'Download all (ZIP)' with crisp 4px corners.\n  - White markdown reading surface below the bar (p-6 or p-8, clean editorial layout):\n    * H1 in Space Grotesk: '# Maritime Telemetry Edge Architecture'\n    * A lead paragraph: 'This specification outlines the real-time ingest pipeline, asymmetric consensus boundary, and cryptographic audit log storage deployed to edge marine nodes operating over intermittent L-band satcom connections.'\n    * A bordered code block (bg #F8F9FA, border 1px #D6DAE0, p-4, font mono, text-xs/sm):\n      ```rust\n      pub struct TelemetryRingBuffer {\n          ring_buffer: Arc<RwLock<DuckDbStorage>>,\n          wal_flush_interval_ms: u64,\n          max_nvme_capacity_bytes: usize,\n          e_bpf_filter_state: FilterContract,\n      }\n      ```\n    * Sub-heading H2: '## Ingestion & Consensus Pipeline' with a bulleted or structured list verifying the 5ms jitter constraints and automated IMO audit bundles.\n\nEnsure the entire layout strictly respects the 1240px container, 1px hairlines, Space Grotesk, JetBrains Mono tracking, and vermilion accents.",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/f3b6786735084423bbd7768dc65a8893:download",
+        "name": "projects/4868431929765093744/files/f3b6786735084423bbd7768dc65a8893"
+      },
+      "theme": {
+        "bodyFont": "HANKEN_GROTESK",
+        "bodyFontFamily": "Hanken Grotesk",
+        "colorMode": "LIGHT",
+        "colorVariant": "FIDELITY",
+        "customColor": "#e4452a",
+        "font": "SPACE_GROTESK",
+        "headlineFont": "SPACE_GROTESK",
+        "headlineFontFamily": "Space Grotesk",
+        "labelFont": "JETBRAINS_MONO",
+        "labelFontFamily": "JetBrains Mono",
+        "namedColors": {
+          "background": "#f8f9fb",
+          "error": "#ba1a1a",
+          "error_container": "#ffdad6",
+          "inverse_on_surface": "#f0f1f3",
+          "inverse_primary": "#ffb4a5",
+          "inverse_surface": "#2e3132",
+          "on_background": "#191c1e",
+          "on_error": "#ffffff",
+          "on_error_container": "#93000a",
+          "on_primary": "#ffffff",
+          "on_primary_container": "#fffbff",
+          "on_primary_fixed": "#3f0400",
+          "on_primary_fixed_variant": "#8f1200",
+          "on_secondary": "#ffffff",
+          "on_secondary_container": "#5f6368",
+          "on_secondary_fixed": "#181c20",
+          "on_secondary_fixed_variant": "#43474c",
+          "on_surface": "#191c1e",
+          "on_surface_variant": "#5b403b",
+          "on_tertiary": "#ffffff",
+          "on_tertiary_container": "#fdfcff",
+          "on_tertiary_fixed": "#131c26",
+          "on_tertiary_fixed_variant": "#3f4853",
+          "outline": "#8f706a",
+          "outline_variant": "#e3beb7",
+          "primary": "#b32109",
+          "primary_container": "#d63b21",
+          "primary_fixed": "#ffdad3",
+          "primary_fixed_dim": "#ffb4a5",
+          "secondary": "#5b5f64",
+          "secondary_container": "#dde0e5",
+          "secondary_fixed": "#e0e3e8",
+          "secondary_fixed_dim": "#c3c7cc",
+          "surface": "#f8f9fb",
+          "surface_bright": "#f8f9fb",
+          "surface_container": "#edeef0",
+          "surface_container_high": "#e7e8ea",
+          "surface_container_highest": "#e1e2e4",
+          "surface_container_low": "#f3f4f6",
+          "surface_container_lowest": "#ffffff",
+          "surface_dim": "#d9dadc",
+          "surface_tint": "#b6240c",
+          "surface_variant": "#e1e2e4",
+          "tertiary": "#545d69",
+          "tertiary_container": "#6c7582",
+          "tertiary_fixed": "#dae3f1",
+          "tertiary_fixed_dim": "#bec7d5"
+        },
+        "overrideNeutralColor": "#f2f3f5",
+        "overridePrimaryColor": "#e4452a",
+        "overrideSecondaryColor": "#101418",
+        "overrideTertiaryColor": "#5b6470",
+        "roundness": "ROUND_FOUR",
+        "spacing": {
+          "gutter": "1rem",
+          "margin": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem"
+        },
+        "spacingScale": 2,
+        "typography": {
+          "body-lg": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "24px"
+          },
+          "body-md": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "18px"
+          },
+          "body-sm": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "16px"
+          },
+          "display-lg": {
+            "fontFamily": "Space Grotesk",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "40px"
+          },
+          "headline-md": {
+            "fontFamily": "Space Grotesk",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.015em",
+            "lineHeight": "32px"
+          },
+          "headline-sm": {
+            "fontFamily": "Space Grotesk",
+            "fontSize": "18px",
+            "fontWeight": "500",
+            "letterSpacing": "-0.01em",
+            "lineHeight": "24px"
+          },
+          "label-mono-caps": {
+            "fontFamily": "JetBrains Mono",
+            "fontSize": "10px",
+            "fontWeight": "500",
+            "letterSpacing": "0.14em",
+            "lineHeight": "16px"
+          },
+          "label-mono-reg": {
+            "fontFamily": "JetBrains Mono",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "letterSpacing": "0.02em",
+            "lineHeight": "16px"
+          },
+          "label-sans-sm": {
+            "fontFamily": "Hanken Grotesk",
+            "fontSize": "11px",
+            "fontWeight": "500",
+            "letterSpacing": "0.01em",
+            "lineHeight": "14px"
+          }
+        }
+      },
+      "title": "Documents",
+      "width": "2560",
+      "agentText": "I have generated the **Documents** dispatch console view (`04 / DOCUMENTS`) adhering strictly to the **Precision Instrument Atelier** design system.\n\n### Key Highlights & Architecture:\n- **Persistent Shell & Navigation**: Integrated within the standard 76px near-black filing rail with destination `04 DOCS` highlighted by the flush 2px vermilion left edge (`#E4452A`) and crisp white typography. The top utility shelf displays `SYS // ARCHIVAL AI ADVISORY` alongside `NODE_REF: DOCS-DISPATCH-04` and the `ONLINE` status.\n- **Header Section**: Features the mono tag `04 // DOCUMENTS`, the display title in Space Grotesk, the descriptive lead statement, and the top-right indicators showing the placemarked project reference and `3 OF 5 DONE` badge.\n- **Queue Panel (65%)**:\n  - Header band with progress display (`3 of 5 done — ARCHITECTURE.md generating`), the primary vermilion `Generate starter pack` CTA, and the execution order mono sequence (`PRD → ARCHITECTURE → BRAIN → PLAN → PLAN-DAY`).\n  - Five distinct queue rows separated by 1px hairlines:\n    - **Row 01 (`PRD.MD`)**: `DONE — 4,120 chars` with a ghost `Re-run` action.\n    - **Row 02 (`ARCHITECTURE.MD`)**: Active row with pale canvas background, 2px vermilion active indicator, `GENERATING...` mono badge, and a hairline progress rule.\n    - **Rows 03–05 (`BRAIN.MD`, `PLAN.MD`, `PLAN-DAY.MD`)**: Clean `NOT STARTED` standby states.\n- **Context Inspector (35%)**: Bordered white surface with mono micro-labels displaying the six serialized parameters (`Project`, `Profile`, `Research`, `Engine`, `Siblings`, `Limit`) with the token-pruning footnote.\n- **Document Preview Panel**: Mounted beneath the split with a top control bar holding filename tags, `Copy`, `Download`, and `Download all (ZIP)` actions, followed by a rendered markdown article featuring code blocks and structured architectural specifications.",
+      "suggestions": [
+        "View the Guide screen (05 GUIDE)",
+        "Inspect the Config screen (06 CONFIG)",
+        "Show the completed state with all 5 documents generated"
+      ],
+      "imageUrl": "https://stitch.googleapis.com/v1/projects/4868431929765093744/files/f3b6786735084423bbd7768dc65a8893:download"
+    }
+  }
+}

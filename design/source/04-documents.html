@@ -1,0 +1,702 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IdeaForge — Documentation Studio &amp; Agent Handoff</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F3D28',
+        'on-primary': '#F5F3ED',
+        'primary-container': '#E5E9DF',
+        'on-primary-container': '#14291B',
+        'secondary': '#35543C',
+        'on-secondary': '#F5F3ED',
+        'secondary-container': '#A9B9A0',
+        'on-secondary-container': '#14291B',
+        'deep-forest': '#14291B',
+        'on-deep-forest': '#F5F3ED',
+        'muted-forest': '#35543C',
+        'soft-sage': '#A9B9A0',
+        'pale-sage': '#E5E9DF',
+        'warm-stone': '#D7D2C8',
+        'warm-white': '#F5F3ED',
+        'surface': '#D7D2C8',
+        'on-surface': '#20251F',
+        'surface-container-lowest': '#F5F3ED',
+        'surface-container-low': '#EFECE4',
+        'surface-container': '#E6E2D8',
+        'surface-container-high': '#CFC9BD',
+        'on-surface-variant': '#434A40',
+        'muted-ink': '#4A5247',
+        'outline': '#687064',
+        'outline-variant': '#C5C0B5',
+        'success': '#235334',
+        'on-success': '#F5F3ED',
+        'success-container': '#DCE8DC',
+        'on-success-container': '#14291B',
+        'warning': '#8A5A19',
+        'on-warning': '#F5F3ED',
+        'warning-container': '#F3E7D3',
+        'on-warning-container': '#3D2607',
+        'error': '#8C2D28',
+        'on-error': '#F5F3ED',
+        'error-container': '#F4DFDD',
+        'on-error-container': '#41110F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-20': '80px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'doc-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'doc-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'doc-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    [data-enter] {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeIn 300ms var(--ease-out) forwards;
+    }
+    button, a[class*="inline-flex"] {
+      transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    button:active:not(:disabled), a[class*="inline-flex"]:active {
+      transform: scale(0.97);
+    }
+    .modal-backdrop {
+      transition: opacity 250ms var(--ease-out);
+    }
+    .modal-panel {
+      transform-origin: center;
+      transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+    }
+    @starting-style {
+      .modal-backdrop { opacity: 0; }
+      .modal-panel { opacity: 0; transform: scale(0.96); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-enter] {
+        transform: none;
+        animation-name: fade;
+      }
+      button:active:not(:disabled), a[class*="inline-flex"]:active {
+        transform: none;
+      }
+      .modal-panel {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-pale-sage selection:text-deep-forest">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-space-4 focus:py-space-2 focus:rounded-lg focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-md">Skip to content</a>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Atelier Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-3 flex flex-wrap items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-3">
+          <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="compass" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">IdeaForge</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink mt-space-1">Botanical Intelligence Atelier</span>
+          </div>
+        </div>
+
+        <nav aria-label="Project journey stages" class="flex items-center gap-space-1 sm:gap-space-2 overflow-x-auto py-space-1">
+          <a href="../discover-configure/ProjectDiscoveryConfiguration.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">01</span>
+            <span data-design-text-token="label-md">Configure</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="../idea-generation/IdeaGenerationComparison.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">02</span>
+            <span data-design-text-token="label-md">Three Ideas</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="../project-deep-dive/ProjectDeepDiveWorkspace.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">03</span>
+            <span data-design-text-token="label-md">Deep Dive</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="#stage-docs" aria-current="step" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg bg-primary text-on-primary font-label text-label-md shrink-0">
+            <span class="font-label text-label-sm tabular-nums">04</span>
+            <span data-design-text-token="label-md">Documents &amp; Agent</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1 w-full w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-4 items-stretch">
+
+        <!-- Row 1 Left (8 cols): Hero Bento Tile -->
+        <section data-enter class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-space-3">
+              <span class="font-label text-label-md text-primary font-semibold tabular-nums">04</span>
+              <span class="w-6 h-px bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Documentation Studio &amp; Agent Handoff</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mt-space-3 text-balance">
+              Review &amp; export your FieldNote blueprint
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose mt-space-2 text-pretty">
+              Inspect the five core documents individually or package them into a ZIP archive. Hand off repository conventions separately via AGENTS.md.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-space-2 mt-space-4 pt-space-4 border-t border-outline-variant">
+            <span class="px-space-2 py-space-1 rounded-full bg-pale-sage text-primary font-label text-label-sm">PRD.md</span>
+            <span class="px-space-2 py-space-1 rounded-full bg-pale-sage text-primary font-label text-label-sm">BRAIN.md</span>
+            <span class="px-space-2 py-space-1 rounded-full bg-pale-sage text-primary font-label text-label-sm">ARCHITECTURE.md</span>
+            <span class="px-space-2 py-space-1 rounded-full bg-pale-sage text-primary font-label text-label-sm">PLAN.md</span>
+            <span class="px-space-2 py-space-1 rounded-full bg-pale-sage text-primary font-label text-label-sm">PLAN-DAY.md</span>
+          </div>
+        </section>
+
+        <!-- Row 1 Right (4 cols): Export Package Bento Tile -->
+        <section class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 flex flex-col justify-between gap-space-4">
+          <div>
+            <div class="flex items-center justify-between mb-space-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Export Package</span>
+              <span data-design-text-token="label-sm" class="px-space-2 py-space-1 rounded-full bg-pale-sage text-primary font-label text-label-sm">5 Core + 1 Agent</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Bundle all five project specification documents into a single archive ready for your repository.
+            </p>
+          </div>
+          <button id="open-zip-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-space-2 px-space-4 py-space-3 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="archive" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Download 5 Core Docs (ZIP)</span>
+          </button>
+        </section>
+
+        <!-- Row 2 Left (4 cols): Document Switcher Bento Stack -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 self-start flex flex-col gap-space-4" aria-label="Project documents">
+
+          <!-- Five Core Documents Bento Tile -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-4">
+            <div class="flex items-center justify-between px-space-2 mb-space-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Five Core Documents</span>
+              <span class="font-label text-label-sm text-muted-ink tabular-nums">5 files</span>
+            </div>
+            <div id="core-doc-list" class="flex flex-col gap-space-2" role="tablist" aria-label="Core project documents">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Separate Agent Handoff Deliverable Bento Tile -->
+          <div class="bg-deep-forest text-on-deep-forest border border-primary rounded-xl p-space-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between px-space-1 mb-space-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-soft-sage">Separate Handoff Deliverable</span>
+                <span class="px-space-2 py-space-1 rounded-lg bg-muted-forest text-on-deep-forest font-label text-label-sm">Coding Agent</span>
+              </div>
+              <p class="font-body text-body-sm text-soft-sage px-space-1 mb-space-3">
+                Not counted among the five core documents. Provides conventions, architecture boundaries, and guardrails for AI coding agents.
+              </p>
+            </div>
+            <div id="agent-doc-slot">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </aside>
+
+        <!-- Row 2 Right (8 cols): Markdown Reader Bento Tile -->
+        <section class="lg:col-span-8 self-start min-w-0 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col" aria-live="polite">
+          <!-- Reader Toolbar -->
+          <div class="px-space-6 py-space-4 border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-space-4">
+            <div class="flex flex-wrap items-center gap-space-3 min-w-0">
+              <span id="active-doc-filename" class="font-label text-label-lg text-primary bg-pale-sage px-space-2 py-space-1 rounded-lg font-semibold shrink-0">PRD.md</span>
+              <span id="active-doc-role" class="font-body text-body-sm text-on-surface-variant">Product Requirements Document</span>
+            </div>
+            <div class="flex items-center gap-space-2 shrink-0">
+              <button id="copy-doc-btn" data-component-id="button-outline" data-component-type="button" data-component-variant="outline" type="button" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+                <span id="copy-doc-label">Copy Markdown</span>
+              </button>
+              <button id="download-doc-btn" data-component-id="button-outline" data-component-type="button" data-component-variant="outline" type="button" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Download .md</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Feedback Banner -->
+          <div id="action-feedback" class="hidden px-space-6 py-space-2 bg-success-container text-on-success-container border-b border-success font-label text-label-md flex items-center gap-space-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+            <span id="action-feedback-text">Copied PRD.md to clipboard.</span>
+          </div>
+
+          <!-- Rendered Markdown Content -->
+          <article id="doc-preview" class="p-space-6 sm:p-space-8 space-y-space-6 max-w-none break-words">
+            <!-- Populated by JS -->
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ZIP Download Confirmation Dialog -->
+    <div id="zip-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-deep-forest/60 flex items-center justify-center p-space-4" role="dialog" aria-modal="true" aria-labelledby="zip-modal-title">
+      <div class="modal-panel bg-surface-container-lowest border border-outline-variant rounded-xl max-w-md w-full p-space-6">
+        <div class="flex items-start justify-between gap-space-4 mb-space-4">
+          <div>
+            <h2 id="zip-modal-title" class="font-headline text-headline-sm text-on-surface">Download Core Documents ZIP</h2>
+            <p class="font-body text-body-sm text-on-surface-variant mt-space-1">Packages the five core project documents for FieldNote.</p>
+          </div>
+          <button id="close-zip-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant text-primary hover:bg-pale-sage">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <ul class="space-y-space-2 font-label text-label-md text-on-surface bg-surface-container-low p-space-4 rounded border border-outline-variant mb-space-6">
+          <li>• PRD.md</li>
+          <li>• BRAIN.md</li>
+          <li>• ARCHITECTURE.md</li>
+          <li>• PLAN.md</li>
+          <li>• PLAN-DAY.md</li>
+        </ul>
+        <div class="flex flex-wrap items-center justify-end gap-space-3">
+          <button id="cancel-zip-btn" type="button" class="px-space-4 py-space-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low">Cancel</button>
+          <button id="confirm-zip-btn" type="button" class="inline-flex items-center gap-space-2 px-space-4 py-space-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest">
+            <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Confirm ZIP Download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-outline-variant bg-surface-container-low py-space-4 mt-space-12">
+      <div class="w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 flex flex-wrap items-center justify-between gap-space-4">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-ink">IdeaForge · Botanical Intelligence Atelier</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink">5 Core Documents + Separate AGENTS.md Handoff</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const DOCUMENTS = [
+      {
+        id: 'PRD.md',
+        group: 'core',
+        role: 'Product Requirements Document',
+        icon: 'file-text',
+        raw: `# PRD.md — FieldNote\n\n## Product Overview\nFieldNote is an offline-first ecological survey web application for undergraduate biology labs.\n\n## Goals\n- Eliminate lost observations in zero-signal outdoor study sites.\n- Standardize CSV exports for lab grading.`,
+        html: `
+          <div class="border-b border-outline-variant pb-space-4">
+            <h2 class="font-headline text-headline-md text-on-surface">PRD.md — FieldNote</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-space-2">Product requirements, goals, user stories, scope, and acceptance criteria for the 3-week FieldNote build.</p>
+          </div>
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface mb-space-2">1. Problem Statement &amp; Goals</h3>
+            <p class="font-body text-body-md text-on-surface-variant mb-space-3">Field biology students lose observations when mobile connectivity drops. FieldNote guarantees local-first capture in IndexedDB with deterministic sync to PostgreSQL.</p>
+            <ul class="space-y-space-1 font-body text-body-md text-on-surface list-disc list-inside">
+              <li>Zero observation loss during 4-hour offline field labs.</li>
+              <li>Sub-50ms local save latency on mobile browsers.</li>
+              <li>One-click RFC-4180 CSV export for teaching assistants.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface mb-space-2">2. User Stories &amp; Acceptance Criteria</h3>
+            <div class="overflow-x-auto border border-outline-variant rounded-lg">
+              <table class="w-full text-left border-collapse font-body text-body-sm">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th class="py-space-2 px-space-3 font-medium">Role</th>
+                    <th class="py-space-2 px-space-3 font-medium">Requirement</th>
+                    <th class="py-space-2 px-space-3 font-medium">Acceptance Criteria</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="py-space-2 px-space-3 font-medium">Student</td>
+                    <td class="py-space-2 px-space-3">Log specimen offline</td>
+                    <td class="py-space-2 px-space-3">Record persists across browser reload with Queued status</td>
+                  </tr>
+                  <tr>
+                    <td class="py-space-2 px-space-3 font-medium">Lab TA</td>
+                    <td class="py-space-2 px-space-3">Export lab dataset</td>
+                    <td class="py-space-2 px-space-3">CSV includes species_code, lat, lng, observed_at</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-4 pt-space-2">
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <h3 class="font-title text-title-md text-on-surface mb-space-2">3. In-Scope Deliverables</h3>
+              <ul class="space-y-space-1 font-body text-body-sm text-on-surface-variant">
+                <li>• Offline observation queue &amp; species checklists</li>
+                <li>• Automatic GPS coordinate &amp; timestamp capture</li>
+                <li>• Idempotent FastAPI batch sync to PostgreSQL</li>
+              </ul>
+            </div>
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <h3 class="font-title text-title-md text-on-surface mb-space-2">4. Success Metrics</h3>
+              <ul class="space-y-space-1 font-body text-body-sm text-on-surface-variant">
+                <li>• 100% observation retention across offline reloads</li>
+                <li>• 0 duplicate rows on repeated network retries</li>
+                <li>• &lt;10s full-class CSV export for 20+ students</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'BRAIN.md',
+        group: 'core',
+        role: 'Central Project Knowledge & Decisions',
+        icon: 'book-open',
+        raw: `# BRAIN.md — FieldNote\n\n## Core Concepts\nLocal-first queue using client-generated UUIDv4 keys.`,
+        html: `
+          <div class="border-b border-outline-variant pb-space-4">
+            <h2 class="font-headline text-headline-md text-on-surface">BRAIN.md — Project Knowledge Base</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-space-2">Central product reasoning, architectural decisions, domain assumptions, and constraints.</p>
+          </div>
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface mb-space-2">1. Important Architectural Decisions</h3>
+            <ul class="space-y-space-2 font-body text-body-md text-on-surface-variant">
+              <li><strong class="text-on-surface">IndexedDB over localStorage:</strong> Supports structured queries and larger offline capacity without blocking the main thread.</li>
+              <li><strong class="text-on-surface">Client-side UUIDv4:</strong> Prevents duplicate database rows when flaky cellular connections retry batch sync requests.</li>
+              <li><strong class="text-on-surface">PWA without native wrapper:</strong> Avoids app-store review delays so biology TAs can distribute updates via a single URL.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface mb-space-2">2. Assumptions &amp; Constraints</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Assumes single-author observation records per lab session; multi-user concurrent editing of the same specimen row is out of scope for v1.</p>
+          </div>
+          <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+            <h3 class="font-title text-title-md text-on-surface mb-space-2">3. Key Risks &amp; Mitigations</h3>
+            <ul class="space-y-space-1 font-body text-body-sm text-on-surface-variant">
+              <li><strong class="text-on-surface">Browser storage eviction:</strong> Request persistent storage and surface an explicit pending-sync counter in the header.</li>
+              <li><strong class="text-on-surface">GPS drift under canopy:</strong> Record accuracy radius alongside coordinates so TAs can filter low-precision pins.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'ARCHITECTURE.md',
+        group: 'core',
+        role: 'Technical Architecture & Data Flow',
+        icon: 'layers',
+        raw: `# ARCHITECTURE.md — FieldNote\n\n## Stack\nReact + TypeScript + IndexedDB -> FastAPI -> PostgreSQL`,
+        html: `
+          <div class="border-b border-outline-variant pb-space-4">
+            <h2 class="font-headline text-headline-md text-on-surface">ARCHITECTURE.md — System Blueprint</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-space-2">Application modules, data flow, PostgreSQL schema considerations, and security boundaries.</p>
+          </div>
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface mb-space-2">1. Data Flow &amp; API Contract</h3>
+            <pre class="bg-deep-forest text-on-deep-forest p-space-4 rounded-lg font-mono text-mono-sm overflow-x-auto"><code>POST /api/v1/observations/batch
+Content-Type: application/json
+
+{
+  "session_id": "lab-bio-204",
+  "records": [
+    { "id": "uuid-v4", "species": "Quercus alba", "lat": 44.564, "lng": -123.262 }
+  ]
+}</code></pre>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-4">
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <h3 class="font-title text-title-md text-on-surface mb-space-2">2. Module Boundaries</h3>
+              <ul class="space-y-space-1 font-body text-body-sm text-on-surface-variant">
+                <li><code class="font-mono text-mono-sm text-primary">local-store/</code> — IndexedDB queue &amp; schema</li>
+                <li><code class="font-mono text-mono-sm text-primary">sync-engine/</code> — Online listener &amp; retry</li>
+                <li><code class="font-mono text-mono-sm text-primary">api-server/</code> — FastAPI &amp; CSV exporter</li>
+              </ul>
+            </div>
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <h3 class="font-title text-title-md text-on-surface mb-space-2">3. Security &amp; Deployment</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Validate all incoming coordinates and strings via Pydantic models. Parameterize PostgreSQL queries and serve frontend over HTTPS for Geolocation API access.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'PLAN.md',
+        group: 'core',
+        role: 'Complete 3-Week Development Plan',
+        icon: 'kanban',
+        raw: `# PLAN.md — FieldNote\n\n## Phase 1: Local Store & Schema\n## Phase 2: FastAPI Sync\n## Phase 3: CSV Export & Testing`,
+        html: `
+          <div class="border-b border-outline-variant pb-space-4">
+            <h2 class="font-headline text-headline-md text-on-surface">PLAN.md — Master Development Plan</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-space-2">Phases, milestones, dependencies, testing requirements, and completion criteria across 3 weeks.</p>
+          </div>
+          <div class="space-y-space-3">
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex justify-between font-title text-title-md text-on-surface"><span>Phase 1: Data Model &amp; Offline Store</span><span class="font-label text-label-sm text-primary tabular-nums">Week 1</span></div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-space-1">Define TypeScript types, IndexedDB object stores, and observation entry form with validation.</p>
+            </div>
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex justify-between font-title text-title-md text-on-surface"><span>Phase 2: FastAPI Batch Sync &amp; PostgreSQL</span><span class="font-label text-label-sm text-primary tabular-nums">Week 2</span></div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-space-1">Implement idempotent batch endpoint, PostgreSQL migrations, and online/offline sync worker.</p>
+            </div>
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex justify-between font-title text-title-md text-on-surface"><span>Phase 3: CSV Export &amp; Verification</span><span class="font-label text-label-sm text-primary tabular-nums">Week 3</span></div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-space-1">Build RFC-4180 CSV exporter, pytest API suite, and offline reload verification.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'PLAN-DAY.md',
+        group: 'core',
+        role: 'Actionable Daily Implementation Plan',
+        icon: 'calendar-days',
+        raw: `# PLAN-DAY.md — FieldNote\n\n## Day 1: Repository & Schema Setup`,
+        html: `
+          <div class="border-b border-outline-variant pb-space-4">
+            <h2 class="font-headline text-headline-md text-on-surface">PLAN-DAY.md — Daily Build Schedule</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-space-2">Day-by-day objectives, deliverables, validation steps, and definition of done.</p>
+          </div>
+          <div class="overflow-x-auto border border-outline-variant rounded-lg">
+            <table class="w-full text-left border-collapse font-body text-body-sm">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="py-space-2 px-space-3 font-medium">Day</th>
+                  <th class="py-space-2 px-space-3 font-medium">Objective</th>
+                  <th class="py-space-2 px-space-3 font-medium">Validation / Definition of Done</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="py-space-2 px-space-3 font-label text-label-sm font-medium text-primary tabular-nums">Day 01</td>
+                  <td class="py-space-2 px-space-3">Initialize React + TypeScript + FastAPI monorepo</td>
+                  <td class="py-space-2 px-space-3">Both dev servers start cleanly; health endpoint returns 200</td>
+                </tr>
+                <tr>
+                  <td class="py-space-2 px-space-3 font-label text-label-sm font-medium text-primary tabular-nums">Day 02</td>
+                  <td class="py-space-2 px-space-3">Implement IndexedDB observation store</td>
+                  <td class="py-space-2 px-space-3">Records survive full page refresh in offline browser mode</td>
+                </tr>
+                <tr>
+                  <td class="py-space-2 px-space-3 font-label text-label-sm font-medium text-primary tabular-nums">Day 03</td>
+                  <td class="py-space-2 px-space-3">Build observation form with GPS capture</td>
+                  <td class="py-space-2 px-space-3">Form validates required species code and stores coordinates</td>
+                </tr>
+                <tr>
+                  <td class="py-space-2 px-space-3 font-label text-label-sm font-medium text-primary tabular-nums">Day 04</td>
+                  <td class="py-space-2 px-space-3">Create idempotent FastAPI batch sync endpoint</td>
+                  <td class="py-space-2 px-space-3">Duplicate UUID payloads return 200 without creating duplicate rows</td>
+                </tr>
+                <tr>
+                  <td class="py-space-2 px-space-3 font-label text-label-sm font-medium text-primary tabular-nums">Day 05</td>
+                  <td class="py-space-2 px-space-3">Add RFC-4180 CSV &amp; GeoJSON dataset exporter</td>
+                  <td class="py-space-2 px-space-3">Exported CSV opens cleanly in Excel/R with ISO-8601 timestamps</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 'AGENTS.md',
+        group: 'agent',
+        role: 'Coding-Agent Handoff & Repository Rules',
+        icon: 'terminal-square',
+        raw: `# AGENTS.md — FieldNote Coding-Agent Instructions\n\n## Project Context\nOffline-first ecological survey web app.`,
+        html: `
+          <div class="border-b border-outline-variant pb-space-4">
+            <div class="inline-flex items-center gap-space-2 px-space-2 py-space-1 rounded-sm bg-deep-forest text-on-deep-forest font-label text-label-sm mb-space-2">
+              <i data-lucide="terminal-square" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Separate Coding-Agent Handoff Deliverable</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface">AGENTS.md — Implementation Rules</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-space-2">Authoritative instructions for AI coding agents and developers implementing FieldNote.</p>
+          </div>
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface mb-space-2">1. Development Conventions &amp; Guardrails</h3>
+            <ul class="space-y-space-2 font-body text-body-md text-on-surface-variant">
+              <li><strong class="text-on-surface">Preserve UUIDv4 Idempotency:</strong> Never replace client-generated UUIDs with auto-incrementing IDs during sync.</li>
+              <li><strong class="text-on-surface">Testing Expectations:</strong> Run <code class="font-mono text-mono-sm bg-pale-sage px-space-1 rounded-sm text-primary">pytest</code> for FastAPI batch endpoints and <code class="font-mono text-mono-sm bg-pale-sage px-space-1 rounded-sm text-primary">npm test</code> before committing.</li>
+              <li><strong class="text-on-surface">Avoid Unnecessary Changes:</strong> Do not introduce external state libraries (Redux, Zustand) or paid cloud SDKs not specified in ARCHITECTURE.md.</li>
+            </ul>
+          </div>
+          <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+            <h3 class="font-title text-title-md text-on-surface mb-space-2">2. Definition of Done Before Handoff</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Verify offline persistence across browser reloads, confirm batch sync idempotency with repeated payloads, and ensure all TypeScript strict checks pass with zero errors.</p>
+          </div>
+        `
+      }
+    ];
+
+    let activeDocId = 'PRD.md';
+
+    function renderDocNav() {
+      const coreList = document.getElementById('core-doc-list');
+      const agentSlot = document.getElementById('agent-doc-slot');
+      coreList.innerHTML = '';
+      agentSlot.innerHTML = '';
+
+      DOCUMENTS.forEach(doc => {
+        const isActive = doc.id === activeDocId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(isActive));
+
+        if (doc.group === 'core') {
+          btn.className = isActive
+            ? 'w-full text-left p-space-3 rounded-lg bg-primary text-on-primary flex items-center gap-space-3 hover:-translate-y-0.5 transition-all duration-state-change'
+            : 'w-full text-left p-space-3 rounded-lg bg-surface-container-low text-on-surface hover:bg-pale-sage flex items-center gap-space-3 hover:-translate-y-0.5 transition-all duration-state-change';
+          btn.innerHTML = `
+            <i data-lucide="${doc.icon}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <div class="min-w-0 flex-1">
+              <div class="font-label text-label-md font-semibold">${doc.id}</div>
+              <div class="font-body text-body-sm ${isActive ? 'text-soft-sage' : 'text-on-surface-variant'} leading-snug">${doc.role}</div>
+            </div>
+          `;
+          coreList.appendChild(btn);
+        } else {
+          btn.className = isActive
+            ? 'w-full text-left p-space-3 rounded-lg bg-warm-white text-deep-forest flex items-center gap-space-3 hover:-translate-y-0.5 transition-all duration-state-change'
+            : 'w-full text-left p-space-3 rounded-lg bg-primary text-on-deep-forest border border-muted-forest hover:bg-muted-forest flex items-center gap-space-3 hover:-translate-y-0.5 transition-all duration-state-change';
+          btn.innerHTML = `
+            <i data-lucide="${doc.icon}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <div class="min-w-0 flex-1">
+              <div class="font-label text-label-md font-semibold">${doc.id}</div>
+              <div class="font-body text-body-sm ${isActive ? 'text-muted-forest' : 'text-soft-sage'} leading-snug">${doc.role}</div>
+            </div>
+          `;
+          agentSlot.appendChild(btn);
+        }
+
+        btn.addEventListener('click', () => {
+          activeDocId = doc.id;
+          document.getElementById('action-feedback').classList.add('hidden');
+          renderAll();
+        });
+      });
+    }
+
+    function renderDocPreview() {
+      const doc = DOCUMENTS.find(d => d.id === activeDocId);
+      document.getElementById('active-doc-filename').textContent = doc.id;
+      document.getElementById('active-doc-role').textContent = doc.role;
+      document.getElementById('doc-preview').innerHTML = doc.html;
+    }
+
+    function showFeedback(msg) {
+      const banner = document.getElementById('action-feedback');
+      document.getElementById('action-feedback-text').textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    document.getElementById('copy-doc-btn').addEventListener('click', () => {
+      const doc = DOCUMENTS.find(d => d.id === activeDocId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(doc.raw).catch(() => {});
+      }
+      showFeedback(`Copied ${doc.id} Markdown to clipboard.`);
+    });
+
+    document.getElementById('download-doc-btn').addEventListener('click', () => {
+      const doc = DOCUMENTS.find(d => d.id === activeDocId);
+      showFeedback(`Prepared ${doc.id} for download.`);
+    });
+
+    const zipModal = document.getElementById('zip-modal');
+    document.getElementById('open-zip-modal-btn').addEventListener('click', () => zipModal.classList.remove('hidden'));
+    document.getElementById('close-zip-modal-btn').addEventListener('click', () => zipModal.classList.add('hidden'));
+    document.getElementById('cancel-zip-btn').addEventListener('click', () => zipModal.classList.add('hidden'));
+    document.getElementById('confirm-zip-btn').addEventListener('click', () => {
+      zipModal.classList.add('hidden');
+      showFeedback('Packaged all 5 core documents (PRD, BRAIN, ARCHITECTURE, PLAN, PLAN-DAY) into fieldnote-docs.zip.');
+    });
+
+    function renderAll() {
+      renderDocNav();
+      renderDocPreview();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>

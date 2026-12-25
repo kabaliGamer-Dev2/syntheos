@@ -22,14 +22,45 @@ import { getSupabase, dbConfigured } from "./supabase.mjs";
 const app = express();
 app.use(express.json({ limit: "1mb" }));
 
+const errText = (error) => (error instanceof Error ? error.message : String(error));
+
+// Express 4 does not route rejected async handlers to an error handler; wrap
+// them so an unexpected rejection always gets a JSON 500 instead of a hang.
+const asyncRoute = (handler) => (req, res, next) => {
+  Promise.resolve(handler(req, res, next)).catch((error) => {
+    console.log(`[api] ${req.method} ${req.path} failed: ${errText(error)}`);
+    if (res.headersSent) {
+      if (!res.writableEnded && !res.destroyed) res.end();
+      return;
+    }
+    res.status(500).json({ ok: false, error: "internal_error", message: "Something went wrong on the server." });
+  });
+};
+
+// Plain string lists only — an object/number inside a model JSON array would
+// otherwise reach React as an invalid child and crash the page.
+const stringList = (value, max = 12) =>
+  (Array.isArray(value) ? value : [])
+    .map((item) => (typeof item === "string" ? item.trim() : ""))
+    .filter((item) => item.length > 0)
+    .slice(0, max)
+    .map((item) => item.slice(0, 600));
+
 // Async route failures must never take the demo server down silently. Log loudly,
 // let the route's own catch respond when it has one, and stay serving.
 process.on("unhandledRejection", (reason) => {
-  console.log("[server] unhandled rejection:", reason instanceof Error ? reason.message : String(reason));
+  console.log("[server] unhandled rejection:", errText(reason));
 });
 
 const PORT = process.env.PORT ?? 4000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const VERSION = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"), "utf8")).version ?? "2.0.0";
+  } catch {
+    return "2.0.0";
+  }
+})();
 
 // Minimal .env.local loader — values already set in the environment win.
 // Safe when the file is absent (e.g. Vercel, where env vars come from the dashboard).
@@ -47,8 +78,8 @@ if (fs.existsSync(envPath)) {
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
-    service: "ideaforge",
-    version: "2.1.0",
+    service: "syntheos",
+    version: VERSION,
     time: new Date().toISOString(),
     llm_configured:
       typeof process.env.NVIDIA_API_KEY === "string" && process.env.NVIDIA_API_KEY.length > 0,
@@ -74,7 +105,7 @@ function parseEngine(body) {
     return {
       error: {
         message: "That NVIDIA key does not look valid.",
-        fields: { nvidia_api_key: "Expected an nvapi- key: 20-200 characters, no spaces." },
+        fields: { nvidia_api_key: "Expected an NVIDIA API key (usually starts with nvapi-): 20-200 characters, no spaces." },
       },
     };
   }
@@ -83,7 +114,7 @@ function parseEngine(body) {
     return {
       error: {
         message: "That model id is not valid.",
-        fields: { nvidia_model: "Expected the exact vendor/model id, e.g. nvidia/nemotron-3-ultra-550b-a55b." },
+        fields: { nvidia_model: `Expected the exact vendor/model id, e.g. ${NVIDIA_DEFAULT_MODEL}.` },
       },
     };
   }
@@ -158,10 +189,8 @@ function parseGenerateInput(body) {
     durationWeeks = Math.min(MAX_DURATION, Math.max(1, Math.round(body.duration_weeks)));
   }
 
-  let count = 4;
-  if (typeof body.count === "number" && Number.isFinite(body.count)) {
-    count = Math.min(MAX_COUNT, Math.max(3, Math.round(body.count)));
-  }
+  // The atelier always returns exactly three ideas — no more, no fewer.
+  const count = 3;
 
   return {
     input: {
@@ -177,7 +206,55 @@ function parseGenerateInput(body) {
   };
 }
 
-app.post("/api/generate", async (req, res) => {
+/**
+ * The atelier always promises three ideas. If the model's output sanitises down
+ * to fewer, fill the gap with deterministic template ideas (never duplicates).
+ */
+function topUpToThree(clean, input) {
+  const wanted = Math.max(1, Math.min(3, Number.isFinite(input.count) ? input.count : 3));
+  if (clean.length >= wanted) return clean;
+  const seen = new Set(clean.map((idea) => idea.title.trim().toLowerCase()));
+  const merged = [...clean];
+  for (const raw of generateFallbackIdeas(input)) {
+    if (merged.length >= wanted) break;
+    const sanitized = sanitizeIdea(raw);
+    if (!sanitized) continue;
+    const titleKey = sanitized.title.trim().toLowerCase();
+    if (seen.has(titleKey)) continue;
+    seen.add(titleKey);
+    merged.push(sanitized);
+  }
+  if (merged.length > clean.length) {
+    console.log(`[generate] ${clean.length} usable idea(s) — topped up to ${merged.length} from deterministic templates`);
+  }
+  return merged;
+}
+
+/** Training dataset: persist the full research record. Never throws. */
+async function persistGeneration({ sessionId, input, source, provider, ranked, returnedCount, discardedCount }) {
+  if (!dbConfigured()) return;
+  try {
+    const { error: persistError } = await getSupabase().from("generations").insert({
+      session_id: sessionId,
+      interests: input.interests,
+      skills: input.skills,
+      difficulty: input.difficulty,
+      duration_weeks: input.duration_weeks,
+      count: input.count,
+      source,
+      provider,
+      ideas: ranked.map((r) => ({ ...r, fit: r.fit ?? null })),
+      returned_count: returnedCount,
+      discarded_count: discardedCount,
+    });
+    // supabase-js resolves with { error } instead of throwing — log it, never fail the request.
+    if (persistError) console.log(`[generate] dataset persist failed: ${persistError.message}`);
+  } catch (err) {
+    console.log(`[generate] dataset persist skipped: ${errText(err)}`);
+  }
+}
+
+app.post("/api/generate", asyncRoute(async (req, res) => {
   const parsed = parseGenerateInput(req.body);
   if (parsed.error) {
     return res.status(422).json({ ok: false, error: "validation_failed", ...parsed.error });
@@ -226,43 +303,24 @@ app.post("/api/generate", async (req, res) => {
   }
   if (clean.length === 0) {
     console.log("[generate] zero ideas survived sanitisation — re-generating from fallback");
-    for (const idea of generateFallbackIdeas(input)) {
-      const s = sanitizeIdea(idea);
-      if (s) clean.push(s);
-    }
     source = "fallback";
   }
+  const toppedUp = topUpToThree(clean, input);
 
-  const ranked = rankIdeas(clean, input.interests, input.skills);
-  const ideas = ranked.map(
+  const ranked = rankIdeas(toppedUp, input.interests, input.skills);
+  const ideas = ranked.slice(0, 3).map(
     ({ id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit }) => ({
       id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit,
     })
   );
 
-  // Training dataset: persist the full research record. Fire-and-forget.
+  // Only report the LLM provider/model when LLM output actually survived; a
+  // fallback answer must not carry an "nvidia" receipt.
+  if (source === "fallback") provider = null;
+  const receipt = engineReceipt(engine, source === "fallback" ? { error: "fallback" } : llmResult, Date.now() - engineStartedAt);
+
   const sessionId = typeof req.body?.session_id === "string" && req.body.session_id.length > 0 ? req.body.session_id : "";
-  if (dbConfigured()) {
-    try {
-      const { error: persistError } = await getSupabase().from("generations").insert({
-        session_id: sessionId,
-        interests: input.interests,
-        skills: input.skills,
-        difficulty: input.difficulty,
-        duration_weeks: input.duration_weeks,
-        count: input.count,
-        source,
-        provider,
-        ideas: ranked.map((r) => ({ ...r, fit: r.fit ?? null })),
-        returned_count: ideas.length,
-        discarded_count: discardedCount,
-      });
-      // supabase-js resolves with { error } instead of throwing — log it, never fail the request.
-      if (persistError) console.log(`[generate] dataset persist failed: ${persistError.message}`);
-    } catch (err) {
-      console.log(`[generate] dataset persist skipped: ${err.message}`);
-    }
-  }
+  await persistGeneration({ sessionId, input, source, provider, ranked, returnedCount: ideas.length, discardedCount });
 
   res.json({
     ok: true,
@@ -271,13 +329,13 @@ app.post("/api/generate", async (req, res) => {
     requested_count: input.count,
     returned_count: ideas.length,
     discarded_count: discardedCount,
-    engine: engineReceipt(engine, llmResult, Date.now() - engineStartedAt),
+    engine: receipt,
     ideas,
   });
-});
+}));
 
 // ----------------------------------------------------------------- /api/ideas
-app.post("/api/ideas", async (req, res) => {
+app.post("/api/ideas", asyncRoute(async (req, res) => {
   const sessionId = typeof req.body?.session_id === "string" && req.body.session_id.length > 0 ? req.body.session_id : "";
   if (sessionId.length === 0) {
     return res.status(422).json({ ok: false, error: "validation_failed", message: "Missing session id.", fields: { session_id: "Required." } });
@@ -310,12 +368,12 @@ app.post("/api/ideas", async (req, res) => {
     if (error) throw new Error(error.message);
     res.status(201).json({ ok: true, id: data.id });
   } catch (err) {
-    console.log(`[ideas] insert failed: ${err.message}`);
+    console.log(`[ideas] insert failed: ${errText(err)}`);
     res.status(500).json({ ok: false, error: "internal_error", message: "Could not save the idea." });
   }
-});
+}));
 
-app.get("/api/ideas", async (req, res) => {
+app.get("/api/ideas", asyncRoute(async (req, res) => {
   const sessionId = typeof req.query.session_id === "string" ? req.query.session_id : "";
   if (sessionId.length === 0) {
     return res.status(422).json({ ok: false, error: "validation_failed", message: "Missing session id.", fields: { session_id: "Required." } });
@@ -333,15 +391,15 @@ app.get("/api/ideas", async (req, res) => {
     });
     res.json({ ok: true, count: data.length, ideas });
   } catch (err) {
-    console.log(`[ideas] list failed: ${err.message}`);
+    console.log(`[ideas] list failed: ${errText(err)}`);
     res.status(500).json({ ok: false, error: "internal_error", message: "Could not load ideas." });
   }
-});
+}));
 
 // ----------------------------------------------------------------- /api/mentor
 const MAX_HISTORY = 20;
 
-app.post("/api/mentor", async (req, res) => {
+app.post("/api/mentor", asyncRoute(async (req, res) => {
   const b = req.body ?? {};
   const ideaId = typeof b.idea_id === "string" ? b.idea_id : "";
   const sessionId = typeof b.session_id === "string" ? b.session_id : "";
@@ -370,12 +428,17 @@ app.post("/api/mentor", async (req, res) => {
   let idea;
   try {
     const { data, error } = await getSupabase().from("ideas").select("*").eq("id", ideaId).maybeSingle();
-    if (error || !data) {
+    if (error) {
+      // A database/connection failure is not "idea not found".
+      console.log(`[mentor] load failed: ${error.message}`);
+      return res.status(500).json({ ok: false, error: "internal_error", message: "Could not reach the idea store." });
+    }
+    if (!data) {
       return res.status(404).json({ ok: false, error: "idea_not_found", message: "Save this idea before asking about it." });
     }
     idea = data;
   } catch (err) {
-    console.log(`[mentor] load failed: ${err.message}`);
+    console.log(`[mentor] load failed: ${errText(err)}`);
     return res.status(500).json({ ok: false, error: "internal_error", message: "Could not reach the idea store." });
   }
 
@@ -394,12 +457,13 @@ app.post("/api/mentor", async (req, res) => {
   }
 
   try {
-    await getSupabase().from("messages").insert([
+    const { error: messageError } = await getSupabase().from("messages").insert([
       { idea_id: ideaId, session_id: sessionId, role: "user", content: message },
       { idea_id: ideaId, session_id: sessionId, role: "assistant", content: reply },
     ]);
+    if (messageError) console.log(`[mentor] message persist failed: ${messageError.message}`);
   } catch (err) {
-    console.log(`[mentor] message persist failed: ${err.message}`);
+    console.log(`[mentor] message persist failed: ${errText(err)}`);
   }
 
   res.json({
@@ -408,12 +472,12 @@ app.post("/api/mentor", async (req, res) => {
     intent,
     reply,
     message_id: randomUUID(),
-    engine: engineReceipt(engine, llmResult, Date.now() - engineStartedAt),
+    engine: engineReceipt(engine, source === "fallback" ? { error: "fallback" } : llmResult, Date.now() - engineStartedAt),
   });
-});
+}));
 
 // -------------------------------------------------------------- /api/research
-app.post("/api/research", async (req, res) => {
+app.post("/api/research", asyncRoute(async (req, res) => {
   const b = req.body ?? {};
   const input = parseGenerateInput(b).input ?? {
     interests: [], skills: [], difficulty: "medium", duration_weeks: 12, count: 3,
@@ -433,23 +497,33 @@ app.post("/api/research", async (req, res) => {
   const { system, user } = buildResearchPrompt(input, idea);
   const llmResult = await callLlm(system, user, engine);
 
-  let dossier;
+  let dossier = null;
   let source = "llm";
   let provider = null;
   if ("text" in llmResult) {
-    provider = llmResult.provider;
     const parsed = parseJsonObject(llmResult.text);
-    if (parsed && Array.isArray(parsed.summary) === false && typeof parsed.summary === "string") {
-      dossier = {
-        summary: parsed.summary ?? "",
-        market_context: Array.isArray(parsed.market_context) ? parsed.market_context : [],
-        existing_solutions: Array.isArray(parsed.existing_solutions) ? parsed.existing_solutions : [],
-        gap: typeof parsed.gap === "string" ? parsed.gap : "",
-        advanced_features: Array.isArray(parsed.advanced_features) ? parsed.advanced_features : [],
-        validation_plan: Array.isArray(parsed.validation_plan) ? parsed.validation_plan : [],
-        risks: Array.isArray(parsed.risks) ? parsed.risks : [],
+    if (parsed && typeof parsed.summary === "string") {
+      const candidate = {
+        summary: parsed.summary.slice(0, 4000),
+        market_context: stringList(parsed.market_context),
+        existing_solutions: stringList(parsed.existing_solutions),
+        gap: typeof parsed.gap === "string" ? parsed.gap.slice(0, 4000) : "",
+        advanced_features: stringList(parsed.advanced_features),
+        validation_plan: stringList(parsed.validation_plan),
+        risks: stringList(parsed.risks),
       };
-    } else {
+      const hasContent =
+        candidate.summary.length > 0 ||
+        candidate.gap.length > 0 ||
+        [candidate.market_context, candidate.existing_solutions, candidate.advanced_features, candidate.validation_plan, candidate.risks].some(
+          (items) => items.length > 0,
+        );
+      if (hasContent) {
+        dossier = candidate;
+        provider = llmResult.provider;
+      }
+    }
+    if (!dossier) {
       console.log("[research] model returned unusable dossier — falling back");
       source = "fallback";
     }
@@ -461,18 +535,19 @@ app.post("/api/research", async (req, res) => {
     dossier = fallbackResearch(input, idea);
     source = "fallback";
   }
+  if (source === "fallback") provider = null;
 
   res.json({
     ok: true,
     source,
     provider,
-    engine: engineReceipt(engine, llmResult, Date.now() - engineStartedAt),
+    engine: engineReceipt(engine, source === "fallback" ? { error: "fallback" } : llmResult, Date.now() - engineStartedAt),
     dossier,
   });
-});
+}));
 
 // --------------------------------------------------------- /api/project-files
-app.post("/api/project-files", async (req, res) => {
+app.post("/api/project-files", asyncRoute(async (req, res) => {
   const b = req.body ?? {};
   const input = parseGenerateInput(b).input ?? {
     interests: [], skills: [], difficulty: "medium", duration_weeks: 12, count: 3,
@@ -504,10 +579,14 @@ app.post("/api/project-files", async (req, res) => {
     if (parsed) {
       // Merge: accept what the model produced, complete the rest from the fallback pack.
       const merged = {};
+      let usedLlm = false;
       for (const k of wanted) {
-        merged[k] = typeof parsed[k] === "string" && parsed[k].length > 100 ? parsed[k] : fallbackPack[k];
+        const usable = typeof parsed[k] === "string" && parsed[k].length > 100;
+        if (usable) usedLlm = true;
+        merged[k] = usable ? parsed[k] : fallbackPack[k];
       }
       files = merged;
+      if (!usedLlm) source = "fallback";
     } else {
       console.log("[files] model returned unusable documents — falling back");
       source = "fallback";
@@ -520,15 +599,16 @@ app.post("/api/project-files", async (req, res) => {
     files = fallbackProjectFiles(input, idea, research);
     source = "fallback";
   }
+  if (source === "fallback") provider = null;
 
   res.json({
     ok: true,
     source,
     provider,
-    engine: engineReceipt(engine, llmResult, Date.now() - engineStartedAt),
+    engine: engineReceipt(engine, source === "fallback" ? { error: "fallback" } : llmResult, Date.now() - engineStartedAt),
     files,
   });
-});
+}));
 
 // ----------------------------------------------------------------- /api/models
 app.get("/api/models", (_req, res) => {
@@ -545,7 +625,7 @@ app.get("/api/models", (_req, res) => {
 // GET /models is public on NVIDIA and does NOT prove a key — a real completion
 // probe is the only honest check. Listing models is attached best-effort after
 // the probe succeeds.
-app.post("/api/nvidia/verify", async (req, res) => {
+app.post("/api/nvidia/verify", asyncRoute(async (req, res) => {
   res.set("Cache-Control", "no-store");
   const key = typeof req.body?.api_key === "string" ? req.body.api_key.trim() : "";
   const model = typeof req.body?.model === "string" && isValidModelId(req.body.model) ? req.body.model.trim() : NVIDIA_DEFAULT_MODEL;
@@ -554,7 +634,7 @@ app.post("/api/nvidia/verify", async (req, res) => {
     return res.status(422).json({
       ok: false,
       error: "invalid_request",
-      message: "Expected an NVIDIA key: 20-200 characters, no spaces.",
+      message: "Expected an NVIDIA API key (usually starts with nvapi-): 20-200 characters, no spaces.",
     });
   }
 
@@ -624,13 +704,13 @@ app.post("/api/nvidia/verify", async (req, res) => {
     model_listed: modelListed,
     checked_model: model,
   });
-});
+}));
 
 // ------------------------------------------------- /api/generate/stream (SSE)
 // Live generation: streams the model's reasoning/content while it composes, drives
 // the three labelled idea slots, and ends with the same payload as /api/generate.
 // A provider failure still ends with `done` + deterministic ideas (honest fallback).
-app.post("/api/generate/stream", async (req, res) => {
+app.post("/api/generate/stream", asyncRoute(async (req, res) => {
   const parsed = parseGenerateInput(req.body);
   if (parsed.error) return res.status(422).json({ ok: false, error: "validation_failed", ...parsed.error });
   const parsedEngine = parseEngine(req.body);
@@ -638,6 +718,7 @@ app.post("/api/generate/stream", async (req, res) => {
 
   const input = parsed.input;
   const engine = parsedEngine.engine;
+  const sessionId = typeof req.body?.session_id === "string" ? req.body.session_id : "";
 
   res.writeHead(200, {
     "Content-Type": "text/event-stream; charset=utf-8",
@@ -648,20 +729,24 @@ app.post("/api/generate/stream", async (req, res) => {
   res.flushHeaders?.();
 
   const send = (event, payload) => {
-    if (res.writableEnded) return;
+    // A cancelled request leaves a destroyed socket — writing to it throws.
+    if (res.writableEnded || res.destroyed) return;
     res.write(`event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`);
   };
+  const sendProgress = (percent, reasoningChars, contentChars) =>
+    send("progress", {
+      percent: Math.max(0, Math.min(100, Math.round(percent))),
+      reasoning_chars: reasoningChars,
+      content_chars: contentChars,
+    });
 
   const abort = new AbortController();
   res.on("close", () => abort.abort());
 
-  send("phase", { stage: "profile", label: "Brief locked" });
-  send("slot", { index: 0, state: "waiting" });
-  send("slot", { index: 1, state: "waiting" });
-  send("slot", { index: 2, state: "waiting" });
-
   let reasoningBuffer = "";
   let contentBuffer = "";
+  let reasoningTotal = 0;
+  let contentTotal = 0;
   let announced = false;
   const announceComposing = () => {
     if (announced) return;
@@ -670,22 +755,39 @@ app.post("/api/generate/stream", async (req, res) => {
     send("slot", { index: 0, state: "composing" });
     send("slot", { index: 1, state: "composing" });
     send("slot", { index: 2, state: "composing" });
+    sendProgress(12, reasoningTotal, contentTotal);
   };
   const flush = () => {
     if (reasoningBuffer.length > 0) {
+      reasoningTotal += reasoningBuffer.length;
       send("reasoning", { text: reasoningBuffer });
       reasoningBuffer = "";
     }
     if (contentBuffer.length > 0) {
+      contentTotal += contentBuffer.length;
       send("content", { text: contentBuffer });
       contentBuffer = "";
+    }
+    if (reasoningTotal > 0 || contentTotal > 0) {
+      // 12% at first token → 94% when the reply is complete. Reasoning and the
+      // visible JSON both count; the estimate is clamped so it never runs ahead
+      // of the final guard/rank phases.
+      const reasoningPart = Math.min(30, (reasoningTotal / 9000) * 30);
+      const contentPart = Math.min(52, (contentTotal / 14000) * 52);
+      sendProgress(Math.min(94, 12 + reasoningPart + contentPart), reasoningTotal, contentTotal);
     }
   };
   const flusher = setInterval(flush, 80);
   const engineStartedAt = Date.now();
 
   try {
+    send("phase", { stage: "profile", label: "Brief locked" });
+    sendProgress(4, 0, 0);
+    send("slot", { index: 0, state: "waiting" });
+    send("slot", { index: 1, state: "waiting" });
+    send("slot", { index: 2, state: "waiting" });
     send("phase", { stage: "engine", label: "Calling NVIDIA" });
+    sendProgress(8, 0, 0);
     const { system, user } = buildGeneratePrompt(input);
     const llmResult = await callLlmStream(
       system,
@@ -707,15 +809,22 @@ app.post("/api/generate/stream", async (req, res) => {
 
     clearInterval(flusher);
     flush();
+    if (abort.signal.aborted || res.destroyed) {
+      console.log("[generate/stream] client disconnected — discarded result");
+      return;
+    }
 
     let source = "llm";
     let provider = null;
     let candidates = null;
+    let usedLlm = false;
     if ("text" in llmResult) {
-      provider = llmResult.provider;
       const parsedModel = parseJsonObject(llmResult.text);
       const rawIdeas = parsedModel?.ideas;
-      if (Array.isArray(rawIdeas) && rawIdeas.length > 0) candidates = rawIdeas;
+      if (Array.isArray(rawIdeas) && rawIdeas.length > 0) {
+        candidates = rawIdeas;
+        usedLlm = true;
+      }
     }
     if (candidates === null) {
       source = "fallback";
@@ -724,6 +833,7 @@ app.post("/api/generate/stream", async (req, res) => {
     }
 
     send("phase", { stage: "guard", label: "Extracting and sanitising JSON" });
+    sendProgress(95, reasoningTotal, contentTotal);
     let discardedCount = 0;
     const clean = [];
     for (const idea of candidates) {
@@ -731,23 +841,25 @@ app.post("/api/generate/stream", async (req, res) => {
       if (sanitized) clean.push(sanitized);
       else discardedCount++;
     }
-    if (clean.length === 0) {
-      for (const idea of generateFallbackIdeas(input)) {
-        const sanitized = sanitizeIdea(idea);
-        if (sanitized) clean.push(sanitized);
-      }
-      source = "fallback";
-    }
+    if (clean.length === 0) source = "fallback";
+    const toppedUp = topUpToThree(clean, input);
+    provider = source === "llm" && "text" in llmResult ? llmResult.provider : null;
 
     send("phase", { stage: "rank", label: "Ranking by fit" });
-    const ranked = rankIdeas(clean, input.interests, input.skills);
-    const ideas = ranked.map(({ id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit }) => ({
+    sendProgress(98, reasoningTotal, contentTotal);
+    const ranked = rankIdeas(toppedUp, input.interests, input.skills);
+    const ideas = ranked.slice(0, 3).map(({ id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit }) => ({
       id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit,
     }));
 
     for (let index = 0; index < Math.min(3, ideas.length); index++) {
       send("slot", { index, state: "ready" });
     }
+    sendProgress(100, reasoningTotal, contentTotal);
+
+    // Streamed generations are the product's primary path — persist the training
+    // record here too, not only on the legacy non-streaming route.
+    void persistGeneration({ sessionId, input, source, provider, ranked, returnedCount: ideas.length, discardedCount });
 
     send("done", {
       ok: true,
@@ -756,34 +868,41 @@ app.post("/api/generate/stream", async (req, res) => {
       requested_count: input.count,
       returned_count: ideas.length,
       discarded_count: discardedCount,
-      engine: engineReceipt(engine, llmResult, Date.now() - engineStartedAt),
+      engine: engineReceipt(engine, source === "fallback" ? { error: "fallback" } : llmResult, Date.now() - engineStartedAt),
       ideas,
     });
   } catch (error) {
     clearInterval(flusher);
-    console.log(`[generate/stream] failed: ${error.message}`);
+    if (abort.signal.aborted || res.destroyed) return;
+    console.log(`[generate/stream] failed: ${errText(error)}`);
     try {
       const fallbackIdeas = generateFallbackIdeas(input).map((idea) => sanitizeIdea(idea)).filter(Boolean);
       const ranked = rankIdeas(fallbackIdeas, input.interests, input.skills);
+      const ideas = ranked.slice(0, 3).map(({ id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit }) => ({
+        id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit,
+      }));
+      for (let index = 0; index < Math.min(3, ideas.length); index++) {
+        send("slot", { index, state: "ready" });
+      }
+      sendProgress(100, reasoningTotal, contentTotal);
       send("done", {
         ok: true,
         source: "fallback",
         provider: null,
         requested_count: input.count,
-        returned_count: ranked.length,
+        returned_count: ideas.length,
         discarded_count: 0,
         engine: engineReceipt(engine, { error: "stream_failed" }, Date.now() - engineStartedAt),
-        ideas: ranked.map(({ id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit }) => ({
-          id, title, domain, summary, why_fits, difficulty, duration_weeks, features, stack, skills_used, roadmap, fit,
-        })),
+        ideas,
       });
     } catch {
-      send("error", { message: "Generation failed before any ideas were produced.", code: "stream_failed" });
+      send("error", { message: "Generation failed before any ideas were produced.", code: 500 });
     }
   } finally {
-    if (!res.writableEnded) res.end();
+    clearInterval(flusher);
+    if (!res.writableEnded && !res.destroyed) res.end();
   }
-});
+}));
 
 // ---------------------------------------------------- /api/project-files/plan
 // The ordered request plan the Documents workspace follows (server truth).
@@ -895,6 +1014,7 @@ app.post("/api/project-files/:doc", async (req, res) => {
   if (!content) {
     return res.status(500).json({ ok: false, error: "internal_error", message: "Could not produce this document." });
   }
+  if (source === "fallback") provider = null;
 
   res.json({
     ok: true,
@@ -902,10 +1022,10 @@ app.post("/api/project-files/:doc", async (req, res) => {
     content,
     source,
     provider,
-    engine: engineReceipt(engine, llmResult, Date.now() - engineStartedAt),
+    engine: engineReceipt(engine, source === "fallback" ? { error: "fallback" } : llmResult, Date.now() - engineStartedAt),
   });
   } catch (error) {
-    console.log(`[project-files] failed: ${error.message}`);
+    console.log(`[project-files] failed: ${errText(error)}`);
     if (!res.headersSent) {
       res.status(500).json({ ok: false, error: "internal_error", message: "Could not produce this document." });
     }
@@ -923,7 +1043,7 @@ app.get("*", (req, res, next) => {
 // Only listen when executed directly (not in serverless environment like Vercel)
 if (process.env.VERCEL !== "1") {
   app.listen(PORT, () => {
-    console.log(`[ideaforge] server on :${PORT} (db:${dbConfigured() ? "on" : "off"})`);
+    console.log(`[syntheos] server on :${PORT} (db:${dbConfigured() ? "on" : "off"})`);
   });
 }
 

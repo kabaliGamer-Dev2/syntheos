@@ -1,0 +1,160 @@
+      {/* ── Footer — closing chapter ─────────────────────────────────── */}
+      <footer
+        className="relative overflow-hidden border-t border-muted-forest/40 text-on-deep-forest"
+        style={{ background: "linear-gradient(180deg, #0D1E14 0%, #14291B 46%, #0A1710 100%)" }}
+      >
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(760px 360px at 14% 0%, rgba(163,201,98,0.13), transparent 64%)",
+          }}
+        />
+
+        <div className="relative w-full max-w-[1120px] mx-auto px-space-4 sm:px-space-8 pt-space-16 pb-space-8">
+          {/* Closing statement + action */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-6 lg:gap-space-8 items-end">
+            <div className="lg:col-span-8">
+              <h2 className="font-display font-semibold text-[clamp(1.55rem,2.4vw,2rem)] leading-[1.15] tracking-[-0.02em] text-warm-white text-balance">
+                Turn one brief into a buildable blueprint.
+              </h2>
+              <p className="font-body text-body-sm text-pale-sage/75 max-w-lg mt-space-3 leading-relaxed">
+                Start with your stack, difficulty and timeline. The atelier ranks the ideas, writes
+                the deep dive and generates the documents.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex lg:justify-end">
+              <a
+                href={PAGE_HASH.configure}
+                onClick={(event) => onHashLink(event, navigate, "configure")}
+                className="group inline-flex h-12 min-w-[204px] shrink-0 items-center justify-between gap-space-4 whitespace-nowrap rounded-lg bg-warm-white pl-space-6 pr-space-2 font-label text-label-md font-semibold text-deep-forest transition-colors hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-sage focus-visible:ring-offset-2 focus-visible:ring-offset-[#14291B]"
+              >
+                <span className="leading-none">Open the Studio</span>
+                <span
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-md text-deep-forest transition-transform duration-200 group-hover:translate-x-0.5"
+                  style={{ backgroundColor: LIME }}
+                >
+                  <Icon name="arrow-right" className="w-4 h-4" strokeWidth={2.25} />
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-space-12 border-t border-muted-forest/45" aria-hidden="true" />
+
+          {/* Brand + navigation columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-space-8 pt-space-10">
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-space-3">
+                <span className="w-9 h-9 rounded-md bg-primary ring-1 ring-muted-forest/60 text-warm-white flex items-center justify-center">
+                  <Icon name="compass" className="w-4 h-4" strokeWidth={2} />
+                </span>
+                <span className="flex flex-col">
+                  <span className="font-title text-title-md font-semibold tracking-[0.1em] text-warm-white leading-none">
+                    SYNTH EOS
+                  </span>
+                  <span className="font-label text-label-sm text-soft-sage mt-space-1">
+                    Botanical Intelligence Atelier
+                  </span>
+                </span>
+              </div>
+              <p className="font-body text-body-sm text-pale-sage/75 max-w-[34ch] mt-space-4 leading-relaxed">
+                A short brief in, ranked ideas and a blueprint set out — for capstone engineers who
+                want a direction they can defend.
+              </p>
+              <span className="inline-flex items-center gap-space-2 mt-space-5 font-label text-label-sm text-soft-sage/85">
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: LIME }} aria-hidden="true" />
+                Spec 3.1 · Local-first · Optional Supabase sync
+              </span>
+            </div>
+
+            <div className="lg:col-span-2">
+              <span className="font-label text-[11px] uppercase tracking-[0.16em] text-soft-sage">
+                Explore
+              </span>
+              <ul className="mt-space-4 space-y-space-3 font-body text-[13px]">
+                {[
+                  { label: "Overview", id: "hero" },
+                  { label: "Process", id: "process" },
+                  { label: "Stack", id: "stack" },
+                  { label: "About", id: "about" },
+                ].map((link) => (
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      className="text-pale-sage/85 underline-offset-4 hover:text-warm-white hover:underline transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2">
+              <span className="font-label text-[11px] uppercase tracking-[0.16em] text-soft-sage">
+                The atelier
+              </span>
+              <ul className="mt-space-4 space-y-space-3 font-body text-[13px]">
+                {[
+                  { label: "Configure a brief", page: "configure" as const },
+                  { label: "Three ideas", page: "ideas" as const },
+                  { label: "Deep dive", page: "deep-dive" as const },
+                  { label: "Documents", page: "documents" as const },
+                ].map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={PAGE_HASH[link.page]}
+                      onClick={(event) => onHashLink(event, navigate, link.page)}
+                      className="text-pale-sage/85 underline-offset-4 hover:text-warm-white hover:underline transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-3">
+              <span className="font-label text-[11px] uppercase tracking-[0.16em] text-soft-sage">
+                Built with
+              </span>
+              <ul className="mt-space-4 flex flex-wrap gap-1.5">
+                {ABOUT_STACK.map((tech) => (
+                  <li
+                    key={tech.name}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-muted-forest/50 bg-primary/20 px-space-2 py-1 font-label text-[11px] text-pale-sage/85"
+                  >
+                    <BrandMark icon={tech.icon} />
+                    {tech.name}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#hero"
+                className="mt-space-5 inline-flex items-center gap-space-2 font-label text-[12px] text-soft-sage hover:text-warm-white transition-colors"
+              >
+                <span className="rotate-180">
+                  <Icon name="arrow-down" className="w-3.5 h-3.5" strokeWidth={2} />
+                </span>
+                Back to top
+              </a>
+            </div>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="mt-space-10 pt-space-5 border-t border-muted-forest/45 flex flex-col gap-space-3 sm:flex-row sm:items-center sm:justify-between">
+            <span className="font-label text-[12px] text-soft-sage/85">
+              © 2026 SYNTH EOS. All rights reserved.
+            </span>
+            <div className="flex flex-wrap items-center gap-x-space-4 gap-y-space-1 font-label text-[12px] text-soft-sage/85">
+              <span>Botanical Intelligence Atelier</span>
+              <span aria-hidden="true">·</span>
+              <span>Built for capstone engineers</span>
+              <span aria-hidden="true">·</span>
+              <span>Spec 3.1</span>
+            </div>
+          </div>
+        </div>
+      </footer>

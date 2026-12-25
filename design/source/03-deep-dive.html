@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IdeaForge — Project Deep Dive Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F3D28',
+        'on-primary': '#F5F3ED',
+        'primary-container': '#E5E9DF',
+        'on-primary-container': '#14291B',
+        'secondary': '#35543C',
+        'on-secondary': '#F5F3ED',
+        'secondary-container': '#A9B9A0',
+        'on-secondary-container': '#14291B',
+        'deep-forest': '#14291B',
+        'on-deep-forest': '#F5F3ED',
+        'muted-forest': '#35543C',
+        'soft-sage': '#A9B9A0',
+        'pale-sage': '#E5E9DF',
+        'warm-stone': '#D7D2C8',
+        'warm-white': '#F5F3ED',
+        'surface': '#D7D2C8',
+        'on-surface': '#20251F',
+        'surface-container-lowest': '#F5F3ED',
+        'surface-container-low': '#EFECE4',
+        'surface-container': '#E6E2D8',
+        'surface-container-high': '#CFC9BD',
+        'on-surface-variant': '#434A40',
+        'muted-ink': '#4A5247',
+        'outline': '#687064',
+        'outline-variant': '#C5C0B5',
+        'success': '#235334',
+        'on-success': '#F5F3ED',
+        'success-container': '#DCE8DC',
+        'on-success-container': '#14291B',
+        'warning': '#8A5A19',
+        'on-warning': '#F5F3ED',
+        'warning-container': '#F3E7D3',
+        'on-warning-container': '#3D2607',
+        'error': '#8C2D28',
+        'on-error': '#F5F3ED',
+        'error-container': '#F4DFDD',
+        'on-error-container': '#41110F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-20': '80px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'doc-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'doc-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'doc-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    [data-enter] {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeIn 300ms var(--ease-out) forwards;
+    }
+    button, a[class*="inline-flex"] {
+      transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    button:active:not(:disabled), a[class*="inline-flex"]:active {
+      transform: scale(0.97);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-enter] {
+        transform: none;
+        animation-name: fade;
+      }
+      button:active:not(:disabled), a[class*="inline-flex"]:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-pale-sage selection:text-deep-forest">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-space-4 focus:py-space-2 focus:rounded-lg focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-md">Skip to content</a>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Atelier Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-3 flex flex-wrap items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-3">
+          <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="compass" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">IdeaForge</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink mt-space-1">Botanical Intelligence Atelier</span>
+          </div>
+        </div>
+
+        <nav aria-label="Project journey stages" class="flex items-center gap-space-1 sm:gap-space-2 overflow-x-auto py-space-1">
+          <a href="../discover-configure/ProjectDiscoveryConfiguration.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">01</span>
+            <span data-design-text-token="label-md">Configure</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="../idea-generation/IdeaGenerationComparison.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">02</span>
+            <span data-design-text-token="label-md">Three Ideas</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="#stage-deep-dive" aria-current="step" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg bg-primary text-on-primary font-label text-label-md shrink-0">
+            <span class="font-label text-label-sm tabular-nums">03</span>
+            <span data-design-text-token="label-md">Deep Dive</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted-ink shrink-0" aria-hidden="true"></i>
+          <a href="../documentation-studio/DocumentationAndAgentHandoff.html" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage hover:text-primary font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-sm tabular-nums">04</span>
+            <span data-design-text-token="label-md">Documents &amp; Agent</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1 w-full w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 py-space-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-4 items-stretch">
+
+        <!-- Row 1 (12 cols): Project Identity Bento Banner -->
+        <section data-enter aria-labelledby="identity-heading" class="lg:col-span-12 bg-deep-forest text-on-deep-forest rounded-xl p-space-6 sm:p-space-8 border border-primary">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-6 lg:gap-space-8 items-center">
+            <div class="lg:col-span-8">
+              <div class="flex flex-wrap items-center gap-space-2 mb-space-3">
+                <span class="px-space-3 py-space-1 rounded-full bg-muted-forest text-on-deep-forest font-label text-label-sm">Environmental &amp; Civic Tech</span>
+                <span class="px-space-3 py-space-1 rounded-full bg-primary text-soft-sage font-label text-label-sm border border-muted-forest">Intermediate</span>
+                <span class="px-space-3 py-space-1 rounded-full bg-primary text-soft-sage font-label text-label-sm border border-muted-forest">3 Weeks</span>
+              </div>
+              <h1 id="identity-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-deep-forest text-balance">
+                FieldNote — Offline-First Ecological Survey Kit
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-sage max-w-prose mt-space-3 text-pretty">
+                A resilient field-observation web application that enables biology students and citizen scientists to capture validated habitat records without cellular signal, then synchronize clean datasets to a central lab repository.
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-primary border border-muted-forest rounded-xl p-space-4 flex flex-col gap-space-3">
+              <div>
+                <span class="font-label text-label-sm text-soft-sage block">Target Audience</span>
+                <span class="font-body text-body-sm text-on-deep-forest">Undergraduate ecology students, lab TAs, and field volunteers</span>
+              </div>
+              <button id="generate-docs-btn" data-component-id="button-with-icon-inverted" data-component-type="button" data-component-variant="inverted" type="button" class="w-full inline-flex items-center justify-center gap-space-2 px-space-3 sm:px-space-4 py-space-3 rounded-lg bg-warm-white text-deep-forest font-label text-label-md sm:text-label-lg hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-sage transition-colors duration-state-change">
+                <i data-lucide="file-code-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Generate 5 Docs &amp; AGENTS.md</span>
+              </button>
+              <div id="docs-progress" class="hidden text-body-sm text-soft-sage flex items-center gap-space-2">
+                <i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0" aria-hidden="true"></i>
+                <span>Drafting PRD, BRAIN, ARCHITECTURE, PLAN, PLAN-DAY, and AGENTS.md...</span>
+              </div>
+              <div id="docs-ready" class="hidden p-space-3 rounded-lg bg-success-container text-on-success-container text-body-sm">
+                <div class="flex items-center gap-space-2 font-medium mb-space-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                  <span>All 6 deliverables ready</span>
+                </div>
+                <a href="../documentation-studio/DocumentationAndAgentHandoff.html" class="inline-flex items-center justify-center gap-space-1 w-full px-space-3 py-space-2 rounded-lg bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest transition-colors duration-state-change">
+                  <span>Open Documentation Studio</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2 (12 cols): Compact Bento Section Jump Bar -->
+        <nav class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-3 flex flex-wrap items-center justify-between gap-space-3" aria-label="Deep dive sections">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted-ink px-space-2">Specification Sections</span>
+          <div class="flex items-center gap-space-2 overflow-x-auto">
+            <a href="#problem-solution" class="section-nav-link px-space-3 py-space-2 rounded-lg bg-pale-sage text-primary font-label text-label-md shrink-0">1. Problem &amp; Solution</a>
+            <a href="#product-definition" class="section-nav-link px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage/50 hover:text-primary font-label text-label-md shrink-0">2. Product Definition</a>
+            <a href="#feature-spec" class="section-nav-link px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage/50 hover:text-primary font-label text-label-md shrink-0">3. Feature Specification</a>
+            <a href="#tech-understanding" class="section-nav-link px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage/50 hover:text-primary font-label text-label-md shrink-0">4. Technical Architecture</a>
+            <a href="#project-evaluation" class="section-nav-link px-space-3 py-space-2 rounded-lg text-on-surface-variant hover:bg-pale-sage/50 hover:text-primary font-label text-label-md shrink-0">5. Project Evaluation</a>
+          </div>
+        </nav>
+
+        <!-- Row 3 Left (6 cols): 1. Problem & Solution Bento Tile -->
+        <section id="problem-solution" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 flex flex-col justify-between">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-space-3 mb-space-4">
+              1. Problem &amp; Solution
+            </h2>
+            <div class="grid grid-cols-1 gap-space-4">
+              <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+                <h3 class="font-title text-title-md text-primary mb-space-1">Problem Background</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">University field-biology courses require students to log plant, soil, and insect observations in outdoor reserves where mobile data is weak or absent.</p>
+                <h3 class="font-title text-title-md text-primary mt-space-3 mb-space-1">Existing Difficulties</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Paper clipboards get damaged in rain, spreadsheets are hard to use on phones, and cloud-only web apps fail silently when requests time out offline.</p>
+              </div>
+              <div class="p-space-4 rounded-lg bg-pale-sage/40 border border-outline-variant">
+                <h3 class="font-title text-title-md text-primary mb-space-1">Proposed Solution</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">An offline-first React web app backed by IndexedDB that validates records locally, queues them visibly, and syncs cleanly to FastAPI + PostgreSQL when online.</p>
+                <h3 class="font-title text-title-md text-primary mt-space-3 mb-space-1">Expected Outcome &amp; Relevance</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Zero lost field observations, standardized CSV exports for lab grading, and hands-on mastery of resilient local-first web architecture.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3 Right (6 cols): 2. Product Definition Bento Tile -->
+        <section id="product-definition" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 flex flex-col justify-between">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-space-3 mb-space-4">
+              2. Product Definition
+            </h2>
+            <div class="space-y-space-4">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface mb-space-1">Product Vision</h3>
+                <p class="font-body text-body-sm text-on-surface-variant max-w-prose">Make scientific field data collection as dependable offline as it is on campus Wi-Fi, without requiring native app store installation.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-3">
+                <div class="p-space-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <h3 class="font-title text-title-md text-on-surface mb-space-2">Primary Users</h3>
+                  <ul class="space-y-space-2 font-body text-body-sm text-on-surface-variant">
+                    <li><strong class="text-on-surface">Field Students:</strong> Fast 3-tap entry, clear offline status, auto GPS.</li>
+                    <li><strong class="text-on-surface">Lab TAs:</strong> Species templates, CSV export, duplicate check.</li>
+                  </ul>
+                </div>
+                <div class="p-space-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <h3 class="font-title text-title-md text-on-surface mb-space-2">Core Journeys</h3>
+                  <ol class="space-y-space-2 font-body text-body-sm text-on-surface-variant list-decimal list-inside">
+                    <li>Cache lab template on campus.</li>
+                    <li>Log 15+ observations offline.</li>
+                    <li>Auto-sync &amp; export CSV.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-3">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-space-2">Functional Req.</h3>
+                  <ul class="space-y-space-1 font-body text-body-sm text-on-surface-variant">
+                    <li>• Offline CRUD for observations.</li>
+                    <li>• Explicit Queued/Synced state.</li>
+                    <li>• RFC-4180 CSV session export.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-space-2">Non-Functional Req.</h3>
+                  <ul class="space-y-space-1 font-body text-body-sm text-on-surface-variant">
+                    <li>• &lt;50ms local IndexedDB save.</li>
+                    <li>• Idempotent batch sync API.</li>
+                    <li>• 44px outdoor touch targets.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 4 (12 cols): 3. Feature Specification Bento Tile -->
+        <section id="feature-spec" class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6">
+          <div class="flex flex-wrap items-center justify-between gap-space-4 border-b border-outline-variant pb-space-3 mb-space-4">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              3. Feature Specification
+            </h2>
+            <div class="flex items-center gap-space-2">
+              <span class="font-label text-label-sm text-muted-ink">Filter priority:</span>
+              <button type="button" data-prio="all" class="prio-btn px-space-2 py-space-1 rounded-lg bg-primary text-on-primary font-label text-label-sm">All</button>
+              <button type="button" data-prio="P0" class="prio-btn px-space-2 py-space-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-label-sm">P0 Core</button>
+              <button type="button" data-prio="P1" class="prio-btn px-space-2 py-space-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-label-sm">P1 Secondary</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant font-label text-label-md text-muted-ink">
+                  <th class="py-space-3 pr-space-4 font-medium">Feature</th>
+                  <th class="py-space-3 px-space-4 font-medium">Purpose &amp; Description</th>
+                  <th class="py-space-3 px-space-4 font-medium">Expected Behaviour</th>
+                  <th class="py-space-3 pl-space-4 font-medium text-right">Priority</th>
+                </tr>
+              </thead>
+              <tbody id="feature-rows" class="divide-y divide-outline-variant font-body text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Row 5 Left (7 cols): 4. Technical Understanding Bento Tile -->
+        <section id="tech-understanding" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-space-3 mb-space-4">
+            4. Technical Understanding
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-space-4">
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <h3 class="font-title text-title-md text-on-surface mb-space-2">Stack Responsibilities</h3>
+              <ul class="space-y-space-2 font-body text-body-sm text-on-surface-variant">
+                <li><strong class="text-on-surface">React + TypeScript:</strong> Offline form UI, validation, and sync queue state machine.</li>
+                <li><strong class="text-on-surface">IndexedDB:</strong> Durable browser storage for queued observations and cached templates.</li>
+                <li><strong class="text-on-surface">Python FastAPI:</strong> Schema-validated REST API with idempotent batch sync.</li>
+                <li><strong class="text-on-surface">PostgreSQL:</strong> Relational storage for lab sessions, templates, and observation rows.</li>
+              </ul>
+            </div>
+            <div class="p-space-4 rounded-lg bg-surface-container-low border border-outline-variant">
+              <h3 class="font-title text-title-md text-on-surface mb-space-2">Major Application Modules</h3>
+              <ul class="space-y-space-2 font-body text-body-sm text-on-surface-variant">
+                <li><span class="font-mono text-mono-sm text-primary">local-store/</span> — IndexedDB wrapper and offline queue manager.</li>
+                <li><span class="font-mono text-mono-sm text-primary">sync-engine/</span> — Connectivity listener and retry-with-backoff worker.</li>
+                <li><span class="font-mono text-mono-sm text-primary">api-server/</span> — FastAPI routers, Pydantic schemas, CSV exporter.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface mb-space-1">Data Requirements &amp; Integrations</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Stores UUID-keyed observations, species codes, latitude/longitude, timestamps, and optional local image blobs. Uses browser Geolocation API (no paid external map APIs required).</p>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface mb-space-1">Key Technical Considerations</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Every observation generates a client-side UUIDv4 before queuing so repeated sync retries never create duplicate database rows.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 5 Right (5 cols): 5. Project Evaluation Bento Tile -->
+        <section id="project-evaluation" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-6 flex flex-col justify-between">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-space-3 mb-space-4">
+              5. Project Evaluation
+            </h2>
+            <div class="flex flex-col gap-space-3">
+              <div class="p-space-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                <h3 class="font-title text-title-md text-primary mb-space-1">Why It’s Interesting</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Solves a tangible academic workflow problem using local-first engineering rather than assuming constant internet access.</p>
+              </div>
+              <div class="p-space-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                <h3 class="font-title text-title-md text-primary mb-space-1">What You Will Learn</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Offline browser storage, idempotent REST API design, schema validation, and accessible mobile-friendly form design.</p>
+              </div>
+              <div class="p-space-3 rounded-lg bg-surface-container-low border border-outline-variant">
+                <h3 class="font-title text-title-md text-primary mb-space-1">Limitations &amp; Future Scope</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Initial 3-week scope omits multi-user live conflict resolution; future versions can add offline map tiles and iNaturalist export.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="border-t border-outline-variant bg-surface-container-low py-space-4 mt-space-12">
+      <div class="w-full mx-auto px-space-4 sm:px-space-6 lg:px-space-8 flex flex-wrap items-center justify-between gap-space-4">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-ink">IdeaForge · Botanical Intelligence Atelier</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-ink">Deep Dive Specification · FieldNote</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const FEATURES = [
+      { name: 'Offline Observation Queue', desc: 'Stores new habitat records in IndexedDB immediately without network.', beh: 'Saves locally in <50ms and increments the pending sync badge.', prio: 'P0' },
+      { name: 'Idempotent Batch Sync', desc: 'Uploads queued records to FastAPI using client-generated UUIDs.', beh: 'Retries safely on reconnect; skips already-stored UUIDs.', prio: 'P0' },
+      { name: 'Lab Template Caching', desc: 'Downloads species lists and form fields before heading outdoors.', beh: 'Available offline for the full duration of the lab session.', prio: 'P0' },
+      { name: 'CSV & GeoJSON Export', desc: 'Generates clean tabular datasets for lab grading and GIS tools.', beh: 'Downloads UTF-8 CSV with normalized ISO-8601 timestamps.', prio: 'P1' }
+    ];
+
+    let activePrio = 'all';
+
+    function renderFeatures() {
+      const tbody = document.getElementById('feature-rows');
+      tbody.innerHTML = '';
+      FEATURES.filter(f => activePrio === 'all' || f.prio === activePrio).forEach(f => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-space-4 pr-space-4 font-title text-title-md text-on-surface align-top">${f.name}</td>
+          <td class="py-space-4 px-space-4 text-on-surface-variant align-top">${f.desc}</td>
+          <td class="py-space-4 px-space-4 text-on-surface-variant align-top">${f.beh}</td>
+          <td class="py-space-4 pl-space-4 text-right align-top">
+            <span class="inline-flex px-space-2 py-space-1 rounded-sm ${f.prio === 'P0' ? 'bg-pale-sage text-primary' : 'bg-surface-container text-on-surface-variant'} font-label text-label-sm">${f.prio}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll('.prio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePrio = btn.dataset.prio;
+        document.querySelectorAll('.prio-btn').forEach(b => {
+          const active = b.dataset.prio === activePrio;
+          b.className = active
+            ? 'prio-btn px-space-2 py-space-1 rounded-sm bg-primary text-on-primary font-label text-label-sm'
+            : 'prio-btn px-space-2 py-space-1 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm';
+        });
+        renderFeatures();
+      });
+    });
+
+    document.getElementById('generate-docs-btn').addEventListener('click', () => {
+      const prog = document.getElementById('docs-progress');
+      const ready = document.getElementById('docs-ready');
+      ready.classList.add('hidden');
+      prog.classList.remove('hidden');
+      setTimeout(() => {
+        prog.classList.add('hidden');
+        ready.classList.remove('hidden');
+      }, 800);
+    });
+
+    renderFeatures();
+    if (window.lucide) lucide.createIcons();
+  </script>
+
+
+</body></html>

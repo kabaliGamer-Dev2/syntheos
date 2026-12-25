@@ -21,8 +21,12 @@ import { Fragment, createElement, type ReactNode } from "react";
  * Both `__bold__` and `_italic_` use the same boundary rule; `*` emphasis does
  * not need it (no identifier uses asterisks).
  */
+// Link target allowing one level of parentheses (e.g. Wikipedia URLs).
+const URL_INNER = String.raw`[^()\s]*(?:\([^()\s]*\)[^()\s]*)*`;
 const INLINE_PATTERN =
-  /(\*\*[^*\n]+\*\*|(?<![A-Za-z0-9_])__[^_\n]+__(?![A-Za-z0-9_])|\*[^*\n]+\*|(?<![A-Za-z0-9_])_[^_\n]+_(?![A-Za-z0-9_])|`[^`\n]+`|!\[[^\]\n]*\]\([^)\s]+\)|\[[^\]\n]+\]\([^)\s]+\))/g;
+  /(\*\*[^*\n]+\*\*|(?<![A-Za-z0-9_])__[^_\n]+__(?![A-Za-z0-9_])|\*[^*\n]+\*|(?<![A-Za-z0-9_])_[^_\n]+_(?![A-Za-z0-9_])|`[^`\n]+`|!\[[^\]\n]*\]\([^()\s]*(?:\([^()\s]*\)[^()\s]*)*\)|\[[^\]\n]+\]\([^()\s]*(?:\([^()\s]*\)[^()\s]*)*\))/g;
+const IMAGE_TOKEN = new RegExp(String.raw`^!\[([^\]]*)\]\((${URL_INNER})\)$`);
+const LINK_TOKEN = new RegExp(String.raw`^\[([^\]]+)\]\((${URL_INNER})\)$`);
 const SAFE_SCHEME = /^(https?:\/\/|mailto:)/i;
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
@@ -48,10 +52,10 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
       nodes.push(createElement("em", { key: tokenKey }, renderInline(token.slice(1, -1), tokenKey)));
     } else if (token.startsWith("![")) {
-      const image = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(token);
+      const image = IMAGE_TOKEN.exec(token);
       nodes.push(image ? `${image[1]} (${image[2]})` : token);
     } else if (token.startsWith("[")) {
-      const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(token);
+      const link = LINK_TOKEN.exec(token);
       if (link && SAFE_SCHEME.test(link[2])) {
         const external = /^https?:\/\//i.test(link[2]);
         nodes.push(

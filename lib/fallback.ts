@@ -18,7 +18,7 @@ const TEMPLATES: Template[] = [
   {
     domain: "health",
     keywords: ["health", "medical", "clinic", "patient", "hospital", "doctor", "fitness", "wellness"],
-    title: (i) => `${i[0] ? i[0] + "-powered " : ""}Patient Triage & Health Record Assistant`,
+    title: () => `Patient Triage & Health Record Assistant`,
     summary: (i) =>
       `A web tool that organises clinic patient intake — triage priority, follow-up reminders, and a browsable visit history — matched to your interest in ${i[0] ?? "healthcare"}.`,
     features: ["Patient intake with triage priority", "Follow-up reminder queue", "Visit history browser", "Exportable summary report"],
@@ -108,6 +108,7 @@ const TEMPLATES: Template[] = [
 ];
 
 function roadmapFor(weeks: number): string[] {
+  const total = Math.max(1, Math.round(weeks));
   const steps = [
     "requirements and scope write-up",
     "data model and API design",
@@ -116,17 +117,37 @@ function roadmapFor(weeks: number): string[] {
     "edge cases, error handling, polish",
     "testing, demo script, defence prep",
   ];
-  const chunk = Math.max(1, Math.ceil(weeks / steps.length));
-  const roadmap: string[] = [];
-  let week = 1;
-  for (const step of steps) {
-    const end = Math.min(week + chunk - 1, weeks);
-    roadmap.push(`Week ${week}-${end}: ${step}`);
-    week = end + 1;
-    if (week > weeks) break;
+  // Fewer weeks than steps: group consecutive steps into each week so the
+  // final testing/defence step survives even for short timelines.
+  if (total < steps.length) {
+    const grouped: string[][] = Array.from({ length: total }, () => []);
+    steps.forEach((step, index) => {
+      const week = Math.min(total, Math.floor((index * total) / steps.length) + 1);
+      grouped[week - 1].push(step);
+    });
+    return grouped.map((items, index) => `Week ${index + 1}-${index + 1}: ${items.join("; ")}`);
   }
+  // Spread all steps proportionally across the available weeks (never truncate).
+  const roadmap: string[] = [];
+  steps.forEach((step, index) => {
+    const start = Math.floor((index * total) / steps.length) + 1;
+    const end = Math.max(start, Math.floor(((index + 1) * total) / steps.length));
+    roadmap.push(`Week ${start}-${end}: ${step}`);
+  });
   return roadmap;
 }
+
+/** Default tools implied by a chosen full-stack layer (for fallback stacks). */
+const LAYER_DEFAULT_TOOLS: Record<string, string[]> = {
+  frontend: ["React"],
+  backend: ["Node.js", "Express"],
+  database: ["PostgreSQL"],
+  "ai/ml": ["Python", "PyTorch"],
+  mobile: ["React Native"],
+  cloud: ["AWS"],
+  devops: ["Docker", "Git"],
+  "testing & design": ["Testing"],
+};
 
 export function generateFallbackIdeas(input: GenerateInput): Idea[] {
   const interests = input.interests.map((i) => i.trim()).filter((i) => i.length > 0);
@@ -142,9 +163,14 @@ export function generateFallbackIdeas(input: GenerateInput): Idea[] {
   const roadmap = roadmapFor(weeks);
   const score = 1; // fixed small constant — the model's score is the unverifiable term
 
+  const languages = (input.languages ?? []).map((language) => language.trim()).filter(Boolean);
+  const layers = (input.layers ?? []).map((layer) => layer.trim().toLowerCase()).filter(Boolean);
+  const layerTools = layers.flatMap((layer) => LAYER_DEFAULT_TOOLS[layer] ?? []);
+  const selected = [...new Set([...languages, ...skills, ...layerTools])];
+
   return pool.slice(0, count).map((t) => {
     const domain = t.domain;
-    const stack = [...new Set([...t.stack, ...(skills.length > 0 && !t.stack.some((s) => skills.some((sk) => sk.toLowerCase() === s.toLowerCase())) ? [skills[0]] : [])])];
+    const stack = [...new Set([...selected, ...t.stack])].slice(0, 6);
     const skillsUsed = skills.filter((s) => stack.some((st) => st.toLowerCase() === s.toLowerCase()));
 
     const title = t.title(interests).slice(0, 255);
@@ -289,7 +315,7 @@ Design decisions log. Every choice recorded with the trade-off it accepted.
 - Client: React (Vite) — form, ranked cards, fit gauge, mentor chat, research dossier, file export.
 - Server: Express — validation, dual-path generation, ranking, mentor turns, dataset persistence.
 - Database: Supabase Postgres — ideas, messages, generations (training data). RLS on, zero policies; only the server writes.
-- AI providers (OpenAI-compatible): NVIDIA Nemotron · Gemini · Groq — ordered by user preference, deterministic fallback behind all of them.
+- AI provider (OpenAI-compatible): NVIDIA Nemotron — the only provider, with a deterministic template fallback behind it (a provider failure degrades quality, never availability).
 
 ## Data model
 - ideas(id, session_id, title, domain, summary, why_fits, difficulty, duration_weeks, score, features, stack, skills_used, roadmap)
@@ -304,7 +330,7 @@ Design decisions log. Every choice recorded with the trade-off it accepted.
 
 ## Security
 - No credential is prefixed NEXT_PUBLIC_; nothing is sent to the browser.
-- User-supplied Gemini key: sessionStorage only, used per request, never logged, never persisted.
+- Optional visitor-supplied NVIDIA key: forwarded per request only, never logged or stored server-side; without one the managed server key is used.
 - No auth and no rate limiting — stated, first fix after the deadline.
 `;
 
@@ -325,29 +351,37 @@ ${roadmap.map((w) => `- ${w}`).join("\n")}
 - A stranger can build from this pack without asking questions.
 `;
 
-  const dayPlan = `# PLAN-DAY — ${idea.title} (${weeks} weeks, day-by-day)
-
-${roadmap
-  .map((line) => {
-    const match = line.match(/Week (\d+)-(\d+): (.*)/);
-    if (!match) return line;
-    const [, from, to, step] = match;
-    const days: string[] = [];
-    const weeks = Number(to) - Number(from) + 1;
-    for (let w = 0; w < weeks; w++) {
-      const weekNo = Number(from) + w;
-      days.push(
+  // Group roadmap steps by week so grouped short-timeline entries never emit
+  // duplicate week headings (and single-week "Week 1:" entries still parse).
+  const roadmapEntries = roadmap
+    .map((line) => {
+      const match = line.match(/Week (\d+)(?:-(\d+))?: (.*)/);
+      if (!match) return null;
+      const from = Number(match[1]);
+      return { from, to: Math.max(from, Number(match[2] ?? from)), step: match[3] };
+    })
+    .filter((entry): entry is { from: number; to: number; step: string } => entry !== null);
+  const dayBlocks: string[] = [];
+  if (roadmapEntries.length > 0) {
+    for (let weekNo = 1; weekNo <= weeks; weekNo += 1) {
+      const steps = roadmapEntries
+        .filter((entry) => weekNo >= entry.from && weekNo <= entry.to)
+        .map((entry) => entry.step);
+      if (steps.length === 0) continue;
+      const focus = steps.join("; ");
+      dayBlocks.push(
         `## Week ${weekNo}\n` +
-          `- Day 1: research and outline for "${step}" — 1 page max\n` +
-          `- Day 2: smallest working piece of "${step}"\n` +
+          `- Day 1: research and outline for "${focus}" — 1 page max\n` +
+          `- Day 2: smallest working piece of "${focus}"\n` +
           `- Day 3: integrate, test, fix; log one decision in BRAIN.md\n` +
           `- Day 4: polish and commit; update PLAN.md progress\n` +
           `- Day 5: buffer — review, catch-up, or viva prep\n`
       );
     }
-    return days.join("\n");
-  })
-  .join("\n")}
+  }
+  const dayPlan = `# PLAN-DAY — ${idea.title} (${weeks} weeks, day-by-day)
+
+${dayBlocks.length > 0 ? dayBlocks.join("\n") : roadmap.join("\n")}
 
 ## Daily rules
 - Never skip Day 5 — buffer days are what make the plan survive reality.

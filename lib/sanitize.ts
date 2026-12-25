@@ -55,6 +55,9 @@ export function parseJsonObject(text: string): Record<string, unknown> | null {
       if (depth === 0) start = i;
       depth++;
     } else if (ch === "}") {
+      // An unmatched closing brace in prose must not drive depth negative and
+      // poison the scan for a later valid object.
+      if (depth === 0) continue;
       depth--;
       if (depth === 0 && start !== -1) {
         const candidate = cleanText.slice(start, i + 1);
@@ -105,10 +108,10 @@ export function sanitizeIdea(raw: unknown): Idea | null {
 
   let duration = 6;
   if (typeof raw.duration_weeks === "number" && Number.isFinite(raw.duration_weeks) && raw.duration_weeks > 0) {
-    duration = Math.round(raw.duration_weeks);
+    duration = Math.max(1, Math.min(52, Math.round(raw.duration_weeks)));
   } else if (typeof raw.duration_weeks === "string") {
     const n = Number(raw.duration_weeks);
-    if (Number.isFinite(n) && n > 0) duration = Math.round(n);
+    if (Number.isFinite(n) && n > 0) duration = Math.max(1, Math.min(52, Math.round(n)));
   }
 
   let score = 0;
@@ -118,6 +121,7 @@ export function sanitizeIdea(raw: unknown): Idea | null {
     const n = Number(raw.score);
     if (Number.isFinite(n)) score = n;
   }
+  score = Math.max(0, Math.min(10, score));
 
   let domain = "general";
   if (typeof raw.domain === "string" && raw.domain.trim().length > 0) {

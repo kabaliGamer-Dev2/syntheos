@@ -1,32 +1,45 @@
 {
-  "name": "ideaforge",
+  "name": "syntheos",
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "dev": "concurrently -k -n server,client -c black,white \"node --watch server/index.mjs\" \"vite\"",
+    "dev": "concurrently -k -n server,client,agent -c black,white,green \"node --watch-path=server --watch-path=lib --watch-path=src/lib server/index.mjs\" \"vite\" \"agentation-mcp server --port 4747\"",
     "dev:client": "vite",
-    "dev:server": "node --watch server/index.mjs",
+    "dev:server": "node --watch-path=server --watch-path=lib --watch-path=src/lib server/index.mjs",
+    "dev:agent": "agentation-mcp server --port 4747",
     "build": "vite build",
     "start": "node server/index.mjs",
     "check": "node scripts/check-logic.mjs",
     "test:layout": "node scripts/layout-audit.mjs",
-    "test:frontend": "node scripts/frontend-test.mjs"
+    "test:frontend": "node scripts/frontend-test.mjs",
+    "mcp:smoke": "node scripts/mcp-smoke.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
     "express": "^4.21.0",
     "lucide-react": "^1.84.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
+    "@playwright/mcp": "^0.0.88",
     "@types/node": "^26.4.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^4.3.0",
+    "agentation": "^3.1.2",
+    "agentation-mcp": "^1.3.2",
+    "autoprefixer": "^10.7.1",
+    "chrome-devtools-mcp": "^1.17.0",
     "concurrently": "^9.0.0",
     "playwright": "^1.48.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.6.0",
     "vite": "^6.0.0"
   }
